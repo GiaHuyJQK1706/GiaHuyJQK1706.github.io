@@ -3,7 +3,7 @@
 Trang web cá nhân của **Do Gia Huy**: https://giahuyjqk1706.github.io
 
 - **Công nghệ:** HTML, CSS, JavaScript thuần (ES modules), không framework.
-- **Giao diện:** Tailwind CSS v4 (build sẵn ra 1 file CSS ~10 KB gzip), font Be Vietnam Pro + JetBrains Mono tự host.
+- **Giao diện:** Tailwind CSS v4 (build sẵn ra 1 file CSS ~10 KB gzip), font Open Sans (giao diện) + Ubuntu Mono (khối code) tự host.
 - **Tính năng:** sáng/tối theo hệ thống (có nút chuyển), responsive, hiệu ứng xuất hiện khi cuộn, chuyển trang mượt (View Transitions), thanh tiến độ đọc bài.
 
 ## Cấu trúc
