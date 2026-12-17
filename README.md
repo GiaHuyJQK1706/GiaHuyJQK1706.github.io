@@ -1,1 +1,46 @@
 # GiaHuyJQK1706.github.io
+
+Trang web cá nhân của **Do Gia Huy**: https://giahuyjqk1706.github.io
+
+- **Công nghệ:** HTML, CSS, JavaScript thuần (ES modules), không framework.
+- **Giao diện:** Tailwind CSS v4 (build sẵn ra 1 file CSS ~10 KB gzip), font Be Vietnam Pro + JetBrains Mono tự host.
+- **Tính năng:** sáng/tối theo hệ thống (có nút chuyển), responsive, hiệu ứng xuất hiện khi cuộn, chuyển trang mượt (View Transitions), thanh tiến độ đọc bài.
+
+## Cấu trúc
+
+```
+index.html               Trang Profile (giới thiệu)
+blog/index.html          Danh sách blog + menu dọc thể loại (?category=it)
+blog/post.html           Trang bài viết (?slug=blog-1)
+projects/index.html      Danh sách dự án / sản phẩm
+projects/detail.html     Chi tiết dự án (?slug=du-an-abc)
+404.html                 Trang không tìm thấy
+content/blog/*.html      Nội dung từng bài blog
+content/projects/*.html  Nội dung từng dự án
+assets/js/data.js        Dữ liệu: thể loại blog, danh sách bài, danh sách dự án
+assets/js/main.js        Hành vi chung (theme, menu mobile, hiệu ứng)
+assets/css/style.css     CSS đã build (KHÔNG sửa tay)
+src/input.css            Nguồn Tailwind + kiểu nội dung (.prose-content)
+```
+
+## Thêm bài blog
+
+1. Tạo `content/blog/<slug>.html`, chỉ viết phần thân bài:
+   - `<h2>` = BIG SECTION (gạch dưới dày màu lục bảo), `<h3>` = Section
+   - `<p class="lead">` = câu mở đầu in nghiêng, căn giữa
+   - dùng được `p, ul, ol, strong, a, code, pre, blockquote, img, table`
+2. Thêm một mục vào mảng `posts` trong `assets/js/data.js` (cùng `slug`, `date` dạng `YYYY-MM-DD`, `category` là id trong `blogCategories`).
+
+Thêm thể loại: sửa mảng `blogCategories` trong `assets/js/data.js`.
+Thêm dự án: tạo `content/projects/<slug>.html` và thêm mục vào `projects`.
+
+## Phát triển
+
+```bash
+npm install
+npm run dev       # Tailwind watch, tự build lại CSS khi sửa HTML/JS/CSS
+npm run serve     # hoặc: python3 -m http.server 5173
+```
+
+Chỉ khi dùng class Tailwind **mới** mới cần build lại CSS (`npm run build`) rồi commit `assets/css/style.css`.
+Trang cần chạy qua web server (GitHub Pages hoặc server cục bộ), mở file trực tiếp sẽ không tải được nội dung bài viết.

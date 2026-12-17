@@ -1,0 +1,253 @@
+/* ==========================================================================
+   Nguồn Tailwind CSS. Build: npm run build:css  →  assets/css/style.css
+   ========================================================================== */
+@import "tailwindcss";
+
+@source "../*.html";
+@source "../blog/*.html";
+@source "../projects/*.html";
+@source "../content/**/*.html";
+@source "../assets/js/*.js";
+
+/* Dark mode bằng class .dark trên <html> (nút chuyển theme) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Fonts tự host (nhanh, không phụ thuộc Google Fonts) ---------- */
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-display: swap; font-weight: 400; src: url(../fonts/be-vietnam-pro-vietnamese-400-normal.woff2) format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-display: swap; font-weight: 400; src: url(../fonts/be-vietnam-pro-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-display: swap; font-weight: 400; src: url(../fonts/be-vietnam-pro-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-display: swap; font-weight: 500; src: url(../fonts/be-vietnam-pro-vietnamese-500-normal.woff2) format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-display: swap; font-weight: 500; src: url(../fonts/be-vietnam-pro-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-display: swap; font-weight: 500; src: url(../fonts/be-vietnam-pro-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-display: swap; font-weight: 600; src: url(../fonts/be-vietnam-pro-vietnamese-600-normal.woff2) format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-display: swap; font-weight: 600; src: url(../fonts/be-vietnam-pro-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-display: swap; font-weight: 600; src: url(../fonts/be-vietnam-pro-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-display: swap; font-weight: 700; src: url(../fonts/be-vietnam-pro-vietnamese-700-normal.woff2) format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-display: swap; font-weight: 700; src: url(../fonts/be-vietnam-pro-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-display: swap; font-weight: 700; src: url(../fonts/be-vietnam-pro-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-display: swap; font-weight: 800; src: url(../fonts/be-vietnam-pro-vietnamese-800-normal.woff2) format("woff2"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-display: swap; font-weight: 800; src: url(../fonts/be-vietnam-pro-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Be Vietnam Pro"; font-style: normal; font-display: swap; font-weight: 800; src: url(../fonts/be-vietnam-pro-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-display: swap; font-weight: 100 800; src: url(../fonts/jetbrains-mono-vietnamese-wght-normal.woff2) format("woff2-variations"); unicode-range: U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB; }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-display: swap; font-weight: 100 800; src: url(../fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2-variations"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+/* ---------- Design tokens ---------- */
+@theme {
+  --font-sans: "Be Vietnam Pro", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Màu thương hiệu: họ xanh ngọc lục bảo (Vue #42b883 · W3Schools #04AA6D) */
+  --color-brand-50:  #ecfdf5;
+  --color-brand-100: #d1fae5;
+  --color-brand-200: #a7f3d0;
+  --color-brand-300: #6ee7b7;
+  --color-brand-400: #34d399;
+  --color-brand-500: #10b981;
+  --color-brand-600: #059669;
+  --color-brand-700: #047857;
+  --color-brand-800: #065f46;
+  --color-brand-900: #064e3b;
+  --color-brand-950: #022c22;
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: none; }
+  }
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-gutter: stable;
+  }
+  body {
+    @apply min-h-dvh bg-white font-sans text-zinc-700 dark:bg-zinc-950 dark:text-zinc-300;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { @apply bg-brand-400/30 text-zinc-900 dark:text-white; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-brand-500 rounded-md; }
+  [hidden] { display: none !important; }
+}
+
+/* Chuyển trang mượt (Chrome/Edge/Safari mới) */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.25s; }
+
+/* ---------- Components ---------- */
+@layer components {
+  /* Nền trang: ánh xanh lục bảo mờ + lưới mảnh */
+  .page-bg {
+    @apply pointer-events-none fixed inset-0 -z-10 overflow-hidden;
+  }
+  .page-bg::before {
+    content: "";
+    @apply absolute left-1/2 top-[-18rem] h-[36rem] w-[72rem] -translate-x-1/2 rounded-full opacity-60 blur-3xl dark:opacity-40;
+    background: radial-gradient(closest-side, color-mix(in oklab, var(--color-brand-400) 35%, transparent), transparent);
+  }
+  .page-bg::after {
+    content: "";
+    @apply absolute inset-0 opacity-[0.35] dark:opacity-[0.18];
+    background-image:
+      linear-gradient(to right, color-mix(in oklab, var(--color-zinc-400) 25%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-zinc-400) 25%, transparent) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 70% 50% at 50% 0%, #000 30%, transparent 75%);
+  }
+
+  /* Thanh điều hướng chính */
+  .nav-link {
+    @apply relative rounded-lg px-3 py-2 text-[0.95rem] font-medium text-zinc-600 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white;
+  }
+  .nav-link::after {
+    content: "";
+    @apply absolute inset-x-3 -bottom-px h-0.5 origin-left scale-x-0 rounded-full bg-brand-500 transition-transform duration-300;
+  }
+  .nav-link:hover::after, .nav-link[aria-current="page"]::after { @apply scale-x-100; }
+  .nav-link[aria-current="page"] { @apply text-zinc-950 dark:text-white; }
+
+  .icon-btn {
+    @apply inline-flex size-10 items-center justify-center rounded-xl border border-zinc-200 bg-white/70 text-zinc-600 transition hover:border-brand-400 hover:text-brand-600 dark:border-zinc-800 dark:bg-zinc-900/70 dark:text-zinc-400 dark:hover:border-brand-500/60 dark:hover:text-brand-400;
+  }
+
+  /* Thẻ (card) dùng chung */
+  .card {
+    @apply rounded-2xl border border-zinc-200/80 bg-white/80 shadow-sm shadow-zinc-900/[0.03] backdrop-blur-sm dark:border-zinc-800 dark:bg-zinc-900/60 dark:shadow-none;
+  }
+  .card-hover {
+    @apply transition duration-300 hover:-translate-y-0.5 hover:border-brand-400/70 hover:shadow-lg hover:shadow-brand-500/10 dark:hover:border-brand-500/50;
+  }
+
+  /* Liên kết mạng xã hội ở cột trái trang Profile */
+  .social-link {
+    @apply flex items-center gap-3 rounded-xl px-2.5 py-2 text-sm font-medium text-zinc-700 transition hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/70;
+  }
+  .social-link .social-icon {
+    @apply grid size-9 shrink-0 place-items-center rounded-lg bg-zinc-100 text-zinc-600 transition-colors dark:bg-zinc-800 dark:text-zinc-400;
+  }
+  .social-link:hover .social-icon { @apply bg-brand-500 text-white dark:text-zinc-950; }
+  .social-link .social-arrow { @apply ml-auto size-4 text-zinc-300 transition dark:text-zinc-600; }
+  .social-link:hover .social-arrow { @apply translate-x-0.5 -translate-y-0.5 text-brand-500; }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-brand-200 bg-brand-50 px-2.5 py-0.5 text-xs font-semibold text-brand-700 dark:border-brand-500/25 dark:bg-brand-500/10 dark:text-brand-300;
+  }
+
+  .back-link {
+    @apply inline-flex items-center gap-2 rounded-lg py-1 text-sm font-medium text-zinc-500 transition-colors hover:text-brand-600 dark:text-zinc-400 dark:hover:text-brand-400;
+  }
+  .back-link svg { @apply transition-transform duration-300; }
+  .back-link:hover svg { @apply -translate-x-1; }
+
+  /* Menu dọc thể loại blog */
+  .cat-link {
+    @apply relative flex items-center justify-between gap-3 rounded-xl px-3.5 py-2.5 text-[0.95rem] font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-950 dark:text-zinc-400 dark:hover:bg-zinc-800/60 dark:hover:text-white;
+  }
+  .cat-link::before {
+    content: "";
+    @apply absolute left-0 top-1/2 h-5 w-1 -translate-y-1/2 scale-y-0 rounded-full bg-brand-500 transition-transform duration-300;
+  }
+  .cat-link[aria-current="page"] {
+    @apply bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300;
+  }
+  .cat-link[aria-current="page"]::before { @apply scale-y-100; }
+  .cat-count {
+    @apply rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-[0.7rem] text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400;
+  }
+  .cat-link[aria-current="page"] .cat-count { @apply bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300; }
+
+  /* Chip thể loại trên mobile */
+  .cat-pill {
+    @apply shrink-0 whitespace-nowrap rounded-full border border-zinc-200 bg-white px-4 py-1.5 text-sm font-medium text-zinc-600 transition dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400;
+  }
+  .cat-pill[aria-current="page"] {
+    @apply border-brand-500 bg-brand-500 text-white dark:border-brand-500 dark:bg-brand-500 dark:text-zinc-950;
+  }
+
+  .arrow-cta svg { @apply transition-transform duration-300; }
+  .group:hover .arrow-cta svg { @apply translate-x-1; }
+
+  /* ------------------------------------------------------------------
+     .prose-content: kiểu trình bày nội dung dài (Profile, Blog, Dự án)
+     h2 = BIG SECTION (gạch dưới dày màu lục bảo), h3 = Section
+     ------------------------------------------------------------------ */
+  .prose-content {
+    @apply text-[1.02rem] leading-[1.8] text-zinc-700 dark:text-zinc-300;
+  }
+  .prose-content > :first-child { @apply mt-0; }
+  .prose-content .lead {
+    @apply mb-10 text-center text-lg italic leading-relaxed text-zinc-500 sm:text-xl dark:text-zinc-400;
+  }
+  .prose-content h2 {
+    @apply relative mb-6 mt-14 pb-3 text-2xl font-extrabold uppercase tracking-tight text-zinc-950 sm:text-[1.7rem] dark:text-white;
+    scroll-margin-top: 6rem;
+  }
+  .prose-content h2::after {
+    content: "";
+    @apply absolute inset-x-0 bottom-0 h-1 rounded-full;
+    background: linear-gradient(90deg, var(--color-brand-500), var(--color-brand-400) 45%, color-mix(in oklab, var(--color-brand-400) 15%, transparent));
+  }
+  .prose-content h3 {
+    @apply mb-2 mt-8 text-lg font-bold text-zinc-900 sm:text-xl dark:text-zinc-100;
+    scroll-margin-top: 6rem;
+  }
+  .prose-content h4 { @apply mb-2 mt-6 font-semibold text-zinc-900 dark:text-zinc-100; }
+  .prose-content p { @apply my-4; }
+  .prose-content a:not(.btn) {
+    @apply font-medium text-brand-600 underline decoration-brand-400/40 decoration-2 underline-offset-4 transition-colors hover:decoration-brand-500 dark:text-brand-400;
+  }
+  .prose-content strong { @apply font-semibold text-zinc-900 dark:text-white; }
+  .prose-content ul, .prose-content ol { @apply my-4 space-y-2 pl-6; }
+  .prose-content ul { list-style: none; padding-left: 1.25rem; }
+  .prose-content ul > li { @apply relative; }
+  .prose-content ul > li::before {
+    content: "";
+    @apply absolute -left-4 top-[0.75em] size-1.5 rounded-full bg-brand-500;
+  }
+  .prose-content ol { @apply list-decimal marker:font-semibold marker:text-brand-600 dark:marker:text-brand-400; }
+  .prose-content blockquote {
+    @apply my-6 rounded-r-xl border-l-4 border-brand-500 bg-brand-50/70 px-5 py-3 italic text-zinc-700 dark:bg-brand-500/5 dark:text-zinc-300;
+  }
+  .prose-content :not(pre) > code {
+    @apply rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-[0.88em] text-brand-700 dark:bg-zinc-800 dark:text-brand-300;
+  }
+  .prose-content pre {
+    @apply my-6 overflow-x-auto rounded-xl border border-zinc-800 bg-zinc-950 p-4 font-mono text-sm leading-relaxed text-zinc-200;
+  }
+  .prose-content img, .prose-content video {
+    @apply my-6 h-auto max-w-full rounded-xl border border-zinc-200 dark:border-zinc-800;
+  }
+  .prose-content figure figcaption { @apply -mt-3 text-center text-sm text-zinc-500; }
+  .prose-content hr { @apply my-10 border-zinc-200 dark:border-zinc-800; }
+  .prose-content table { @apply my-6 w-full border-collapse text-left text-sm; }
+  .prose-content th { @apply border-b-2 border-brand-500 px-3 py-2 font-semibold text-zinc-900 dark:text-white; }
+  .prose-content td { @apply border-b border-zinc-200 px-3 py-2 dark:border-zinc-800; }
+
+  /* Timeline (kinh nghiệm/học vấn) */
+  .timeline { @apply relative my-6 space-y-6 border-l-2 border-zinc-200 pl-6 dark:border-zinc-800; list-style: none; }
+  .prose-content ul.timeline > li::before {
+    @apply -left-[1.95rem] top-1.5 size-3 bg-white ring-[3px] ring-brand-500 dark:bg-zinc-950;
+  }
+
+  /* Skeleton loading */
+  .skeleton { @apply animate-pulse rounded-lg bg-zinc-200/80 dark:bg-zinc-800/80; }
+}
+
+/* ---------- Hiệu ứng xuất hiện khi cuộn ---------- */
+@layer utilities {
+  .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); transition-delay: var(--d, 0ms); }
+  .reveal.is-visible { opacity: 1; transform: none; }
+  .no-js .reveal { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
