@@ -216,6 +216,19 @@
   .prose-content th { @apply border-b-2 border-brand-500 px-3 py-2 font-semibold text-zinc-900 dark:text-white; }
   .prose-content td { @apply border-b border-zinc-200 px-3 py-2 dark:border-zinc-800; }
 
+  /* Bảng lệnh 2 cột (cheatsheet): xếp chồng trên mobile. Chú thích trong khối code dùng font có dấu tiếng Việt */
+  .prose-content .cmd-table { @apply table-fixed; }
+  .prose-content .cmd-table td { @apply align-top leading-relaxed; overflow-wrap: anywhere; }
+  .prose-content .cmd-table code { font-size: 1em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+  .prose-content .cmd-table th:first-child { @apply sm:w-[46%]; }
+  .prose-content pre .cmt { @apply font-sans text-[0.92em] text-zinc-400; }
+  @media (width < 40rem) {
+    .prose-content .cmd-table, .prose-content .cmd-table tbody, .prose-content .cmd-table tr, .prose-content .cmd-table td { display: block; }
+    .prose-content .cmd-table thead { @apply sr-only; }
+    .prose-content .cmd-table tr { @apply border-b border-zinc-200 py-2.5 dark:border-zinc-800; }
+    .prose-content .cmd-table td { @apply border-0 px-0 py-0.5; }
+  }
+
   /* Timeline (kinh nghiệm/học vấn) */
   .timeline { @apply relative my-6 space-y-6 border-l-2 border-zinc-200 pl-6 dark:border-zinc-800; list-style: none; }
   .prose-content ul.timeline > li::before {
