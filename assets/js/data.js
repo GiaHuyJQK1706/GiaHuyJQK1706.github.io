@@ -26,6 +26,13 @@ export const blogCategories = [
 /** Danh sách bài blog. Bài mới nhất nên để trên cùng (trang vẫn tự sắp xếp theo ngày). */
 export const posts = [
   {
+    slug: "cheatsheet-git",
+    title: "Cheatsheet Git: lệnh, cú pháp và ứng dụng",
+    date: "2026-12-23",
+    category: "it",
+    excerpt: "Bảng tra cứu các lệnh Git thường dùng: cú pháp, tùy chọn quan trọng và cách áp dụng vào tình huống thực tế.",
+  },
+  {
     slug: "blog-1",
     title: "Blog 1",
     date: "2026-12-17",

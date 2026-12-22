@@ -1,0 +1,501 @@
+<!-- Nội dung bài viết: chỉ viết phần thân. h2 = BIG SECTION, h3 = Section -->
+<p class="lead">Bảng tra cứu các lệnh Git thường dùng: cú pháp, tùy chọn quan trọng và tình huống áp dụng thực tế. Lưu lại để mở ra mỗi khi quên lệnh.</p>
+<h3>Mục lục</h3>
+<ol>
+  <li><a href="#hieu-git">Hiểu Git trong 2 phút</a></li>
+  <li><a href="#khoi-tao">Cài đặt và khởi tạo</a></li>
+  <li><a href="#hang-ngay">Làm việc hằng ngày</a></li>
+  <li><a href="#nhanh">Nhánh và gộp nhánh</a></li>
+  <li><a href="#remote">Làm việc với remote</a></li>
+  <li><a href="#lich-su">Xem lịch sử và tìm kiếm</a></li>
+  <li><a href="#hoan-tac">Hoàn tác và cứu dữ liệu</a></li>
+  <li><a href="#nang-cao">Công cụ nâng cao</a></li>
+  <li><a href="#ung-dung">Ứng dụng thực tế</a></li>
+  <li><a href="#meo">Mẹo dùng hằng ngày</a></li>
+</ol>
+<h3>Cách đọc cú pháp</h3>
+<p>Bài viết dùng cùng quy ước với tài liệu chính thức của Git:</p>
+<table class="cmd-table">
+  <thead><tr><th>Ký hiệu</th><th>Ý nghĩa</th></tr></thead>
+  <tbody>
+    <tr><td><code>&lt;tên&gt;</code></td><td>Giá trị bạn phải tự thay, ví dụ <code>&lt;branch&gt;</code> thay bằng <code>main</code>. Không gõ dấu <code>&lt; &gt;</code>.</td></tr>
+    <tr><td><code>[...]</code></td><td>Phần không bắt buộc.</td></tr>
+    <tr><td><code>a | b</code></td><td>Chọn một trong hai.</td></tr>
+    <tr><td><code>...</code></td><td>Có thể lặp lại nhiều lần, ví dụ nhiều file.</td></tr>
+    <tr><td><code>--</code></td><td>Ngăn cách tùy chọn với đường dẫn file, dùng khi tên file dễ nhầm với tên nhánh.</td></tr>
+  </tbody>
+</table>
+<p>Quên cú pháp thì hỏi thẳng Git: <code>git &lt;lệnh&gt; -h</code> in bản tóm tắt ngay trên terminal, còn <code>git help &lt;lệnh&gt;</code> mở tài liệu đầy đủ.</p>
+
+<h2 id="hieu-git">Hiểu Git trong 2 phút</h2>
+<p>Phần lớn lệnh Git chỉ làm một việc: chuyển thay đổi qua lại giữa bốn khu vực. Nắm được bốn khu vực này thì không cần học thuộc lòng.</p>
+<table class="cmd-table">
+  <thead><tr><th>Khu vực</th><th>Vai trò</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Working tree</strong></td><td>Các file bạn đang nhìn thấy và chỉnh sửa trong thư mục.</td></tr>
+    <tr><td><strong>Staging area</strong> (index)</td><td>Những thay đổi đã chọn để đưa vào commit kế tiếp.</td></tr>
+    <tr><td><strong>Local repository</strong></td><td>Lịch sử commit trên máy bạn, nằm trong thư mục <code>.git</code>.</td></tr>
+    <tr><td><strong>Remote repository</strong></td><td>Bản trên máy chủ như GitHub hay GitLab, thường có tên <code>origin</code>.</td></tr>
+  </tbody>
+</table>
+<pre><code>Working tree  -- git add --------------&gt;  Staging area
+Staging area  -- git commit -----------&gt;  Local repository
+Local repo    -- git push -------------&gt;  Remote repository
+
+Remote        -- git fetch ------------&gt;  Local repository
+Remote        -- git pull -------------&gt;  Local repo + Working tree
+Staging area  -- git restore --staged -&gt;  Working tree</code></pre>
+<h3>Cách gọi tên một commit</h3>
+<table class="cmd-table">
+  <thead><tr><th>Cú pháp</th><th>Trỏ tới</th></tr></thead>
+  <tbody>
+    <tr><td><code>HEAD</code></td><td>Commit bạn đang đứng.</td></tr>
+    <tr><td><code>HEAD~1</code>, <code>HEAD~3</code></td><td>Lùi 1 commit, lùi 3 commit.</td></tr>
+    <tr><td><code>HEAD^2</code></td><td>Commit cha thứ hai của một merge commit.</td></tr>
+    <tr><td><code>a1b2c3d</code></td><td>Commit có mã băm bắt đầu bằng chuỗi này.</td></tr>
+    <tr><td><code>HEAD@{1}</code></td><td>Vị trí của <code>HEAD</code> ngay trước thao tác gần nhất (theo reflog).</td></tr>
+    <tr><td><code>@{u}</code></td><td>Nhánh upstream mà nhánh hiện tại đang theo dõi.</td></tr>
+    <tr><td><code>A..B</code></td><td>Các commit có trong B mà không có trong A.</td></tr>
+    <tr><td><code>A...B</code></td><td>Các commit chỉ có ở một trong hai bên. Riêng với <code>git diff</code>, đây là so sánh B với điểm hai nhánh tách ra.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="khoi-tao">Cài đặt và khởi tạo</h2>
+<h3>git config: cấu hình</h3>
+<pre><code>git config [--global | --local | --system] &lt;key&gt; &lt;value&gt;</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git config --global user.name "Tên"</code></td><td>Đặt tên hiển thị trong commit.</td></tr>
+    <tr><td><code>git config --global user.email "email"</code></td><td>Đặt email, nên trùng với email trên GitHub.</td></tr>
+    <tr><td><code>git config --global init.defaultBranch main</code></td><td>Repo mới sẽ có nhánh mặc định là <code>main</code>.</td></tr>
+    <tr><td><code>git config --global core.editor "code --wait"</code></td><td>Dùng VS Code để soạn commit message.</td></tr>
+    <tr><td><code>git config --global pull.rebase true</code></td><td>Khi pull sẽ rebase thay vì tạo merge commit.</td></tr>
+    <tr><td><code>git config --global alias.st status</code></td><td>Tạo lệnh tắt: gõ <code>git st</code> thay cho <code>git status</code>.</td></tr>
+    <tr><td><code>git config --list --show-origin</code></td><td>Xem mọi cấu hình và file chứa nó.</td></tr>
+  </tbody>
+</table>
+<p><strong>Ứng dụng:</strong> dùng email công ty cho riêng một repo bằng cách chạy <code>git config user.email "email"</code> bên trong repo đó, không kèm <code>--global</code>.</p>
+<h3>git init và git clone: tạo hoặc tải repo</h3>
+<pre><code>git init [-b &lt;branch&gt;] [--bare] [&lt;directory&gt;]
+git clone [-b &lt;branch&gt;] [--depth &lt;n&gt;] [--recurse-submodules] &lt;url&gt; [&lt;directory&gt;]</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git init -b main</code></td><td>Biến thư mục hiện tại thành repo với nhánh <code>main</code>.</td></tr>
+    <tr><td><code>git clone &lt;url&gt;</code></td><td>Tải repo cùng toàn bộ lịch sử.</td></tr>
+    <tr><td><code>git clone -b dev &lt;url&gt;</code></td><td>Tải về rồi đứng sẵn ở nhánh <code>dev</code>.</td></tr>
+    <tr><td><code>git clone --depth 1 &lt;url&gt;</code></td><td>Chỉ lấy commit mới nhất, hợp với CI hoặc repo rất lớn.</td></tr>
+    <tr><td><code>git clone --recurse-submodules &lt;url&gt;</code></td><td>Tải kèm các submodule.</td></tr>
+  </tbody>
+</table>
+<h3>.gitignore: bỏ qua file</h3>
+<table class="cmd-table">
+  <thead><tr><th>Mẫu</th><th>Bỏ qua</th></tr></thead>
+  <tbody>
+    <tr><td><code>*.log</code></td><td>Mọi file có đuôi <code>.log</code>.</td></tr>
+    <tr><td><code>node_modules/</code></td><td>Mọi thư mục có tên này.</td></tr>
+    <tr><td><code>/build</code></td><td>Chỉ <code>build</code> nằm cùng cấp với file <code>.gitignore</code>.</td></tr>
+    <tr><td><code>docs/**/*.pdf</code></td><td>File PDF ở mọi cấp bên trong <code>docs</code>.</td></tr>
+    <tr><td><code>!quan-trong.log</code></td><td>Ngoại lệ, vẫn theo dõi file này.</td></tr>
+  </tbody>
+</table>
+<p><code>.gitignore</code> không có tác dụng với file đã được commit. Khi đó, chạy <code>git rm --cached &lt;file&gt;</code> rồi commit để Git ngừng theo dõi mà vẫn giữ file trên máy. Muốn biết file bị quy tắc nào chặn, dùng <code>git check-ignore -v &lt;file&gt;</code>.</p>
+
+<h2 id="hang-ngay">Làm việc hằng ngày</h2>
+<h3>git status: xem trạng thái</h3>
+<pre><code>git status [-s | --short] [-b | --branch]</code></pre>
+<p>Dùng <code>git status -sb</code> để xem bản rút gọn kèm tên nhánh. Trong bản rút gọn, <code>M</code> là file đã sửa, <code>A</code> là file mới thêm, <code>D</code> là file đã xóa, <code>??</code> là file chưa được theo dõi.</p>
+<h3>git add: đưa vào staging</h3>
+<pre><code>git add [-A | -u | -p] [-n] [-f] [--] [&lt;file&gt;...]</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git add &lt;file&gt;</code></td><td>Thêm một file.</td></tr>
+    <tr><td><code>git add .</code></td><td>Thêm mọi thay đổi từ thư mục hiện tại trở xuống.</td></tr>
+    <tr><td><code>git add -A</code></td><td>Thêm mọi thay đổi trong toàn repo.</td></tr>
+    <tr><td><code>git add -u</code></td><td>Chỉ thêm file đã được theo dõi, bỏ qua file mới.</td></tr>
+    <tr><td><code>git add -p</code></td><td>Chọn từng đoạn thay đổi (<code>y</code> lấy, <code>n</code> bỏ, <code>s</code> chia nhỏ, <code>q</code> thoát).</td></tr>
+  </tbody>
+</table>
+<p><strong>Ứng dụng:</strong> bạn vừa sửa lỗi vừa đổi định dạng trong cùng một file. Dùng <code>git add -p</code> để tách thành hai commit rõ ràng.</p>
+<h3>git commit: lưu thay đổi</h3>
+<pre><code>git commit [-a] [-m &lt;message&gt;] [--amend [--no-edit]] [--fixup &lt;commit&gt;] [--no-verify]</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git commit -m "message"</code></td><td>Commit phần đã staging.</td></tr>
+    <tr><td><code>git commit -am "message"</code></td><td>Gộp <code>add -u</code> và <code>commit</code>, không gồm file mới.</td></tr>
+    <tr><td><code>git commit --amend</code></td><td>Sửa commit cuối, gồm cả message lẫn nội dung.</td></tr>
+    <tr><td><code>git commit --amend --no-edit</code></td><td>Thêm phần đang staging vào commit cuối, giữ nguyên message.</td></tr>
+    <tr><td><code>git commit --fixup &lt;commit&gt;</code></td><td>Tạo commit vá, để <code>rebase --autosquash</code> tự gộp sau.</td></tr>
+    <tr><td><code>git commit --allow-empty -m "message"</code></td><td>Tạo commit rỗng, hay dùng để kích hoạt lại CI.</td></tr>
+  </tbody>
+</table>
+<h3>git diff: so sánh thay đổi</h3>
+<pre><code>git diff [--staged] [--stat | --name-only] [&lt;commit&gt; [&lt;commit&gt;]] [--] [&lt;path&gt;...]</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git diff</code></td><td>Phần đã sửa nhưng chưa staging.</td></tr>
+    <tr><td><code>git diff --staged</code></td><td>Phần đã staging, tức nội dung của commit sắp tạo.</td></tr>
+    <tr><td><code>git diff HEAD</code></td><td>Tất cả thay đổi so với commit cuối.</td></tr>
+    <tr><td><code>git diff main...feature</code></td><td>Những gì <code>feature</code> thay đổi từ lúc tách khỏi <code>main</code>, giống tab Files changed trên GitHub.</td></tr>
+    <tr><td><code>git diff --stat</code></td><td>Chỉ thống kê số dòng theo từng file.</td></tr>
+    <tr><td><code>git diff --word-diff</code></td><td>So sánh theo từng từ, hợp với văn bản.</td></tr>
+  </tbody>
+</table>
+<h3>git rm và git mv: xóa, đổi tên</h3>
+<pre><code>git rm [-r] [-f] [--cached] &lt;file&gt;...
+git mv [-f] &lt;source&gt; &lt;destination&gt;</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git rm &lt;file&gt;</code></td><td>Xóa file và đưa việc xóa vào staging.</td></tr>
+    <tr><td><code>git rm --cached &lt;file&gt;</code></td><td>Ngừng theo dõi nhưng giữ file trên máy.</td></tr>
+    <tr><td><code>git mv cu.txt moi.txt</code></td><td>Đổi tên file và staging luôn.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="nhanh">Nhánh và gộp nhánh</h2>
+<h3>git branch và git switch: quản lý nhánh</h3>
+<pre><code>git branch [-a | -r] [-vv] [--merged | --no-merged]
+git branch (-m | -d | -D) &lt;branch&gt;
+git switch [-c &lt;new-branch&gt;] [--detach] &lt;branch | commit&gt;</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git branch -vv</code></td><td>Liệt kê nhánh, commit cuối và nhánh upstream.</td></tr>
+    <tr><td><code>git branch -a</code></td><td>Liệt kê cả nhánh trên remote.</td></tr>
+    <tr><td><code>git switch &lt;branch&gt;</code></td><td>Chuyển sang nhánh có sẵn.</td></tr>
+    <tr><td><code>git switch -c &lt;branch&gt;</code></td><td>Tạo nhánh mới rồi chuyển sang.</td></tr>
+    <tr><td><code>git switch -</code></td><td>Quay lại nhánh vừa rời.</td></tr>
+    <tr><td><code>git switch --detach &lt;commit&gt;</code></td><td>Xem lại code tại một commit cũ.</td></tr>
+    <tr><td><code>git branch -m &lt;tên-mới&gt;</code></td><td>Đổi tên nhánh hiện tại.</td></tr>
+    <tr><td><code>git branch -d &lt;branch&gt;</code></td><td>Xóa nhánh đã gộp.</td></tr>
+    <tr><td><code>git branch -D &lt;branch&gt;</code></td><td>Xóa kể cả khi chưa gộp, có thể mất commit.</td></tr>
+  </tbody>
+</table>
+<blockquote><code>git checkout</code> cũ vẫn dùng tốt, nhưng nó gánh cả hai việc là chuyển nhánh và khôi phục file. Từ Git 2.23, hai việc này được tách thành <code>git switch</code> và <code>git restore</code> để đỡ nhầm.</blockquote>
+<h3>git merge: gộp nhánh</h3>
+<pre><code>git merge [--no-ff | --ff-only | --squash] [-m &lt;message&gt;] &lt;branch&gt;
+git merge (--continue | --abort)</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git merge &lt;branch&gt;</code></td><td>Gộp <code>&lt;branch&gt;</code> vào nhánh đang đứng.</td></tr>
+    <tr><td><code>git merge --no-ff &lt;branch&gt;</code></td><td>Luôn tạo merge commit để giữ dấu vết của nhánh.</td></tr>
+    <tr><td><code>git merge --ff-only &lt;branch&gt;</code></td><td>Chỉ gộp khi không cần tạo merge commit, ngược lại thì dừng.</td></tr>
+    <tr><td><code>git merge --squash &lt;branch&gt;</code></td><td>Dồn mọi thay đổi vào staging, bạn tự commit thành một commit duy nhất.</td></tr>
+    <tr><td><code>git merge --abort</code></td><td>Hủy lần merge đang xung đột.</td></tr>
+  </tbody>
+</table>
+<h3>git rebase: xếp lại commit</h3>
+<pre><code>git rebase [-i] [--autosquash] [--autostash] [--onto &lt;newbase&gt;] [&lt;upstream&gt; [&lt;branch&gt;]]
+git rebase (--continue | --skip | --abort | --edit-todo)</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git rebase main</code></td><td>Đặt các commit của nhánh hiện tại lên trên <code>main</code> mới nhất.</td></tr>
+    <tr><td><code>git rebase -i HEAD~3</code></td><td>Sửa, gộp, đổi thứ tự hoặc xóa trong 3 commit cuối.</td></tr>
+    <tr><td><code>git rebase -i --autosquash main</code></td><td>Tự gộp các commit tạo bằng <code>--fixup</code>.</td></tr>
+    <tr><td><code>git rebase --onto main A B</code></td><td>Chuyển phần commit của B không nằm trong A sang <code>main</code>.</td></tr>
+    <tr><td><code>git rebase --abort</code></td><td>Hủy và trở về như trước khi rebase.</td></tr>
+  </tbody>
+</table>
+<p>Trong trình soạn thảo của <code>rebase -i</code>, mỗi commit là một dòng. Đổi từ đầu dòng để chọn hành động:</p>
+<table class="cmd-table">
+  <thead><tr><th>Từ khóa</th><th>Hành động</th></tr></thead>
+  <tbody>
+    <tr><td><code>pick</code></td><td>Giữ nguyên commit.</td></tr>
+    <tr><td><code>reword</code></td><td>Giữ nội dung, sửa message.</td></tr>
+    <tr><td><code>edit</code></td><td>Dừng lại ở commit này để chỉnh sửa.</td></tr>
+    <tr><td><code>squash</code></td><td>Gộp vào commit phía trên và ghép message.</td></tr>
+    <tr><td><code>fixup</code></td><td>Gộp vào commit phía trên và bỏ message.</td></tr>
+    <tr><td><code>drop</code></td><td>Xóa commit.</td></tr>
+  </tbody>
+</table>
+<blockquote><strong>Quy tắc vàng:</strong> không rebase những commit đã push lên nhánh mà người khác đang dùng chung. Rebase tạo ra commit mới, nên lịch sử của họ sẽ lệch với bạn.</blockquote>
+<h3>Merge hay rebase?</h3>
+<ul>
+  <li><strong>Merge</strong> giữ nguyên lịch sử thật, an toàn với nhánh dùng chung.</li>
+  <li><strong>Rebase</strong> cho lịch sử thẳng, dễ đọc, hợp với nhánh cá nhân trước khi mở pull request.</li>
+</ul>
+<h3>git cherry-pick: lấy riêng một commit</h3>
+<pre><code>git cherry-pick [-x] [-n] [-m &lt;parent-number&gt;] &lt;commit&gt;...
+git cherry-pick (--continue | --skip | --abort)</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git cherry-pick &lt;commit&gt;</code></td><td>Chép một commit sang nhánh hiện tại.</td></tr>
+    <tr><td><code>git cherry-pick A^..B</code></td><td>Chép dãy commit từ A đến B, gồm cả A.</td></tr>
+    <tr><td><code>git cherry-pick -x &lt;commit&gt;</code></td><td>Ghi thêm mã commit gốc vào message.</td></tr>
+    <tr><td><code>git cherry-pick -n &lt;commit&gt;</code></td><td>Chỉ lấy thay đổi, chưa commit.</td></tr>
+  </tbody>
+</table>
+<p><strong>Ứng dụng:</strong> bản vá lỗi đã nằm trên <code>main</code> và bạn cần đưa đúng bản vá đó sang nhánh <code>release</code>.</p>
+
+<h2 id="remote">Làm việc với remote</h2>
+<h3>git remote: quản lý địa chỉ remote</h3>
+<pre><code>git remote [-v]
+git remote add &lt;name&gt; &lt;url&gt;
+git remote set-url &lt;name&gt; &lt;new-url&gt;
+git remote (rename &lt;old&gt; &lt;new&gt; | remove &lt;name&gt;)</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git remote -v</code></td><td>Xem tên và địa chỉ các remote.</td></tr>
+    <tr><td><code>git remote add origin &lt;url&gt;</code></td><td>Nối repo trên máy với repo trên GitHub.</td></tr>
+    <tr><td><code>git remote set-url origin &lt;url&gt;</code></td><td>Đổi địa chỉ, ví dụ từ HTTPS sang SSH.</td></tr>
+    <tr><td><code>git remote show origin</code></td><td>Xem chi tiết các nhánh của remote.</td></tr>
+  </tbody>
+</table>
+<h3>git fetch và git pull: lấy thay đổi về</h3>
+<pre><code>git fetch [--all] [--prune] [--tags] [&lt;remote&gt; [&lt;branch&gt;]]
+git pull [--rebase | --no-rebase | --ff-only] [--autostash] [&lt;remote&gt; [&lt;branch&gt;]]</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git fetch</code></td><td>Tải commit mới về, không đụng tới code đang làm.</td></tr>
+    <tr><td><code>git fetch --prune</code></td><td>Tải về và dọn tham chiếu của các nhánh đã bị xóa trên remote.</td></tr>
+    <tr><td><code>git pull</code></td><td>Chạy <code>fetch</code> rồi tích hợp vào nhánh hiện tại.</td></tr>
+    <tr><td><code>git pull --rebase</code></td><td>Fetch rồi đặt commit của bạn lên trên.</td></tr>
+    <tr><td><code>git pull --rebase --autostash</code></td><td>Như trên, tự cất và trả lại phần chưa commit.</td></tr>
+  </tbody>
+</table>
+<p>Khi nhánh trên máy và trên remote đều có commit riêng, <code>git pull</code> không kèm tùy chọn sẽ dừng lại. Hãy chọn <code>--rebase</code> hoặc <code>--no-rebase</code>, hoặc đặt sẵn <code>pull.rebase</code> như ở phần cấu hình.</p>
+<h3>git push: đẩy thay đổi lên</h3>
+<pre><code>git push [-u] [--force-with-lease] [--tags] [-n] [&lt;remote&gt; [&lt;branch&gt;]]
+git push &lt;remote&gt; --delete &lt;branch&gt;</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git push -u origin &lt;branch&gt;</code></td><td>Đẩy lần đầu và ghi nhớ upstream. Các lần sau chỉ cần <code>git push</code>.</td></tr>
+    <tr><td><code>git push --force-with-lease</code></td><td>Ghi đè nhánh remote, nhưng từ chối nếu remote có commit mà máy bạn chưa biết.</td></tr>
+    <tr><td><code>git push origin --delete &lt;branch&gt;</code></td><td>Xóa nhánh trên remote.</td></tr>
+    <tr><td><code>git push origin &lt;tag&gt;</code></td><td>Đẩy một tag.</td></tr>
+    <tr><td><code>git push -n</code></td><td>Chạy thử, không đẩy thật.</td></tr>
+  </tbody>
+</table>
+<blockquote>Sau khi rebase hoặc amend, hãy dùng <code>--force-with-lease</code> thay cho <code>--force</code>. <code>--force</code> ghi đè vô điều kiện và có thể xóa mất commit của đồng đội.</blockquote>
+
+<h2 id="lich-su">Xem lịch sử và tìm kiếm</h2>
+<h3>git log: xem lịch sử</h3>
+<pre><code>git log [--oneline] [--graph] [--all] [-n &lt;số&gt;] [-p | --stat]
+        [--author=&lt;tên&gt;] [--since=&lt;ngày&gt;] [--grep=&lt;mẫu&gt;] [&lt;range&gt;] [--] [&lt;path&gt;...]</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git log --oneline --graph --all</code></td><td>Vẽ cây lịch sử gọn của mọi nhánh.</td></tr>
+    <tr><td><code>git log -5 --stat</code></td><td>5 commit gần nhất kèm danh sách file thay đổi.</td></tr>
+    <tr><td><code>git log -p -- &lt;file&gt;</code></td><td>Lịch sử thay đổi chi tiết của một file.</td></tr>
+    <tr><td><code>git log --follow -- &lt;file&gt;</code></td><td>Theo dõi file kể cả trước khi đổi tên.</td></tr>
+    <tr><td><code>git log --author="Huy" --since="2 weeks ago"</code></td><td>Lọc theo tác giả và thời gian.</td></tr>
+    <tr><td><code>git log --grep="login"</code></td><td>Tìm trong commit message.</td></tr>
+    <tr><td><code>git log -S "tenHam"</code></td><td>Tìm commit đã thêm hoặc xóa chuỗi này trong code.</td></tr>
+    <tr><td><code>git log main..feature</code></td><td>Các commit <code>feature</code> có mà <code>main</code> chưa có.</td></tr>
+  </tbody>
+</table>
+<h3>git show, git blame và git grep</h3>
+<pre><code>git show [--stat] [&lt;commit&gt; | &lt;commit&gt;:&lt;file&gt;]
+git blame [-w] [-L &lt;start&gt;,&lt;end&gt;] [&lt;commit&gt;] [--] &lt;file&gt;
+git grep [-n] [-i] &lt;mẫu&gt; [&lt;commit&gt;]</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git show &lt;commit&gt;</code></td><td>Xem nội dung một commit.</td></tr>
+    <tr><td><code>git show HEAD~2:src/app.js</code></td><td>Xem file ở thời điểm 2 commit trước.</td></tr>
+    <tr><td><code>git blame -L 10,20 &lt;file&gt;</code></td><td>Ai sửa lần cuối các dòng 10 đến 20.</td></tr>
+    <tr><td><code>git blame -w &lt;file&gt;</code></td><td>Bỏ qua các thay đổi chỉ về khoảng trắng.</td></tr>
+    <tr><td><code>git grep -n "TODO"</code></td><td>Tìm trong các file được theo dõi, kèm số dòng.</td></tr>
+  </tbody>
+</table>
+<h3>git bisect: tìm commit gây lỗi</h3>
+<pre><code>git bisect start [&lt;bad&gt; [&lt;good&gt;...]]
+git bisect (good | bad | skip) [&lt;commit&gt;]
+git bisect run &lt;command&gt;
+git bisect reset</code></pre>
+<p>Git tìm nhị phân giữa một commit tốt và một commit lỗi, nên 1.000 commit chỉ cần khoảng 10 lần thử:</p>
+<pre><code>git bisect start
+git bisect bad                 <span class="cmt"># Bản hiện tại bị lỗi</span>
+git bisect good v1.0           <span class="cmt"># Bản v1.0 còn chạy tốt</span>
+<span class="cmt"># Git chuyển tới commit ở giữa. Chạy thử rồi trả lời good hoặc bad, lặp lại tới khi ra kết quả</span>
+git bisect reset               <span class="cmt"># Quay về nhánh ban đầu</span></code></pre>
+<p>Nếu có test tự động, thay phần trả lời thủ công bằng <code>git bisect run npm test</code>.</p>
+
+<h2 id="hoan-tac">Hoàn tác và cứu dữ liệu</h2>
+<h3>Chọn lệnh nào?</h3>
+<table class="cmd-table">
+  <thead><tr><th>Tình huống</th><th>Lệnh</th></tr></thead>
+  <tbody>
+    <tr><td>Bỏ phần đang sửa trong một file</td><td><code>git restore &lt;file&gt;</code></td></tr>
+    <tr><td>Bỏ file khỏi staging, giữ nội dung</td><td><code>git restore --staged &lt;file&gt;</code></td></tr>
+    <tr><td>Sửa message của commit cuối</td><td><code>git commit --amend</code></td></tr>
+    <tr><td>Bỏ commit cuối, giữ thay đổi</td><td><code>git reset --soft HEAD~1</code></td></tr>
+    <tr><td>Bỏ commit cuối, xóa luôn thay đổi</td><td><code>git reset --hard HEAD~1</code></td></tr>
+    <tr><td>Hoàn tác commit đã push</td><td><code>git revert &lt;commit&gt;</code></td></tr>
+    <tr><td>Lấy lại commit lỡ xóa</td><td><code>git reflog</code> rồi <code>git branch &lt;tên&gt; &lt;commit&gt;</code></td></tr>
+  </tbody>
+</table>
+<h3>git restore: khôi phục file</h3>
+<pre><code>git restore [--source=&lt;commit&gt;] [--staged] [--worktree] [-p] [--] &lt;file&gt;...</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git restore &lt;file&gt;</code></td><td>Bỏ phần sửa chưa staging. Không lấy lại được.</td></tr>
+    <tr><td><code>git restore --staged &lt;file&gt;</code></td><td>Rút file khỏi staging.</td></tr>
+    <tr><td><code>git restore --staged --worktree &lt;file&gt;</code></td><td>Đưa file về đúng như commit cuối.</td></tr>
+    <tr><td><code>git restore --source=HEAD~2 &lt;file&gt;</code></td><td>Lấy lại file từ 2 commit trước.</td></tr>
+  </tbody>
+</table>
+<h3>git reset: lùi nhánh về commit cũ</h3>
+<pre><code>git reset [--soft | --mixed | --hard | --keep] [&lt;commit&gt;]</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Chế độ</th><th>Điều xảy ra với các thay đổi</th></tr></thead>
+  <tbody>
+    <tr><td><code>--soft</code></td><td>Giữ trong staging, sẵn sàng commit lại.</td></tr>
+    <tr><td><code>--mixed</code> (mặc định)</td><td>Giữ trong working tree, bỏ khỏi staging.</td></tr>
+    <tr><td><code>--hard</code></td><td>Xóa sạch ở cả staging lẫn working tree.</td></tr>
+    <tr><td><code>--keep</code></td><td>Lùi commit nhưng giữ phần sửa chưa commit, dừng lại nếu có nguy cơ ghi đè.</td></tr>
+  </tbody>
+</table>
+<h3>git revert: đảo ngược bằng commit mới</h3>
+<pre><code>git revert [-n] [-m &lt;parent-number&gt;] &lt;commit&gt;...
+git revert (--continue | --skip | --abort)</code></pre>
+<p><code>git revert</code> không xóa lịch sử mà tạo thêm một commit làm điều ngược lại, nên an toàn với nhánh dùng chung. Với merge commit, cần chỉ rõ nhánh chính để giữ lại: <code>git revert -m 1 &lt;merge-commit&gt;</code>.</p>
+<h3>git reflog: cỗ máy thời gian</h3>
+<pre><code>git reflog [show] [&lt;branch&gt;]</code></pre>
+<p>Git ghi lại mọi vị trí mà <code>HEAD</code> từng đứng. Mặc định, các commit không còn thuộc nhánh nào vẫn được giữ trong reflog 30 ngày, nên lỡ <code>reset --hard</code> hay xóa nhầm nhánh thì vẫn cứu được:</p>
+<pre><code>git reflog                     <span class="cmt"># Tìm mã commit trước khi lỡ tay</span>
+git branch cuu-ho a1b2c3d      <span class="cmt"># Tạo nhánh mới tại commit đó</span></code></pre>
+<p>Reflog chỉ cứu được những gì đã commit. Phần sửa chưa từng commit hoặc staging thì không.</p>
+<h3>git clean: xóa file chưa theo dõi</h3>
+<pre><code>git clean [-n] [-f] [-d] [-x | -X] [--] [&lt;path&gt;...]</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git clean -nd</code></td><td>Chạy thử, liệt kê file và thư mục sẽ bị xóa.</td></tr>
+    <tr><td><code>git clean -fd</code></td><td>Xóa thật các file và thư mục chưa theo dõi.</td></tr>
+    <tr><td><code>git clean -fdX</code></td><td>Chỉ xóa những thứ bị <code>.gitignore</code> bỏ qua, như thư mục build.</td></tr>
+  </tbody>
+</table>
+<blockquote><code>git reset --hard</code>, <code>git restore</code> và <code>git clean -f</code> xóa thay đổi chưa commit mà không hỏi lại. Hãy chạy <code>git status</code> trước, hoặc <code>git stash -u</code> nếu còn phân vân.</blockquote>
+
+<h2 id="nang-cao">Công cụ nâng cao</h2>
+<h3>git stash: cất tạm thay đổi</h3>
+<pre><code>git stash [push] [-u] [-S] [-p] [-m &lt;message&gt;] [--] [&lt;file&gt;...]
+git stash (list | show [-p] | apply | pop | drop) [&lt;stash&gt;]
+git stash clear</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git stash -u</code></td><td>Cất mọi thay đổi, kể cả file mới.</td></tr>
+    <tr><td><code>git stash push -m "message" &lt;file&gt;</code></td><td>Cất riêng một file kèm ghi chú.</td></tr>
+    <tr><td><code>git stash list</code></td><td>Xem danh sách đã cất.</td></tr>
+    <tr><td><code>git stash pop</code></td><td>Lấy ra bản mới nhất và xóa khỏi danh sách.</td></tr>
+    <tr><td><code>git stash apply stash@{1}</code></td><td>Lấy ra bản chỉ định, vẫn giữ trong danh sách.</td></tr>
+    <tr><td><code>git stash show -p</code></td><td>Xem nội dung bản cất mới nhất.</td></tr>
+  </tbody>
+</table>
+<h3>git tag: đánh dấu phiên bản</h3>
+<pre><code>git tag [-a] [-m &lt;message&gt;] &lt;tag&gt; [&lt;commit&gt;]
+git tag (-l [&lt;mẫu&gt;] | -d &lt;tag&gt;)</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git tag -a v1.0.0 -m "Bản 1.0.0"</code></td><td>Tạo tag có chú thích, nên dùng khi phát hành.</td></tr>
+    <tr><td><code>git tag -l "v1.*"</code></td><td>Lọc tag theo mẫu.</td></tr>
+    <tr><td><code>git push origin v1.0.0</code></td><td>Đẩy tag lên remote, vì <code>git push</code> thường không gửi tag.</td></tr>
+    <tr><td><code>git push origin --delete v1.0.0</code></td><td>Xóa tag trên remote.</td></tr>
+  </tbody>
+</table>
+<h3>git worktree: mở nhiều nhánh cùng lúc</h3>
+<pre><code>git worktree add [-b &lt;new-branch&gt;] &lt;path&gt; [&lt;branch&gt;]
+git worktree (list | remove &lt;path&gt; | prune)</code></pre>
+<p><strong>Ứng dụng:</strong> đang làm dở tính năng thì cần sửa gấp trên <code>main</code>. Chạy <code>git worktree add ../hotfix main</code> để có thêm một thư mục đứng ở nhánh <code>main</code>, không cần stash. Xong việc thì <code>git worktree remove ../hotfix</code>. Mỗi nhánh chỉ mở được ở một worktree.</p>
+<h3>git submodule: nhúng repo khác</h3>
+<pre><code>git submodule add &lt;url&gt; [&lt;path&gt;]
+git submodule update [--init] [--recursive] [--remote]</code></pre>
+<table class="cmd-table">
+  <thead><tr><th>Lệnh</th><th>Tác dụng</th></tr></thead>
+  <tbody>
+    <tr><td><code>git submodule add &lt;url&gt; libs/ui</code></td><td>Nhúng một repo vào thư mục <code>libs/ui</code>.</td></tr>
+    <tr><td><code>git submodule update --init --recursive</code></td><td>Tải nội dung submodule sau khi clone thiếu.</td></tr>
+    <tr><td><code>git submodule update --remote</code></td><td>Cập nhật submodule lên commit mới nhất của remote.</td></tr>
+  </tbody>
+</table>
+<h3>git history: lệnh mới đang thử nghiệm</h3>
+<p>Từ Git 2.54 có thêm <code>git history</code> để sửa commit cũ gọn hơn <code>rebase -i</code>, ví dụ <code>git history reword &lt;commit&gt;</code> sửa message và <code>git history split &lt;commit&gt;</code> tách đôi một commit. Tài liệu Git vẫn ghi lệnh này là thử nghiệm và cách hoạt động có thể thay đổi, nên hiện tại <code>rebase -i</code> vẫn là lựa chọn chắc chắn.</p>
+
+<h2 id="ung-dung">Ứng dụng thực tế</h2>
+<h3>1. Đưa dự án có sẵn lên GitHub</h3>
+<p>Tạo một repo trống trên GitHub, rồi chạy trong thư mục dự án:</p>
+<pre><code>git init -b main
+git add .
+git commit -m "Initial commit"
+git remote add origin git@github.com:&lt;user&gt;/&lt;repo&gt;.git
+git push -u origin main</code></pre>
+<h3>2. Làm tính năng mới và mở pull request</h3>
+<pre><code>git switch main
+git pull
+git switch -c feature/login
+<span class="cmt"># Viết code, rồi lưu lại</span>
+git add -p
+git commit -m "Thêm trang đăng nhập"
+git push -u origin feature/login</code></pre>
+<p>Mở pull request trên GitHub. Sau khi được gộp, dọn dẹp:</p>
+<pre><code>git switch main
+git pull --prune
+git branch -d feature/login</code></pre>
+<p>Nếu pull request được gộp bằng Squash hoặc Rebase, Git có thể báo nhánh chưa gộp. Khi chắc chắn code đã ở trên <code>main</code>, dùng <code>git branch -D</code>.</p>
+<h3>3. Cập nhật nhánh theo main mới nhất</h3>
+<pre><code>git fetch origin
+git rebase origin/main
+git push --force-with-lease</code></pre>
+<h3>4. Xử lý xung đột</h3>
+<p>Khi hai bên cùng sửa một chỗ, Git đánh dấu trong file như sau:</p>
+<pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Nội dung ở nhánh hiện tại
+=======
+Nội dung ở nhánh được gộp vào
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; feature/login</code></pre>
+<ol>
+  <li>Chạy <code>git status</code> để xem các file đang xung đột.</li>
+  <li>Mở từng file, giữ lại nội dung đúng và xóa ba dòng đánh dấu.</li>
+  <li>Chạy <code>git add &lt;file&gt;</code> cho từng file đã xử lý.</li>
+  <li>Chạy <code>git merge --continue</code> hoặc <code>git rebase --continue</code>. Muốn bỏ cuộc thì thay bằng <code>--abort</code>.</li>
+</ol>
+<p>Muốn lấy nguyên một phía: <code>git checkout --ours &lt;file&gt;</code> hoặc <code>git checkout --theirs &lt;file&gt;</code>. Lưu ý khi rebase, hai phía bị đảo: <code>--ours</code> là nhánh đích, <code>--theirs</code> là commit của bạn.</p>
+<h3>5. Lỡ commit vào main</h3>
+<p>Khi commit chưa được push, chuyển nó sang nhánh mới:</p>
+<pre><code>git branch feature/moi         <span class="cmt"># Giữ commit ở nhánh mới</span>
+git reset --keep HEAD~1        <span class="cmt"># Lùi main lại 1 commit</span>
+git switch feature/moi</code></pre>
+<h3>6. Gộp nhiều commit lặt vặt thành một</h3>
+<pre><code>git reset --soft HEAD~3
+git commit -m "Hoàn thiện trang đăng nhập"</code></pre>
+<h3>7. Lỡ commit mật khẩu hoặc API key</h3>
+<ol>
+  <li><strong>Thu hồi key ngay</strong> và tạo key mới. Khi đã push, hãy coi như key đã lộ, vì xóa khỏi lịch sử không thu hồi được bản người khác đã tải.</li>
+  <li>Ngừng theo dõi file: <code>git rm --cached .env</code>, thêm <code>.env</code> vào <code>.gitignore</code>, rồi commit.</li>
+  <li>Nếu cần xóa khỏi toàn bộ lịch sử, dùng công cụ <a href="https://github.com/newren/git-filter-repo">git-filter-repo</a> và báo cho cả nhóm clone lại.</li>
+</ol>
+<h3>8. Phát hành phiên bản</h3>
+<pre><code>git switch main
+git pull
+git tag -a v1.2.0 -m "Phát hành 1.2.0"
+git push origin v1.2.0</code></pre>
+
+<h2 id="meo">Mẹo dùng hằng ngày</h2>
+<ul>
+  <li><strong>Commit nhỏ, một mục đích.</strong> Dễ review, dễ revert và dễ tìm lỗi bằng <code>bisect</code>.</li>
+  <li><strong>Viết message rõ ràng.</strong> Dòng đầu ngắn gọn, nêu việc commit làm. Cần giải thích lý do thì cách một dòng trống rồi viết tiếp.</li>
+  <li><strong>Fetch thường xuyên.</strong> <code>git fetch</code> không đụng tới code đang làm nên chạy lúc nào cũng được.</li>
+  <li><strong>Xem lại trước khi commit.</strong> <code>git diff --staged</code> giúp phát hiện code debug còn sót.</li>
+  <li><strong>Bình tĩnh khi lỡ tay.</strong> Thứ gì đã commit thì gần như luôn tìm lại được bằng <code>git reflog</code>.</li>
+</ul>
+<p>Vài alias đáng cài:</p>
+<pre><code>git config --global alias.lg "log --oneline --graph --all"
+git config --global alias.last "log -1 --stat"
+git config --global alias.unstage "restore --staged"</code></pre>
+<p>Nội dung được đối chiếu với tài liệu của Git 2.98. Kiểm tra phiên bản trên máy bằng <code>git --version</code>, và tra cứu đầy đủ tại <a href="https://git-scm.com/docs">git-scm.com/docs</a>.</p>
