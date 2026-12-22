@@ -12,8 +12,6 @@
 
 export const site = {
   author: "Do Gia Huy",
-  role: "Software Engineer",
-  tagline: "Xây dựng sản phẩm gọn gàng, nhanh và đẹp.",
 };
 
 /** Thể loại blog — thứ tự ở đây là thứ tự trên thanh menu dọc. */
@@ -31,27 +29,6 @@ export const posts = [
     date: "2026-12-23",
     category: "it",
     excerpt: "Bảng tra cứu các lệnh Git thường dùng: cú pháp, tùy chọn quan trọng và cách áp dụng vào tình huống thực tế.",
-  },
-  {
-    slug: "blog-1",
-    title: "Blog 1",
-    date: "2026-12-17",
-    category: "it",
-    excerpt: "Bài viết mẫu đầu tiên. Thay tiêu đề, mô tả và nội dung bằng bài viết thật của bạn.",
-  },
-  {
-    slug: "blog-2",
-    title: "Blog 2",
-    date: "2026-12-10",
-    category: "boardgame",
-    excerpt: "Bài viết mẫu thứ hai, thuộc thể loại Boardgame.",
-  },
-  {
-    slug: "blog-3",
-    title: "Blog 3",
-    date: "2026-12-01",
-    category: "doi-song",
-    excerpt: "Bài viết mẫu thứ ba, thuộc thể loại Đời sống.",
   },
 ];
 

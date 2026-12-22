@@ -11,7 +11,7 @@ Trang web cá nhân của **Do Gia Huy**: https://giahuyjqk1706.github.io
 ```
 index.html               Trang Profile (giới thiệu)
 blog/index.html          Danh sách blog + menu dọc thể loại (?category=it)
-blog/post.html           Trang bài viết (?slug=blog-1)
+blog/post.html           Trang bài viết (?slug=cheatsheet-git)
 projects/index.html      Danh sách dự án / sản phẩm
 projects/detail.html     Chi tiết dự án (?slug=du-an-abc)
 404.html                 Trang không tìm thấy
@@ -29,17 +29,18 @@ src/input.css            Nguồn Tailwind + kiểu nội dung (.prose-content)
    - `<h2>` = BIG SECTION (gạch dưới dày màu lục bảo), `<h3>` = Section
    - `<p class="lead">` = câu mở đầu in nghiêng, căn giữa
    - dùng được `p, ul, ol, strong, a, code, pre, blockquote, img, table`
+   - xem `content/blog/cheatsheet-git.html` làm mẫu (mục lục, bảng, khối code)
 2. Thêm một mục vào mảng `posts` trong `assets/js/data.js` (cùng `slug`, `date` dạng `YYYY-MM-DD`, `category` là id trong `blogCategories`).
 
 Thêm thể loại: sửa mảng `blogCategories` trong `assets/js/data.js`.
-Thêm dự án: tạo `content/projects/<slug>.html` và thêm mục vào `projects`.
+Thêm dự án: tạo `content/projects/<slug>.html` (mẫu: `du-an-abc.html`) và thêm mục vào `projects`, gồm `slug`, `title`, `category` (id trong `projectCategories`), `summary`, `tags`, `links.repo`, `links.demo`.
 
 ## Phát triển
 
 ```bash
 npm install
 npm run dev       # Tailwind watch, tự build lại CSS khi sửa HTML/JS/CSS
-npm run serve     # hoặc: python3 -m http.server 5173
+python3 -m http.server 5173   # xem thử tại http://localhost:5173
 ```
 
 Chỉ khi dùng class Tailwind **mới** mới cần build lại CSS (`npm run build`) rồi commit `assets/css/style.css`.
