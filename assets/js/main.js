@@ -129,5 +129,4 @@ export const icons = {
   folder: (c) => svg('<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>', c),
   dice: (c) => svg('<rect width="18" height="18" x="3" y="3" rx="3"/><path d="M8 8h.01M16 8h.01M12 12h.01M8 16h.01M16 16h.01"/>', c),
   code: (c) => svg('<path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/>', c),
-  clock: (c) => svg('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>', c),
 };
