@@ -1,0 +1,185 @@
+<!-- Nội dung bài viết: chỉ viết phần thân. h2 = BIG SECTION, h3 = Section -->
+<p class="lead">Go và Rust không có class. React khuyên đừng viết class. Java, ngôn ngữ từng bắt cả dòng Hello World phải chui vào class, nay cũng đã bỏ luật đó. Chuyện gì đang xảy ra với OOP?</p>
+<h3>Mục lục</h3>
+<ol>
+  <li><a href="#oop-nao">Ta đang nói về OOP nào?</a></li>
+  <li><a href="#khoa-hoc">Sai lầm về mặt khoa học máy tính</a></li>
+  <li><a href="#thuc-te">Sai lầm khi bước ra đời thật</a></li>
+  <li><a href="#ngon-ngu-moi">Ngôn ngữ đời mới quay lưng</a></li>
+  <li><a href="#java">Đến Java cũng đổi ý</a></li>
+  <li><a href="#loi-ich">Công bằng với OOP</a></li>
+  <li><a href="#ket">Kết</a></li>
+  <li><a href="#nguon">Nguồn trích dẫn</a></li>
+</ol>
+
+<h2 id="oop-nao">Ta đang nói về OOP nào?</h2>
+<p>Mỗi lần OOP bị chê, sẽ có người đáp: "Đó không phải OOP thật, bạn dùng sai rồi". Vậy nên phải chốt định nghĩa trước. OOP trong bài này là thứ được dạy ở đa số trường đại học và được dùng ở đa số công ty: mọi thứ là class, dữ liệu gói chung với hành vi, và các class xếp thành cây kế thừa.</p>
+<p>Điều thú vị là Alan Kay, người được ghi nhận đã đặt ra cái tên "object-oriented", cũng không ưa phiên bản ấy. Năm 1998, ông viết trong mailing list của Squeak:</p>
+<blockquote>"I'm sorry that I long ago coined the term "objects" for this topic because it gets many people to focus on the lesser idea. The big idea is "messaging"."<br><strong>Alan Kay, 1998</strong> <a href="https://lists.squeakfoundation.org/pipermail/squeak-dev/1998-October/017209.html">[1]</a></blockquote>
+<p>Ông xin lỗi vì cái tên "object" khiến người ta chú ý vào ý tưởng nhỏ hơn, còn ý tưởng lớn là các thành phần gửi thông điệp cho nhau. Năm 2003, ông kể thêm rằng mình không thích cách Simula làm kế thừa, nên đã để kế thừa ra ngoài thiết kế cho tới khi hiểu nó rõ hơn <a href="https://userpage.fu-berlin.de/~ram/pub/pub_jf47ht81Ht/doc_kay_oop_en">[2]</a>. Nói cách khác, thứ được giảng như trụ cột của OOP lại là thứ người đặt tên cho OOP từng gạt sang một bên.</p>
+
+<h2 id="khoa-hoc">Sai lầm về mặt khoa học máy tính</h2>
+<h3>Kế thừa phá vỡ đóng gói</h3>
+<p>Sách giáo khoa liệt kê đóng gói và kế thừa cạnh nhau như hai người bạn. Thực ra chúng chống lại nhau. Đóng gói nói rằng bên ngoài không cần biết bên trong làm gì. Kế thừa lại buộc class con phải biết class cha làm gì bên trong thì mới chạy đúng. Joshua Bloch, người thiết kế bộ Collections của Java, viết thẳng trong <em>Effective Java</em>:</p>
+<blockquote>"Unlike method invocation, inheritance violates encapsulation."<br><strong>Joshua Bloch, Effective Java, Item 18</strong> <a href="https://cs108.epfl.ch/archive/21/c/i/EffectiveJava_Item18.pdf">[3]</a></blockquote>
+<p>Ví dụ kinh điển của ông, viết gọn lại, là một <code>HashSet</code> biết đếm số phần tử từng được thêm vào:</p>
+<pre><code>class CountingSet&lt;E&gt; extends HashSet&lt;E&gt; {
+    int added = 0;
+
+    @Override public boolean add(E e) {
+        added++;
+        return super.add(e);
+    }
+
+    @Override public boolean addAll(Collection&lt;? extends E&gt; c) {
+        added += c.size();
+        return super.addAll(c);
+    }
+}
+
+var set = new CountingSet&lt;String&gt;();
+set.addAll(List.of("A", "B", "C"));
+System.out.println(set.added);   <span class="cmt">// In ra 6, không phải 3</span></code></pre>
+<p>Từng dòng đều hợp lý, vậy mà kết quả sai. Lý do là <code>addAll</code> của class cha âm thầm gọi lại <code>add</code>, mà <code>add</code> thì đã bị class con ghi đè, nên mỗi phần tử bị đếm hai lần. Muốn sửa, bạn phải biết chi tiết cài đặt của <code>HashSet</code>, thứ mà đóng gói hứa rằng bạn không cần biết. Và nếu phiên bản Java sau đổi chi tiết ấy, code của bạn có thể hỏng dù không ai chạm vào. Giới nghiên cứu gọi đây là <em>fragile base class</em>, class cha mong manh.</p>
+
+<h3>"Là một" trong đời thường không phải "là một" trong toán học</h3>
+<p>Ai học OOP cũng được dạy: thấy quan hệ "A là một B" thì cho A kế thừa B. Hình vuông là một hình chữ nhật, vậy <code>Square extends Rectangle</code>. Nhưng hình chữ nhật cho phép đổi chiều rộng mà giữ nguyên chiều cao, còn hình vuông thì không. Hàm nào tin vào tính chất đó sẽ sai ngay khi nhận một hình vuông.</p>
+<p>Năm 1994, Barbara Liskov và Jeannette Wing đưa ra điều kiện chặt chẽ cho kiểu con: tính chất nào chứng minh được với đối tượng kiểu cha thì cũng phải đúng với đối tượng kiểu con <a href="https://www.cs.columbia.edu/~wing/publications/LiskovWing94.pdf">[4]</a>. Trớ trêu ở chỗ trình biên dịch Java hay C++ không kiểm tra điều đó. Nó chỉ kiểm tra tên hàm và kiểu tham số. Ngôn ngữ trao cho bạn một công cụ có điều kiện sử dụng rất ngặt nghèo, rồi im lặng khi bạn dùng sai.</p>
+
+<h3>Mọi thứ là đối tượng, tức là chẳng nói gì cả</h3>
+<p>Alexander Stepanov là cha đẻ của STL, phần được dùng nhiều bậc nhất trong thư viện chuẩn C++. Ông chê OOP cả về kỹ thuật lẫn triết lý:</p>
+<blockquote>"I find OOP technically unsound. [...] I find OOP philosophically unsound. It claims that everything is an object. Even if it is true it is not very interesting - saying that everything is an object is saying nothing at all."<br><strong>Alexander Stepanov</strong> <a href="https://c2wiki.gothdyke.mom/ObjectOrientationIsaHoax.html">[5]</a></blockquote>
+<p>Phần kỹ thuật của lời chê này rất cụ thể. Phương thức trong OOP xoay quanh một đối tượng duy nhất đứng trước dấu chấm, trong khi nhiều bài toán cần nhiều kiểu ngang hàng nhau. Phép cộng <code>a + b</code> thuộc về <code>a</code> hay <code>b</code>? Hàm <code>sort</code> thuộc về mảng, về phần tử hay về phép so sánh? Vì vậy STL tách thuật toán khỏi cấu trúc dữ liệu: một hàm <code>std::sort</code> dùng được cho mọi dãy cho phép truy cập ngẫu nhiên, không cần dãy nào phải kế thừa từ class nào.</p>
+
+<h3>Dễ thêm kiểu, khó thêm hành vi</h3>
+<p>Philip Wadler gọi đây là <em>expression problem</em> <a href="https://homepages.inf.ed.ac.uk/wadler/papers/expression/expression.txt">[6]</a>. Khi hành vi nằm trong class, thêm một kiểu mới rất dễ, chỉ việc viết thêm class. Nhưng thêm một thao tác mới thì phải mở toàn bộ các class ra sửa. Cách tổ chức theo hàm có điểm yếu ngược lại, nên không bên nào thắng tuyệt đối. Vấn đề là OOP cổ điển ép bạn chọn sẵn một bên cho mọi bài toán, rồi khi chọn nhầm thì đưa cho bạn Visitor pattern, một nghi thức dài dòng để mô phỏng thứ mà ngôn ngữ khác gọi là <code>match</code>.</p>
+
+<h3>Phần cứng không nghĩ bằng đối tượng</h3>
+<p>CPU hiện đại tính rất nhanh nhưng chờ bộ nhớ rất lâu, nên nó thích dữ liệu nằm liền nhau. Một mảng đối tượng trong Java lại thường là mảng con trỏ, mỗi con trỏ dẫn tới một vùng nhớ có thể nằm rải rác, và mỗi lần nhảy có thể là một lần cache miss. Tài liệu của Unity dạy đúng chuyện này: cách tổ chức theo đối tượng dễ hiểu với con người nhưng kém hiệu quả với CPU, và khi chuyển sang thiết kế hướng dữ liệu thì nên gác lại đóng gói, kế thừa và đa hình <a href="https://learn.unity.com/course/dots-best-practices/tutorial/part-1-understand-data-oriented-design">[7]</a>. Game, nơi mỗi khung hình chỉ có khoảng 16 mili giây, từng được coi là đất diễn của OOP: nhân vật là đối tượng, quái vật là đối tượng. Nay chính nơi đó lại đi tìm đường khác.</p>
+
+<h2 id="thuc-te">Sai lầm khi bước ra đời thật</h2>
+<h3>Đời thật không phải cái cây</h3>
+<p>Lời quảng cáo hấp dẫn nhất của OOP là "mô phỏng thế giới thực". Hãy thử với một trường đại học: có <code>Person</code>, dưới đó là <code>Student</code> và <code>Employee</code>. Rồi một bạn sinh viên cao học đi làm trợ giảng, vừa là sinh viên vừa là nhân viên. Tháng sau bạn ấy tốt nghiệp và ở lại làm giảng viên. Trong đời thật, đó vẫn là một con người. Trong cây kế thừa, bạn phải hủy đối tượng cũ, tạo đối tượng mới, hoặc đẻ ra một class <code>StudentEmployee</code> mà không ai muốn bảo trì.</p>
+<p>Con người có vai trò, và vai trò thì thay đổi, chồng lên nhau, có ngày bắt đầu và ngày kết thúc. "Có vai trò" là quan hệ sở hữu, không phải bản chất bẩm sinh. Sinh học mất hàng thế kỷ xếp loài vào cây phân loại mà vẫn phải đau đầu với thú mỏ vịt, một con thú có vú đẻ trứng. Phần mềm quản lý kho hàng của bạn, nơi yêu cầu đổi theo từng cuộc họp, khó mà may mắn hơn.</p>
+
+<h3>Muốn quả chuối, được cả khu rừng</h3>
+<p>Lời hứa thứ hai là tái sử dụng. Joe Armstrong, cha đẻ của Erlang, trả lời bằng một câu đã thành giai thoại:</p>
+<blockquote>"You wanted a banana but what you got was a gorilla holding the banana and the entire jungle."<br><strong>Joe Armstrong, trong sách Coders at Work</strong> <a href="https://www.johndcook.com/blog/2011/07/19/you-wanted-banana/">[8]</a></blockquote>
+<p>Bạn chỉ cần một hàm tính thuế. Nhưng nó nằm trong <code>Invoice</code>, <code>Invoice</code> kế thừa <code>BaseDocument</code>, <code>BaseDocument</code> cần kết nối cơ sở dữ liệu, và thế là để tính một phép nhân, bạn phải dựng cả hệ thống. Ai từng viết unit test mà phải mock bảy đối tượng thì đã gặp con khỉ đột ấy rồi.</p>
+
+<h3>Thư viện chuẩn cũng sập bẫy</h3>
+<p>Có thể bạn nghĩ chỉ người mới mới lạm dụng kế thừa. Vậy hãy nhìn vào chính Java. <code>Stack</code> trong thư viện chuẩn kế thừa <code>Vector</code>, nên nó nhận luôn mọi phương thức của <code>Vector</code>, kể cả những thứ một ngăn xếp không bao giờ được phép có:</p>
+<pre><code>var stack = new Stack&lt;String&gt;();
+stack.push("A");
+stack.push("B");
+stack.add(0, "C");           <span class="cmt">// Nhét thẳng xuống đáy ngăn xếp</span>
+System.out.println(stack);   <span class="cmt">// [C, A, B]</span></code></pre>
+<p>Bloch gọi thẳng đây là vi phạm hiển nhiên: ngăn xếp không phải là vector, nên <code>Stack</code> không nên kế thừa <code>Vector</code> <a href="https://cs108.epfl.ch/archive/21/c/i/EffectiveJava_Item18.pdf">[3]</a>. Nhưng đã phát hành thì không rút lại được, vì quá nhiều chương trình đang dựa vào nó. Tài liệu Java ngày nay đành khuyên mọi người ưu tiên <code>Deque</code> thay cho <code>Stack</code> <a href="https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/Stack.java">[9]</a>. Một quyết định <code>extends</code> từ phiên bản 1.0, và cái giá kéo dài đến tận hôm nay.</p>
+
+<h3>Còn năng suất thì sao?</h3>
+<p>Nếu OOP thực sự vượt trội, con số phải cho thấy điều đó. Năm 1999, Potok, Vouk và Rindos phân tích các sản phẩm phần mềm thương mại phát triển trong cùng một tổ chức. Kết luận của họ khá phũ: OOP không cản trở năng suất ở các dự án lớn làm mới, nhưng cũng không cải thiện năng suất một cách có hệ thống. Thứ chi phối nhiều hơn có lẽ là mô hình kinh doanh, thông qua deadline <a href="https://impact.ornl.gov/en/publications/productivity-analysis-of-object-oriented-software-developed-in-a-/">[10]</a>. Một nghiên cứu không đủ để khép lại tranh luận, nhưng nó đủ để đòi hỏi bằng chứng mỗi khi ai đó nói OOP giúp làm nhanh hơn như một lẽ hiển nhiên.</p>
+
+<h2 id="ngon-ngu-moi">Ngôn ngữ đời mới quay lưng</h2>
+<p>Lời phê bình thì ai cũng nói được. Thuyết phục hơn là hành động của những người thiết kế ngôn ngữ, vì họ được chọn lại từ đầu với đầy đủ bài học của người đi trước.</p>
+<h3>Go: khỏi bàn chuyện họ hàng</h3>
+<p>Go ra mắt năm 2009, không có class, không có <code>extends</code>. Trang FAQ chính thức trả lời câu "Go có phải ngôn ngữ hướng đối tượng không?" bằng "Yes and no", rồi giải thích vì sao không có kế thừa kiểu:</p>
+<blockquote>"Object-oriented programming, at least in the best-known languages, involves too much discussion of the relationships between types, relationships that often could be derived automatically."<br><strong>Go FAQ</strong> <a href="https://go.dev/doc/faq#inheritance">[11]</a></blockquote>
+<p>Trong Go, một kiểu chỉ cần có đúng phương thức là tự động thỏa mãn interface, không phải khai báo dòng họ:</p>
+<pre><code>type Notifier interface {
+	Send(msg string) error
+}
+
+type Email struct{ Address string }
+
+<span class="cmt">// Không có "implements", không có class cha</span>
+func (e Email) Send(msg string) error {
+	fmt.Println("email", e.Address, msg)
+	return nil
+}</code></pre>
+<h3>Rust: đa hình không cần kế thừa</h3>
+<p>Rust 1.0 ra mắt năm 2015. Sách chính thức của Rust nói rõ: nếu một ngôn ngữ phải có kế thừa mới được gọi là hướng đối tượng, thì Rust không phải ngôn ngữ như vậy. Lý do cũng được ghi lại:</p>
+<blockquote>"Inheritance is often at risk of sharing more code than necessary. Subclasses shouldn't always share all characteristics of their parent class but will do so with inheritance."<br><strong>The Rust Programming Language, chương 18</strong> <a href="https://doc.rust-lang.org/book/ch18-01-what-is-oo.html">[12]</a></blockquote>
+<p>Thay cho cây class, Rust dùng trait để mô tả khả năng và enum để liệt kê các trường hợp. Dữ liệu ra dữ liệu, hành vi ra hành vi:</p>
+<pre><code>enum Payment {
+    Cash,
+    Card { number: String },
+    Transfer { bank: String, account: String },
+}
+
+fn describe(p: &amp;Payment) -&gt; String {
+    match p {
+        Payment::Cash =&gt; "Tiền mặt".to_string(),
+        Payment::Card { number } =&gt; format!("Thẻ {number}"),
+        Payment::Transfer { bank, account } =&gt; format!("{bank}: {account}"),
+    }
+}</code></pre>
+<p>Thêm một hình thức thanh toán mà quên xử lý trong <code>describe</code>, chương trình sẽ không biên dịch. Với cây kế thừa mở, class cha không thể biết có bao nhiêu class con đang tồn tại, nên sự bảo đảm ấy không có.</p>
+<h3>Swift và Kotlin: có class, nhưng không mời dùng</h3>
+<p>Swift và Kotlin phải sống chung với thế giới Objective-C và Java nên vẫn giữ class, nhưng đều hạ vai trò của nó. Tài liệu của Apple ghi ngắn gọn "Use structures by default", và khi xây quan hệ kế thừa từ đầu thì nên ưu tiên protocol <a href="https://developer.apple.com/documentation/swift/choosing-between-structures-and-classes">[13]</a>. Kotlin để mọi class là <code>final</code> theo mặc định, muốn cho kế thừa phải tự tay ghi <code>open</code> <a href="https://kotlinlang.org/docs/inheritance.html">[14]</a>. Thông điệp ngầm rất rõ: kế thừa giờ là thứ phải xin phép.</p>
+<h3>React: class gây rối cho cả người lẫn máy</h3>
+<p>Làn sóng này không dừng ở ngôn ngữ. Khi giới thiệu Hooks, đội ngũ React đặt hẳn một tiêu đề là "Classes confuse both people and machines", kể rằng class là rào cản lớn khi học React, khó nén mã (minify) và làm hot reload chập chờn <a href="https://legacy.reactjs.org/docs/hooks-intro.html#classes-confuse-both-people-and-machines">[15]</a>. Tài liệu hiện tại khuyên viết component bằng hàm thay vì class <a href="https://react.dev/reference/react/Component">[16]</a>. Hàng triệu lập trình viên frontend đã rời class mà không cần đọc một bài tranh luận nào về OOP.</p>
+
+<h2 id="java">Đến Java cũng đổi ý</h2>
+<p>Nếu OOP có một thánh đường thì đó là Java. Vậy mà ngay cha đẻ của nó cũng có điều hối tiếc. Allen Holub kể rằng trong một buổi gặp nhóm người dùng Java, có người hỏi James Gosling nếu được làm lại Java thì ông sẽ thay đổi gì. Ông đáp: "I'd leave out classes", tôi sẽ bỏ class <a href="https://www.infoworld.com/article/2160788/why-extends-is-evil.html">[17]</a>. Khi tiếng cười lắng xuống, ông giải thích rằng vấn đề thật sự không nằm ở bản thân class mà ở kế thừa cài đặt, tức <code>extends</code>, còn kế thừa interface thì nên dùng.</p>
+<p>Gosling không làm lại được, nhưng những người kế nhiệm đang sửa từng chút. Năm 2014, Java 8 có lambda, để truyền một hành vi không còn phải bọc nó trong một class vô danh. Sau đó, Java 16 có <code>record</code>, Java 17 có <code>sealed</code>, Java 21 có pattern matching cho <code>switch</code>. Ghép ba thứ lại, ta được đoạn code trông giống Rust hơn giống Java thời 2005:</p>
+<pre><code>sealed interface Shape permits Circle, Rect {}
+record Circle(double r) implements Shape {}
+record Rect(double w, double h) implements Shape {}
+
+static double area(Shape s) {
+    return switch (s) {
+        case Circle(double r)         -&gt; Math.PI * r * r;
+        case Rect(double w, double h) -&gt; w * h;
+    };
+}</code></pre>
+<p>Hãy để ý những gì đoạn code này làm trái lời dạy cũ. Dữ liệu được phơi ra ngoài thay vì giấu sau getter. Hành vi nằm trong một hàm riêng thay vì nằm trong đối tượng. <code>sealed</code> khóa cây kế thừa lại, còn <code>record</code> thì không cho class nào kế thừa. Ngày trước, viết <code>area</code> bằng cách xét từng kiểu như vậy là bị trừ điểm. Nay đó là cú pháp chính thức, và Brian Goetz, kiến trúc sư ngôn ngữ Java, gọi tên phong cách này là lập trình hướng dữ liệu:</p>
+<blockquote>"Model the data, the whole data, and nothing but the data."<br><strong>Brian Goetz, Data Oriented Programming in Java</strong> <a href="https://www.infoq.com/articles/data-oriented-programming-java/">[18]</a></blockquote>
+<p>Biểu tượng cuối cùng sụp đổ năm 2025. Suốt ba mươi năm, bài học đầu tiên của mọi người học Java là chép một câu thần chú mà chưa ai giải thích được cho họ. Từ Java 25, nó không còn bắt buộc <a href="https://docs.oracle.com/en/java/javase/25/language/compact-source-files-instance-main-methods.html">[19]</a>:</p>
+<pre><code><span class="cmt">// Trước đây</span>
+public class HelloWorld {
+    public static void main(String[] args) {
+        System.out.println("Hello, World!");
+    }
+}
+
+<span class="cmt">// Java 25</span>
+void main() {
+    IO.println("Hello, World!");
+}</code></pre>
+<p>Chưa hết. JEP 401 của dự án Valhalla, dự kiến có mặt ở dạng thử nghiệm trong JDK 28, thêm <em>value class</em>: những đối tượng không có danh tính riêng, so sánh bằng giá trị <a href="https://www.infoq.com/news/2026/08/jep401-value-objects-preview/">[20]</a>. Danh tính vốn là một trong những đặc điểm định nghĩa nên "đối tượng", và Java đang cho phép bạn bỏ nó đi, một phần để dữ liệu có thể nằm gọn trong bộ nhớ như phần cứng mong muốn.</p>
+<p>Người anh em C# đi cùng hướng, với <code>record</code> và chương trình không cần class <code>Program</code> từ C# 9. Tài liệu của Microsoft hiện khuyên dùng kiểu viết không class bao ngoài này cho ứng dụng mới <a href="https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure/top-level-statements">[21]</a>.</p>
+<p>Về kỹ thuật, <code>record</code> vẫn là class và Java 25 vẫn lặng lẽ tạo một class quanh hàm <code>main</code> của bạn. Java không bỏ OOP. Nhưng hãy nhìn hướng đi: các tính năng lớn kể trên đều giúp bạn viết ít OOP cổ điển hơn, không có tính năng nào giúp bạn dựng cây kế thừa cao hơn.</p>
+
+<h2 id="loi-ich">Công bằng với OOP</h2>
+<p>Phủ nhận sạch trơn OOP cũng là một kiểu cuồng tín. Đóng gói là ý tưởng tuyệt vời: giữ trạng thái sau một ranh giới và chỉ cho sửa qua vài cánh cửa được canh gác giúp hệ thống lớn không tan thành từng mảnh, và cả Go lẫn Rust đều giữ lại ý tưởng đó. Đa hình qua interface cũng vậy. OOP hợp với những thứ thực sự có danh tính và trạng thái kéo dài như kết nối cơ sở dữ liệu, cửa sổ giao diện, một phiên làm việc. Nó cũng để lại hệ sinh thái khổng lồ với Spring, .NET, Qt cùng rất nhiều hệ thống đang chạy ổn định. Chính Goetz viết rằng OOP mạnh nhất khi "defining and defending boundaries", tức dựng và bảo vệ ranh giới, và nó không đối đầu với lập trình hướng dữ liệu <a href="https://www.infoq.com/articles/data-oriented-programming-java/">[18]</a>. Vậy nên OOP là một công cụ tốt. Sai lầm nằm ở chỗ biến nó thành công cụ duy nhất.</p>
+
+<h2 id="ket">Kết</h2>
+<p>Nhìn lại, các ngôn ngữ mới không vứt bỏ OOP mà tháo rời nó ra. Đóng gói được giữ. Đa hình được giữ, qua interface và trait. Kế thừa cài đặt bị bỏ hoặc bị khóa lại. Luật "mọi thứ phải là class" thì bị gỡ dần, ngay cả ở nơi từng coi nó là luật. Phần tốt nhất của OOP hóa ra không cần đến phần nổi tiếng nhất của nó.</p>
+<p>Ngay từ năm 1994, cuốn <em>Design Patterns</em> mà dân OOP coi như kinh thánh đã khuyên "Favor object composition over class inheritance", hãy ưu tiên kết hợp đối tượng hơn kế thừa class <a href="https://en.wikipedia.org/wiki/Design_Patterns">[22]</a>. Lời cảnh báo nằm trong chính cuốn sách gối đầu giường, chỉ là nhiều người lật vội sang phần sơ đồ.</p>
+<p>Lần tới, trước khi gõ <code>class</code>, hãy thử hỏi: thứ này có thực sự cần danh tính và trạng thái riêng không? Nếu không, có lẽ bạn chỉ cần một hàm và một ít dữ liệu. Còn trước khi gõ <code>extends</code>, hãy hỏi thêm lần nữa.</p>
+
+<h2 id="nguon">Nguồn trích dẫn</h2>
+<ol>
+  <li>Alan Kay, <a href="https://lists.squeakfoundation.org/pipermail/squeak-dev/1998-October/017209.html">thư gửi mailing list squeak-dev</a>, tháng 10/1998.</li>
+  <li>Alan Kay, <a href="https://userpage.fu-berlin.de/~ram/pub/pub_jf47ht81Ht/doc_kay_oop_en">thư trả lời Stefan Ram về ý nghĩa của OOP</a>, 2003.</li>
+  <li>Joshua Bloch, <a href="https://cs108.epfl.ch/archive/21/c/i/EffectiveJava_Item18.pdf">Effective Java, Item 18: Favor composition over inheritance</a>.</li>
+  <li>Barbara Liskov, Jeannette Wing, <a href="https://www.cs.columbia.edu/~wing/publications/LiskovWing94.pdf">A Behavioral Notion of Subtyping</a>, ACM TOPLAS, 1994.</li>
+  <li>Alexander Stepanov, phỏng vấn trên stlport.org, <a href="https://c2wiki.gothdyke.mom/ObjectOrientationIsaHoax.html">trích lại tại C2 Wiki</a>.</li>
+  <li>Philip Wadler, <a href="https://homepages.inf.ed.ac.uk/wadler/papers/expression/expression.txt">The Expression Problem</a>, 1998.</li>
+  <li>Unity Learn, <a href="https://learn.unity.com/course/dots-best-practices/tutorial/part-1-understand-data-oriented-design">Understand data-oriented design</a>.</li>
+  <li>Joe Armstrong trong <em>Coders at Work</em> (Peter Seibel), <a href="https://www.johndcook.com/blog/2011/07/19/you-wanted-banana/">trích lại bởi John D. Cook</a>.</li>
+  <li>OpenJDK, <a href="https://github.com/openjdk/jdk/blob/master/src/java.base/share/classes/java/util/Stack.java">mã nguồn và tài liệu của java.util.Stack</a>.</li>
+  <li>Potok, Vouk, Rindos, <a href="https://impact.ornl.gov/en/publications/productivity-analysis-of-object-oriented-software-developed-in-a-/">Productivity analysis of object-oriented software developed in a commercial environment</a>, Software: Practice and Experience, 1999.</li>
+  <li>Go, <a href="https://go.dev/doc/faq#inheritance">Frequently Asked Questions</a>.</li>
+  <li>The Rust Programming Language, <a href="https://doc.rust-lang.org/book/ch18-01-what-is-oo.html">Characteristics of Object-Oriented Languages</a>.</li>
+  <li>Apple, <a href="https://developer.apple.com/documentation/swift/choosing-between-structures-and-classes">Choosing Between Structures and Classes</a>.</li>
+  <li>Kotlin, <a href="https://kotlinlang.org/docs/inheritance.html">Inheritance</a>.</li>
+  <li>React, <a href="https://legacy.reactjs.org/docs/hooks-intro.html#classes-confuse-both-people-and-machines">Introducing Hooks</a>.</li>
+  <li>React, <a href="https://react.dev/reference/react/Component">Component</a>.</li>
+  <li>Allen Holub, <a href="https://www.infoworld.com/article/2160788/why-extends-is-evil.html">Why extends is evil</a>, InfoWorld.</li>
+  <li>Brian Goetz, <a href="https://www.infoq.com/articles/data-oriented-programming-java/">Data Oriented Programming in Java</a>, InfoQ, 2022.</li>
+  <li>Oracle, <a href="https://docs.oracle.com/en/java/javase/25/language/compact-source-files-instance-main-methods.html">Compact Source Files and Instance main Methods</a>, Java SE 25.</li>
+  <li>InfoQ, <a href="https://www.infoq.com/news/2026/08/jep401-value-objects-preview/">Project Valhalla's First Preview: JEP 401</a>, 2026.</li>
+  <li>Microsoft, <a href="https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure/top-level-statements">Top-level statements</a>.</li>
+  <li>Gamma, Helm, Johnson, Vlissides, <a href="https://en.wikipedia.org/wiki/Design_Patterns">Design Patterns</a>, 1994.</li>
+</ol>

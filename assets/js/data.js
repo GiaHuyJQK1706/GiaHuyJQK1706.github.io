@@ -24,6 +24,13 @@ export const blogCategories = [
 /** Danh sách bài blog. Bài mới nhất nên để trên cùng (trang vẫn tự sắp xếp theo ngày). */
 export const posts = [
   {
+    slug: "xa-lanh-oop",
+    title: "Vì sao các ngôn ngữ lập trình ngày càng xa lánh OOP?",
+    date: "2026-12-25",
+    category: "it",
+    excerpt: "Những sai lầm của OOP trong khoa học máy tính lẫn thực tế, vì sao Go và Rust bỏ class, và vì sao đến Java cũng đang đổi ý.",
+  },
+  {
     slug: "tien-len-mien-nam",
     title: "Hướng dẫn chơi Tiến lên miền Nam chuẩn quốc tế",
     date: "2026-12-25",
