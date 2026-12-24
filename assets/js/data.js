@@ -24,6 +24,13 @@ export const blogCategories = [
 /** Danh sách bài blog. Bài mới nhất nên để trên cùng (trang vẫn tự sắp xếp theo ngày). */
 export const posts = [
   {
+    slug: "tien-len-mien-nam",
+    title: "Hướng dẫn chơi Tiến lên miền Nam chuẩn quốc tế",
+    date: "2026-12-25",
+    category: "boardgame",
+    excerpt: "Luật chơi đầy đủ cho người mới: thứ tự lá bài, các bộ hợp lệ, chặt heo, tới trắng, cách tính điểm và những điểm cần thống nhất trước ván.",
+  },
+  {
     slug: "cheatsheet-git",
     title: "Cheatsheet Git: lệnh, cú pháp và ứng dụng",
     date: "2026-12-23",
