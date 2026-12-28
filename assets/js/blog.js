@@ -135,23 +135,6 @@ async function initPost() {
   body.innerHTML = html ?? `<p class="text-center italic text-zinc-500">Nội dung bài viết đang được cập nhật.</p>`;
   if (html) document.getElementById("post-reading").textContent = `· ${readingTime(html)} phút đọc`;
 
-  // Bài trước / bài sau
-  const i = sorted.indexOf(post);
-  const newer = sorted[i - 1];
-  const older = sorted[i + 1];
-  const navLink = (p, label, align) =>
-    p
-      ? `<a href="${postUrl(p.slug)}" class="group card card-hover flex flex-col gap-1 p-4 sm:p-5 ${align}">
-           <span class="text-xs font-semibold uppercase tracking-wider text-zinc-400">${label}</span>
-           <span class="font-semibold text-zinc-900 transition-colors group-hover:text-brand-600 dark:text-zinc-100 dark:group-hover:text-brand-400">${esc(p.title)}</span>
-         </a>`
-      : "<span class=\"hidden sm:block\"></span>";
-  const nav = document.getElementById("post-nav");
-  if (newer || older) {
-    nav.innerHTML = navLink(older, "← Bài trước", "") + navLink(newer, "Bài sau →", "sm:text-right");
-    nav.hidden = false;
-  }
-
   initProgressBar();
   observeReveal();
 }
