@@ -51,6 +51,13 @@ export const posts = [
     category: "it",
     excerpt: "Bảng tra cứu các lệnh Git thường dùng: cú pháp, tùy chọn quan trọng và cách áp dụng vào tình huống thực tế.",
   },
+  {
+    slug: "cha-tom-thanh-hoa",
+    title: "Cách làm chả tôm nướng chuẩn vị Thanh Hóa",
+    date: "2026-02-07",
+    category: "doi-song",
+    excerpt: "Vỏ bánh phở nướng than giòn rụm, nhân tôm thịt đỏ cam màu gấc: nguyên liệu cho 4 người, cách làm từng bước và cách ăn đúng điệu.",
+  },
 ];
 
 /** Thể loại dự án (dùng cho nhãn "Thể loại: ..."). */
