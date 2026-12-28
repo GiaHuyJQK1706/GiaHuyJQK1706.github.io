@@ -112,12 +112,6 @@ export async function loadFragment(url) {
   }
 }
 
-/** Ước lượng thời gian đọc (phút). */
-export function readingTime(html) {
-  const words = html.replace(/<[^>]+>/g, " ").trim().split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / 200));
-}
-
 const svg = (path, cls = "size-4") =>
   `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>`;
 

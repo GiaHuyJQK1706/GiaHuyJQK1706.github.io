@@ -2,7 +2,7 @@
    blog.js — trang danh sách blog (/blog/) và trang bài viết (/blog/post.html)
    ========================================================================== */
 import { site, blogCategories, posts } from "./data.js";
-import { observeReveal, formatDate, esc, getParam, loadFragment, readingTime, icons } from "./main.js";
+import { observeReveal, formatDate, esc, getParam, loadFragment, icons } from "./main.js";
 
 const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
 const catName = (id) => blogCategories.find((c) => c.id === id)?.name ?? id;
@@ -133,7 +133,6 @@ async function initPost() {
   const body = document.getElementById("post-body");
   const html = await loadFragment(`/content/blog/${encodeURIComponent(post.slug)}.html`);
   body.innerHTML = html ?? `<p class="text-center italic text-zinc-500">Nội dung bài viết đang được cập nhật.</p>`;
-  if (html) document.getElementById("post-reading").textContent = `· ${readingTime(html)} phút đọc`;
 
   initProgressBar();
   observeReveal();
