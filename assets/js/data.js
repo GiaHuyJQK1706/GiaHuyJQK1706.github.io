@@ -24,6 +24,13 @@ export const blogCategories = [
 /** Danh sách bài blog. Bài mới nhất nên để trên cùng (trang vẫn tự sắp xếp theo ngày). */
 export const posts = [
   {
+    slug: "huong-dan-choi-uno",
+    title: "Hướng dẫn chơi bài UNO: luật classic và luật wild",
+    date: "2026-12-28",
+    category: "boardgame",
+    excerpt: "Các lá bài trong bộ UNO và tác dụng, luật cộng lẻ, luật cộng dồn, cách tính điểm xếp hạng và những điểm cần thống nhất trước ván.",
+  },
+  {
     slug: "xa-lanh-oop",
     title: "Vì sao các ngôn ngữ lập trình ngày càng xa lánh OOP?",
     date: "2026-12-25",

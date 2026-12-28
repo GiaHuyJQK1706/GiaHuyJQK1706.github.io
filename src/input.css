@@ -233,6 +233,29 @@
   }
   .playing-card.is-red { @apply text-red-600; }
 
+  /* Lá bài UNO: .card-row > .uno-card + màu (.is-red/.is-yellow/.is-green/.is-blue/.is-wild).
+     Ký hiệu cấm / đổi chiều: <i class="uno-skip"></i>, <i class="uno-reverse"></i> bên trong lá */
+  .uno-card {
+    --uno: #18181b;
+    @apply relative isolate inline-flex h-14 w-10 items-center justify-center overflow-hidden rounded-md border-[3px] border-white text-base font-extrabold leading-none tracking-tight shadow-sm ring-1 ring-zinc-300 dark:ring-zinc-600;
+    background: var(--uno);
+    color: var(--uno);
+  }
+  .uno-card::before {
+    content: "";
+    @apply absolute -inset-x-px inset-y-1.5 -z-10 -rotate-[24deg] bg-white;
+    border-radius: 50%;
+  }
+  .uno-card.is-red { --uno: #dc2626; }
+  .uno-card.is-yellow { --uno: #f5b800; color: #92400e; }
+  .uno-card.is-green { --uno: #15803d; }
+  .uno-card.is-blue { --uno: #1d4ed8; }
+  .uno-card.is-wild { color: #fff; text-shadow: 0 0 3px #000, 0 0 3px #000, 0 1px 2px #000; }
+  .uno-card.is-wild::before { background: conic-gradient(#1d4ed8 25%, #15803d 0 50%, #f5b800 0 75%, #dc2626 0); }
+  .uno-skip, .uno-reverse { @apply size-5; background: currentColor; mask: var(--icon) center / contain no-repeat; }
+  .uno-skip { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='m6 18 12-12'/%3E%3C/svg%3E"); }
+  .uno-reverse { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.5'%3E%3Cpath d='M8 21V5M3 10l5-5 5 5M16 3v16M11 14l5 5 5-5'/%3E%3C/svg%3E"); }
+
   /* Timeline (kinh nghiệm/học vấn) */
   .timeline { @apply relative my-6 space-y-6 border-l-2 border-zinc-200 pl-6 dark:border-zinc-800; list-style: none; }
   .prose-content ul.timeline > li::before {
