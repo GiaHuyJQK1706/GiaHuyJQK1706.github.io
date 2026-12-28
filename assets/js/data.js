@@ -24,6 +24,13 @@ export const blogCategories = [
 /** Danh sách bài blog. Bài mới nhất nên để trên cùng (trang vẫn tự sắp xếp theo ngày). */
 export const posts = [
   {
+    slug: "cha-tom-thanh-hoa",
+    title: "Cách làm chả tôm nướng chuẩn vị Thanh Hóa",
+    date: "2026-12-28",
+    category: "doi-song",
+    excerpt: "Vỏ bánh phở nướng than giòn rụm, nhân tôm thịt đỏ cam màu gấc: nguyên liệu cho 4 người, cách làm từng bước và cách ăn đúng điệu.",
+  },
+  {
     slug: "huong-dan-choi-uno",
     title: "Hướng dẫn chơi bài UNO: luật classic và luật wild",
     date: "2026-12-28",
