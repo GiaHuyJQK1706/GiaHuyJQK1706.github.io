@@ -54,7 +54,7 @@ export const posts = [
   {
     slug: "cha-tom-thanh-hoa",
     title: "Cách làm chả tôm nướng chuẩn vị Thanh Hóa",
-    date: "2021-08-14",
+    date: "2026-02-07",
     category: "doi-song",
     excerpt: "Vỏ bánh phở nướng than giòn rụm, nhân tôm thịt đỏ cam màu gấc: nguyên liệu cho 4 người, cách làm từng bước và cách ăn đúng điệu.",
   },
