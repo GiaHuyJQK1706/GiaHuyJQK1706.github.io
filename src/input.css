@@ -259,6 +259,7 @@
   /* Quân Pai Gow Tiles: .card-row > svg.pg-tile > use href="/assets/img/pai-gow-tiles.svg#t12" (quân 1-2) */
   .pg-tile {
     @apply h-[5.2rem] w-[1.72rem] shrink-0 rounded-[0.3rem] border border-zinc-950 dark:border-zinc-600;
+    stroke: #fbfaf5; stroke-width: 12.4; stroke-linecap: round; /* chấm trắng; chấm đỏ ghi trong file SVG */
     background: linear-gradient(100deg, #3a3a40, #1b1b1f 30%, #0c0c0e);
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), 1px 2px 3px rgb(0 0 0 / 0.35);
   }
