@@ -93,10 +93,10 @@
 <h3>Diễn biến một ván</h3>
 <ol>
   <li><strong>Xáo và chia bài:</strong> úp 32 quân xuống, xáo đều rồi xếp thành 8 chồng, mỗi chồng 4 quân. Mỗi người nhận một chồng. Các chồng thừa để úp, không ai được xem.</li>
-  <li><strong>Xếp bài:</strong> mỗi người chia 4 quân của mình thành <strong>phần thấp</strong> và <strong>phần cao</strong>. Phần cao không được yếu hơn phần thấp. Xếp xong thì úp xuống và không đổi nữa.</li>
+  <li><strong>Xếp bài:</strong> mỗi người chia 4 quân của mình thành hai phần rồi úp xuống. <strong>Phần cao để bên tay trái, phần thấp để bên tay phải.</strong> Phần bên trái phải mạnh hơn hoặc bằng phần bên phải, nếu không sẽ bị <a href="#chay-bai">cháy bài</a>. Xếp xong thì không đổi nữa.</li>
   <li><strong>Lật bài:</strong> khi mọi người đã xếp xong, chủ ván lật hai phần của mình.</li>
-  <li><strong>So bài:</strong> từng người lật bài, lấy phần thấp so với phần thấp, phần cao so với phần cao của chủ ván.</li>
-  <li><strong>Ghi điểm</strong> theo bảng bên dưới.</li>
+  <li><strong>So bài:</strong> từng người lật bài, lấy phần cao so với phần cao, phần thấp so với phần thấp của chủ ván.</li>
+  <li><strong>Ghi điểm</strong> theo <a href="#ghi-diem">bảng bên dưới</a>.</li>
   <li><strong>Đổi chủ ván:</strong> hết ván, vai chủ ván chuyển cho người bên cạnh theo chiều kim đồng hồ.</li>
 </ol>
 <h3 id="do-manh">Độ mạnh của hai quân ghép</h3>
@@ -129,7 +129,7 @@
 </ul>
 <p>Ví dụ hai phần dưới đây đều 3 điểm và đều có quân mạnh nhất là 3-3, nên hòa:</p>
 <p><span class="card-row" role="img" aria-label="3-3, 2-5"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t33"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t25"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="3-3, 3-4"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t33"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t34"/></svg></span></p>
-<h3>Ghi điểm</h3>
+<h3 id="ghi-diem">Ghi điểm</h3>
 <p>Mỗi người chơi lần lượt đối chiếu kết quả hai phần với chủ ván. Bên này được bao nhiêu điểm thì bên kia mất bấy nhiêu.</p>
 <table>
   <thead><tr><th>Kết quả so với chủ ván</th><th>Người chơi</th><th>Chủ ván</th></tr></thead>
@@ -142,29 +142,43 @@
     <tr><td><strong>Thua cả hai phần</strong></td><td>-2 điểm</td><td>+2 điểm</td></tr>
   </tbody>
 </table>
+<h3 id="chay-bai">Cháy bài</h3>
+<p>Ai để nhầm tay, tức là phần bên trái yếu hơn phần bên phải, thì bị <strong>cháy bài</strong>. Hai phần được so theo đúng bảng <a href="#do-manh">độ mạnh</a>, bằng điểm thì xét đến quân mạnh nhất. Ví dụ bên trái 3 điểm, bên phải 8 điểm là cháy:</p>
+<p><span class="card-row" role="img" aria-label="3-3, 2-5"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t33"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t25"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="4-4, 5-5"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t44"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t55"/></svg></span></p>
+<p>Người cháy bài không được so bài mà chịu phạt ngay:</p>
+<table>
+  <thead><tr><th>Ai bị cháy bài</th><th>Người chơi</th><th>Chủ ván</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Một người chơi</strong></td><td>Người đó -2 điểm</td><td>+2 điểm</td></tr>
+    <tr><td><strong>Chủ ván</strong></td><td>Mỗi người còn lại +2 điểm</td><td>-2 điểm nhân với số người còn lại</td></tr>
+  </tbody>
+</table>
+<p>Chủ ván bị phạt nặng hơn nhiều. Ví dụ bàn có 4 người mà chủ ván cháy bài, chủ ván mất 2 x 3 = <strong>6 điểm</strong>, ba người còn lại mỗi người được 2 điểm. Ván đó kết thúc luôn, không cần so bài.</p>
+<h3>Kết thúc trò chơi</h3>
 <p>Chủ ván có lợi thế 0,5 điểm khi kết quả là hòa, nên hãy chơi đến khi <strong>mọi người đã làm chủ ván số lần bằng nhau</strong>. Lúc đó ai nhiều điểm nhất thì thắng. Nếu có người hết điểm trước, trò chơi kết thúc ngay sau ván đó.</p>
 
 <h2 id="vi-du">Ví dụ một ván Classic</h2>
-<p>Bốn người chơi, An làm chủ ván. Trong mỗi hàng, phần thấp đứng trước, phần cao đứng sau.</p>
+<p>Bốn người chơi, An làm chủ ván. Trong mỗi hàng, phần cao nằm bên trái, phần thấp nằm bên phải, giống cách xếp trên tay.</p>
 <table class="cmd-table">
   <thead><tr><th>Bài đã xếp</th><th>Kết quả</th></tr></thead>
   <tbody>
-    <tr><td><span class="card-row" role="img" aria-label="5-5, 1-4"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t55"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t14"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="1-1, 1-5"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t11"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t15"/></svg></span></td><td><strong>An (chủ ván):</strong> phần thấp 5 điểm, phần cao 8 điểm.</td></tr>
-    <tr><td><span class="card-row" role="img" aria-label="4-6, 1-6"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t46"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t16"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="2-2, 2-2"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t22"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t22"/></svg></span></td><td><strong>Bình:</strong> phần thấp 7 điểm thắng 5 điểm, phần cao là cặp Bản thắng 8 điểm. Thắng cả hai, <strong>+2 điểm</strong>.</td></tr>
-    <tr><td><span class="card-row" role="img" aria-label="1-3, 5-6"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t13"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t56"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="3-4, 4-6"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t34"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t46"/></svg></span></td><td><strong>Chi:</strong> phần thấp cùng 5 điểm, nhưng quân 1-3 mạnh hơn quân 5-5 nên Chi thắng. Phần cao 7 điểm thua 8 điểm. Thắng một thua một, <strong>-0,5 điểm</strong>.</td></tr>
-    <tr><td><span class="card-row" role="img" aria-label="3-3, 2-5"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t33"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t25"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="4-4, 5-5"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t44"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t55"/></svg></span></td><td><strong>Dũng:</strong> phần thấp 3 điểm thua 5 điểm. Phần cao cùng 8 điểm, nhưng quân 4-4 yếu hơn quân 1-1 nên cũng thua. Thua cả hai, <strong>-2 điểm</strong>.</td></tr>
+    <tr><td><span class="card-row" role="img" aria-label="1-1, 1-5"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t11"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t15"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="5-5, 1-4"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t55"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t14"/></svg></span></td><td><strong>An (chủ ván):</strong> phần cao 8 điểm, phần thấp 5 điểm.</td></tr>
+    <tr><td><span class="card-row" role="img" aria-label="2-2, 2-2"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t22"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t22"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="4-6, 1-6"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t46"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t16"/></svg></span></td><td><strong>Bình:</strong> phần cao là cặp Bản thắng 8 điểm, phần thấp 7 điểm thắng 5 điểm. Thắng cả hai, <strong>+2 điểm</strong>.</td></tr>
+    <tr><td><span class="card-row" role="img" aria-label="3-4, 4-6"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t34"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t46"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="1-3, 5-6"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t13"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t56"/></svg></span></td><td><strong>Chi:</strong> phần cao 7 điểm thua 8 điểm. Phần thấp cùng 5 điểm, nhưng quân 1-3 mạnh hơn quân 5-5 nên Chi thắng. Thắng một thua một, <strong>-0,5 điểm</strong>.</td></tr>
+    <tr><td><span class="card-row" role="img" aria-label="4-4, 5-5"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t44"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t55"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="3-3, 2-5"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t33"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t25"/></svg></span></td><td><strong>Dũng:</strong> phần cao cùng 8 điểm, nhưng quân 4-4 yếu hơn quân 1-1 nên thua. Phần thấp 3 điểm cũng thua 5 điểm. Thua cả hai, <strong>-2 điểm</strong>.</td></tr>
   </tbody>
 </table>
 <p>Sau ván này, An có 32,5 điểm (mất 2 cho Bình, được 0,5 từ Chi và 2 từ Dũng), Bình 34, Chi 31,5 và Dũng 30. Người bên cạnh An theo chiều kim đồng hồ làm chủ ván tiếp theo.</p>
 <p>Dũng có thể mất ít điểm hơn với chính 4 quân đó nếu xếp khác đi:</p>
-<p><span class="card-row" role="img" aria-label="4-4, 2-5"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t44"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t25"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="5-5, 3-3"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t55"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t33"/></svg></span></p>
-<p>Phần thấp lúc này là 5 điểm có quân 4-4, thắng phần thấp của An. Phần cao 6 điểm vẫn thua, nhưng thắng một thua một thì Dũng chỉ mất 0,5 điểm thay vì 2. Cách xếp bài chính là phần hay nhất của Pai Gow Tiles.</p>
+<p><span class="card-row" role="img" aria-label="5-5, 3-3"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t55"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t33"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="4-4, 2-5"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t44"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t25"/></svg></span></p>
+<p>Phần cao lúc này chỉ còn 6 điểm và vẫn thua. Phần thấp là 5 điểm có quân 4-4, thắng phần thấp của An. Vậy thắng một thua một, Dũng chỉ mất 0,5 điểm thay vì 2. Cách xếp bài chính là phần hay nhất của Pai Gow Tiles.</p>
 
 <h2 id="meo">Mẹo cho người mới</h2>
 <ul>
+  <li><strong>Kiểm tra lại hai tay trước khi úp bài.</strong> Trái cao, phải thấp. Cháy bài thì bài đẹp đến mấy cũng mất điểm, nhất là khi bạn làm chủ ván.</li>
   <li><strong>Tìm cặp trước</strong>, rồi đến Vương, Cống và Cao Cửu.</li>
   <li><strong>Đừng dồn hết sức vào phần cao.</strong> Thắng một phần mà thua phần kia thì vẫn mất 0,5 điểm (trừ khi bạn làm chủ ván), nên hai phần cân bằng thường tốt hơn một phần rất mạnh và một phần rất yếu.</li>
-  <li><strong>Có 1-2 và 2-4 thì ghép lại ngay.</strong> Chí Tôn chắc chắn thắng phần của nó, nên tệ nhất bạn cũng chỉ mất 0,5 điểm.</li>
+  <li><strong>Có 1-2 và 2-4 thì ghép lại ngay</strong> và để bên tay trái. Chí Tôn chắc chắn thắng phần của nó, nên tệ nhất bạn cũng chỉ mất 0,5 điểm.</li>
   <li><strong>Tránh để phần thấp 0 điểm.</strong> 0 điểm không thắng được ai, may lắm thì hòa phần đó.</li>
 </ul>
 <p>Thử xếp 4 quân này xem:</p>
@@ -172,9 +186,9 @@
 <table class="cmd-table">
   <thead><tr><th>Cách xếp</th><th>Nhận xét</th></tr></thead>
   <tbody>
-    <tr><td><span class="card-row" role="img" aria-label="2-5, 1-3"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t25"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t13"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="6-6, 3-6"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t66"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t36"/></svg></span></td><td>Phần thấp <strong>1 điểm</strong>, phần cao <strong>Vương</strong>. Phần cao rất mạnh nhưng phần thấp gần như chắc thua.</td></tr>
-    <tr><td><span class="card-row" role="img" aria-label="3-6, 1-3"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t36"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t13"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="6-6, 2-5"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t66"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t25"/></svg></span></td><td>Phần thấp <strong>3 điểm</strong>, phần cao <strong>Cao Cửu</strong>. Phần thấp khá hơn một chút.</td></tr>
-    <tr><td><span class="card-row" role="img" aria-label="3-6, 2-5"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t36"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t25"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="6-6, 1-3"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t66"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t13"/></svg></span></td><td>Cả hai phần đều <strong>6 điểm</strong>. Cân bằng nhất, có cơ hội thắng cả hai.</td></tr>
+    <tr><td><span class="card-row" role="img" aria-label="6-6, 3-6"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t66"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t36"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="2-5, 1-3"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t25"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t13"/></svg></span></td><td>Phần cao <strong>Vương</strong>, phần thấp <strong>1 điểm</strong>. Phần cao rất mạnh nhưng phần thấp gần như chắc thua.</td></tr>
+    <tr><td><span class="card-row" role="img" aria-label="6-6, 2-5"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t66"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t25"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="3-6, 1-3"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t36"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t13"/></svg></span></td><td>Phần cao <strong>Cao Cửu</strong>, phần thấp <strong>3 điểm</strong>. Phần thấp khá hơn một chút.</td></tr>
+    <tr><td><span class="card-row" role="img" aria-label="6-6, 1-3"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t66"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t13"/></svg></span> &nbsp; <span class="card-row" role="img" aria-label="3-6, 2-5"><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t36"/></svg><svg class="pg-tile"><use href="/assets/img/pai-gow-tiles.svg#t25"/></svg></span></td><td>Cả hai phần đều <strong>6 điểm</strong>, phần có quân 6-6 mạnh hơn nên để bên trái. Cân bằng nhất, có cơ hội thắng cả hai.</td></tr>
   </tbody>
 </table>
 
@@ -188,4 +202,4 @@
   <li><a href="https://en.wikipedia.org/wiki/Pai_gow">Pai gow trên Wikipedia tiếng Anh</a>: thứ tự các cặp, Vương, Cống và cách so bài.</li>
   <li><a href="https://www.pagat.com/domino/chinese.html">Chinese dominoes trên Pagat</a>: cách bố trí chấm trên từng quân.</li>
 </ul>
-<p>Hệ thống 32 điểm và cách tính hòa là luật riêng của bài viết để chơi như một boardgame. Theo luật truyền thống, khi hai phần ngang nhau hoàn toàn thì chủ ván thắng phần đó.</p>
+<p>Hệ thống 32 điểm, cách tính hòa và mức phạt cháy bài là luật riêng của bài viết để chơi như một boardgame. Theo luật truyền thống, khi hai phần ngang nhau hoàn toàn thì chủ ván thắng phần đó.</p>
