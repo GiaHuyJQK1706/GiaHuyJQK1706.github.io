@@ -24,13 +24,6 @@ export const blogCategories = [
 /** Danh sách bài blog. Bài mới nhất nên để trên cùng (trang vẫn tự sắp xếp theo ngày). */
 export const posts = [
   {
-    slug: "pai-gow-tiles",
-    title: "Pai Gow Tiles (Bài Cửu): bộ 32 quân bài và 2 trò chơi chuẩn Boardgame",
-    date: "2026-12-29",
-    category: "boardgame",
-    excerpt: "Làm quen với 32 quân Pai Gow Tiles, 16 cặp từ mạnh đến yếu, luật chơi Classic cho 2 đến 8 người và kiểu chơi 3-Tile Drafting sắp cập nhật.",
-  },
-  {
     slug: "huong-dan-choi-uno",
     title: "Hướng dẫn chơi bài UNO: luật classic và luật wild",
     date: "2026-12-28",
@@ -57,6 +50,13 @@ export const posts = [
     date: "2026-12-23",
     category: "it",
     excerpt: "Bảng tra cứu các lệnh Git thường dùng: cú pháp, tùy chọn quan trọng và cách áp dụng vào tình huống thực tế.",
+  },
+  {
+    slug: "pai-gow-tiles",
+    title: "Pai Gow Tiles (Bài Cửu): bộ 32 quân bài và 2 trò chơi chuẩn Boardgame",
+    date: "2026-12-14",
+    category: "boardgame",
+    excerpt: "Làm quen với 32 quân Pai Gow Tiles, 16 cặp từ mạnh đến yếu, luật chơi Classic cho 2 đến 8 người và kiểu chơi 3-Tile Drafting sắp cập nhật.",
   },
   {
     slug: "cha-tom-thanh-hoa",
