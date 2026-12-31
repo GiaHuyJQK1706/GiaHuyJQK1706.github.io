@@ -56,7 +56,7 @@ export const posts = [
     title: "Pai Gow Tiles (Bài Cửu): bộ 32 quân bài và 2 trò chơi chuẩn Boardgame",
     date: "2026-12-14",
     category: "boardgame",
-    excerpt: "Làm quen với 32 quân Pai Gow Tiles, 16 cặp từ mạnh đến yếu, luật chơi Classic cho 2 đến 8 người và kiểu chơi 3-Tile Drafting sắp cập nhật.",
+    excerpt: "Làm quen với 32 quân Pai Gow Tiles, 16 cặp từ mạnh đến yếu, luật chơi Classic cho 2 đến 8 người và luật 3-Tile Drafting cho 2 đến 5 người.",
   },
   {
     slug: "cha-tom-thanh-hoa",
