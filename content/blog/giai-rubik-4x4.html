@@ -1,0 +1,503 @@
+<!-- Nội dung bài viết: chỉ viết phần thân. h2 = BIG SECTION, h3 = Section. Hình Rubik do /assets/js/rubik.js vẽ bằng SVG từ các thuộc tính data-*, data-size="4" ở thẻ bọc = khối 4x4 -->
+<div data-size="4">
+<p class="lead">Khối 4x4 trông đáng sợ gấp đôi, nhưng bạn sẽ không học giải nó. Bạn chỉ học cách biến nó thành khối 3x3, thứ mà bạn đã biết giải rồi.</p>
+<h3>Mục lục</h3>
+<ol>
+  <li><a href="#dieu-kien">Điều kiện tiên quyết</a></li>
+  <li><a href="#lam-quen">Làm quen với Rubik 4x4 và các ký hiệu</a></li>
+  <li><a href="#giai-tam">Bước 1: Giải tâm</a></li>
+  <li><a href="#giai-canh">Bước 2: Giải cạnh</a></li>
+  <li><a href="#nhu-3x3">Bước 3: Giải như 3x3 để hoàn thành</a></li>
+  <li><a href="#luu-y">Lưu ý cực kỳ quan trọng: tâm động và hai lỗi Parity</a></li>
+  <li><a href="#bang-tra">Bảng tra một trang</a></li>
+  <li><a href="#go-roi">Gỡ rối khi bị kẹt</a></li>
+</ol>
+
+<h2 id="dieu-kien">Điều kiện tiên quyết</h2>
+<blockquote><strong>Bạn phải giải được khối 3x3 trước.</strong> Không cần nhanh, không cần thuộc nhiều công thức, chỉ cần tự giải xong mà không bỏ cuộc giữa chừng.</blockquote>
+<p>Lý do rất đơn giản: nửa sau của bài này chính là giải 3x3. Nếu bạn chưa biết, hãy học bài <a href="/blog/post.html?slug=giai-rubik-3x3">cách giải Rubik 3x3 cho người mới bắt đầu</a> rồi quay lại đây. Tự kiểm tra nhanh:</p>
+<ul>
+  <li>Bạn hiểu <code>R</code>, <code>U'</code>, <code>F2</code> nghĩa là gì mà không cần tra.</li>
+  <li>Bạn giải xong khối 3x3, có thể vừa giải vừa nhìn bảng tra.</li>
+  <li>Bạn biết ba loại viên: tâm, cạnh, góc.</li>
+</ul>
+<p>Đủ cả ba? Vậy bạn đã biết sẵn hơn nửa bài này.</p>
+
+<h2 id="lam-quen">Làm quen với Rubik 4x4 và các ký hiệu</h2>
+<p>Khối 4x4 do Péter Sebestény, một người Hungary, nghĩ ra vào đầu thập niên 1980, và được bán với cái tên rất kêu: <strong>Rubik's Revenge</strong>, "Rubik báo thù". Số trạng thái của nó là khoảng <strong>7,4 × 10<sup>45</sup></strong>, tức số 7 theo sau bởi 45 chữ số nữa. Đừng lo, ta không đấu tay đôi với con số đó. Ta đi đường vòng.</p>
+
+<h3>Ba loại viên, và một khác biệt sống còn</h3>
+<ul>
+  <li><strong>24 viên tâm</strong> (1 màu): mỗi mặt có 4 viên, xếp thành ô vuông 2x2 ở giữa.</li>
+  <li><strong>24 viên cạnh</strong> (2 màu): mỗi cạnh của khối có 2 viên nằm sát nhau.</li>
+  <li><strong>8 viên góc</strong> (3 màu): y hệt 3x3.</li>
+</ul>
+<blockquote><strong>Khác biệt sống còn:</strong> trên 3x3, tâm đứng yên nên luôn cho biết mặt nào màu gì. Trên 4x4, <strong>tâm chạy lung tung được</strong>. Không có viên nào "chỉ đường" cho bạn cả. Hãy nhớ điều này, vì ba rắc rối ở cuối bài đều từ đó hoặc từ các cặp cạnh mà ra.</blockquote>
+
+<h3>Ý tưởng của cả bài: biến 4x4 thành 3x3</h3>
+<p>Gom 4 viên tâm cùng màu lại thành một "tâm to". Ghép 2 viên cạnh giống nhau thành một "cạnh to". Lúc đó, nếu chỉ xoay các mặt ngoài, khối 4x4 cư xử y như một khối 3x3.</p>
+
+<div class="cube-grid is-small is-three">
+  <div class="cube-card">
+    <h4>1. Giải tâm</h4>
+    <p>6 mặt, mỗi mặt 4 ô tâm cùng màu</p>
+    <div data-cube="3d" data-mask="tam:URFDLB" data-label="Khối 4x4 sau bước 1: sáu tâm đã xong"></div>
+  </div>
+  <div class="cube-card">
+    <h4>2. Giải cạnh</h4>
+    <p>Ghép 24 viên cạnh thành 12 cặp</p>
+    <div data-cube="3d" data-mask="tc" data-label="Khối 4x4 sau bước 2: tâm và cạnh đã ghép"></div>
+  </div>
+  <div class="cube-card">
+    <h4>3. Giải như 3x3</h4>
+    <p>Dùng lại những gì bạn đã biết</p>
+    <div data-cube="3d" data-mask="all" data-label="Khối 4x4 hoàn thành"></div>
+  </div>
+</div>
+<p>Hình thứ hai vẽ các cặp cạnh ở đúng chỗ cho dễ nhìn. Thực tế, sau bước 2 các cặp chỉ cần <strong>dính đôi</strong>, còn nằm ở đâu cũng được. Ô màu <strong>xám</strong> trong mọi hình nghĩa là "chưa cần quan tâm".</p>
+
+<h3>Ký hiệu cũ: dùng lại nguyên vẹn</h3>
+<ul>
+  <li><strong>Các ký hiệu xoay mặt của 3x3</strong> (<code>R L U D F B</code>, thêm <code>'</code> là ngược chiều, thêm <code>2</code> là xoay 2 lần) áp dụng cho <strong>đúng một tầng ngoài cùng</strong> của khối 4x4.</li>
+  <li><strong>Các ký hiệu xoay cả khối</strong> (<code>x</code>, <code>y</code>, <code>z</code>) <strong>y hệt 3x3</strong>: <code>x</code> là ngửa cả khối ra sau, <code>y</code> là quay cả khối sang trái, <code>z</code> là nghiêng cả khối sang phải.</li>
+</ul>
+<p>Bạn quên? Hình của từng ký hiệu có trong <a href="/blog/post.html?slug=giai-rubik-3x3">bài 3x3</a>.</p>
+
+<h3>Ký hiệu mới: chữ thường là xoay 2 lớp</h3>
+<p>Khối 4x4 có thêm các lớp bên trong, nên cần thêm ký hiệu. Quy tắc gói trong một câu: <strong>chữ HOA xoay 1 lớp ngoài, chữ thường xoay 2 lớp cùng lúc</strong> (lớp ngoài và lớp trong sát nó), cùng chiều với chữ hoa. So sánh ba hình này là hiểu ngay:</p>
+<div class="cube-grid is-small is-three">
+  <div class="cube-card">
+    <h4>R</h4>
+    <p>Chỉ lớp ngoài cùng bên phải</p>
+    <div data-cube="3d" data-mask="all" data-base="R" data-twist data-label="Xoay R: một lớp ngoài bên phải"><code>R</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>r</h4>
+    <p>Hai lớp bên phải cùng lúc</p>
+    <div data-cube="3d" data-mask="all" data-base="r" data-twist data-label="Xoay r: hai lớp bên phải"><code>r</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>2R</h4>
+    <p>Chỉ lớp trong, lớp ngoài đứng yên</p>
+    <div data-cube="3d" data-mask="all" data-base="2R" data-twist data-label="Xoay 2R: chỉ lớp trong bên phải"><code>2R</code></div>
+  </div>
+</div>
+<p>Đây là đủ bộ 12 động tác xoay 2 lớp. Nhìn mũi tên, bấm <strong>Xem xoay</strong>, rồi làm theo trên khối của bạn:</p>
+<div class="cube-grid is-small">
+  <div class="cube-card">
+    <h4>r</h4>
+    <p>2 lớp phải: kéo lên</p>
+    <div data-cube="3d" data-mask="all" data-base="r" data-twist data-label="Xoay r"><code>r</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>r'</h4>
+    <p>2 lớp phải: kéo xuống</p>
+    <div data-cube="3d" data-mask="all" data-base="r'" data-twist data-label="Xoay r'"><code>r'</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>l</h4>
+    <p>2 lớp trái: kéo xuống</p>
+    <div data-cube="3d" data-mask="all" data-base="l" data-twist data-label="Xoay l"><code>l</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>l'</h4>
+    <p>2 lớp trái: kéo lên</p>
+    <div data-cube="3d" data-mask="all" data-base="l'" data-twist data-label="Xoay l'"><code>l'</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>u</h4>
+    <p>2 lớp trên: gạt sang trái</p>
+    <div data-cube="3d" data-mask="all" data-base="u" data-twist data-label="Xoay u"><code>u</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>u'</h4>
+    <p>2 lớp trên: gạt sang phải</p>
+    <div data-cube="3d" data-mask="all" data-base="u'" data-twist data-label="Xoay u'"><code>u'</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>d</h4>
+    <p>2 lớp dưới: gạt sang phải</p>
+    <div data-cube="3d" data-mask="all" data-base="d" data-twist data-label="Xoay d"><code>d</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>d'</h4>
+    <p>2 lớp dưới: gạt sang trái</p>
+    <div data-cube="3d" data-mask="all" data-base="d'" data-twist data-label="Xoay d'"><code>d'</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>f</h4>
+    <p>2 lớp trước: xuôi kim đồng hồ</p>
+    <div data-cube="3d" data-mask="all" data-base="f" data-twist data-label="Xoay f"><code>f</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>f'</h4>
+    <p>2 lớp trước: ngược kim đồng hồ</p>
+    <div data-cube="3d" data-mask="all" data-base="f'" data-twist data-label="Xoay f'"><code>f'</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>b</h4>
+    <p>2 lớp sau: cạnh trên đi sang trái</p>
+    <div data-cube="3d" data-mask="all" data-base="b" data-twist data-label="Xoay b"><code>b</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>b'</h4>
+    <p>2 lớp sau: cạnh trên đi sang phải</p>
+    <div data-cube="3d" data-mask="all" data-base="b'" data-twist data-label="Xoay b'"><code>b'</code></div>
+  </div>
+</div>
+<p>Đừng cố thuộc cả 12. Các công thức chính của bài này chỉ dùng <strong><code>r</code></strong> và <strong><code>d</code></strong>, thêm <code>l</code> đúng một lần.</p>
+<blockquote><strong>Cẩn thận khi đọc tài liệu khác.</strong> Cùng một động tác, mỗi nơi viết một kiểu: 2 lớp phải có thể là <code>r</code>, <code>Rw</code> hoặc <code>Rr</code>. Có nơi lại dùng <code>r</code> cho riêng lớp trong, thứ mà bài này viết là <code>2R</code>. Luôn xem phần ký hiệu trước khi làm theo.</blockquote>
+
+<h3>Bài tập 2 phút</h3>
+<p>Nếu khối của bạn đang giải sẵn, hãy thử <code>r U r'</code> chậm rãi vài lần: kéo 2 lớp phải lên, gạt tầng trên sang trái, kéo 2 lớp phải xuống. Nghe ngắn ngủn vậy thôi, nhưng <strong>chỉ ba động tác này giải được cả 6 tâm</strong>.</p>
+<div data-cube="3d" data-mask="all" data-base="r U r'" data-label="Ba động tác r U r'"><code>r U r'</code></div>
+
+<h2 id="giai-tam">Bước 1: Giải tâm</h2>
+<p><strong>Mục tiêu:</strong> mỗi mặt có 4 ô tâm cùng một màu. Ở bước này hãy <strong>quên hẳn viên cạnh và viên góc</strong>, cứ để chúng lộn xộn.</p>
+
+<h3>Thứ tự màu: thuộc câu này rồi hãy xoay</h3>
+<p>Vì tâm 4x4 chạy lung tung được, bạn phải tự biết mặt nào màu gì. Với bộ màu phổ biến:</p>
+<ul>
+  <li><strong>Vàng đối diện trắng.</strong></li>
+  <li>Cầm vàng ở trên, trắng ở dưới, rồi đọc 4 mặt bên từ <strong>trái sang phải</strong>: <strong>lá, cam, dương, đỏ</strong> (xanh lá, cam, xanh dương, đỏ), hết vòng lại về xanh lá.</li>
+</ul>
+<blockquote><strong>Đọc to ba lần: "lá, cam, dương, đỏ".</strong> Xếp sai thứ tự này thì các tâm trông vẫn đẹp, nhưng khối sẽ không bao giờ giải được. Khối của bạn có bộ màu khác? Hãy chép lại thứ tự từ lúc khối còn nguyên, hoặc nhìn các viên góc: ba màu trên một viên góc là ba mặt nằm cạnh nhau.</blockquote>
+
+<h3>Lộ trình 6 tâm</h3>
+<ol>
+  <li><strong>Vàng.</strong> Cầm mặt sẽ là vàng ở <strong>trên</strong>, làm cho đủ 4 ô.</li>
+  <li><strong>Trắng.</strong> Lật úp khối (<code>x2</code>) để vàng xuống đáy, làm trắng ở mặt trên.</li>
+  <li><strong>Xanh lá.</strong> Cầm vàng ở <strong>bên phải</strong>, trắng ở bên trái. Từ giờ đến hết bước 1 giữ nguyên như vậy. Làm xanh lá ở mặt trên.</li>
+  <li><strong>Cam.</strong> Ngửa khối ra sau (<code>x</code>): xanh lá ra phía sau, mặt trên mới sẽ là cam.</li>
+  <li><strong>Xanh dương và đỏ.</strong> Ngửa thêm một lần <code>x</code>: làm xanh dương ở mặt trên, đỏ ở mặt trước sẽ <strong>tự xong theo</strong>.</li>
+</ol>
+<p>Có một tin rất vui: công thức dưới đây chỉ đụng tới tâm của <strong>mặt trên và mặt trước</strong>. Bốn tâm còn lại không suy suyển, nên tâm nào đã xong thì cứ yên tâm.</p>
+
+<h3>Cách 1: chỉ dùng một công thức</h3>
+<p>Mặt <strong>trên</strong> là mặt đang cần làm. Mặt <strong>trước</strong> là kho hàng, nơi có viên bạn cần.</p>
+<div class="cube-large"><div data-cube="3d" data-mask="tam:U" data-arrows="1,-1,2>-1,2,1" data-view="t" data-label="Mặt trên thiếu ô trái phía xa, viên cần lấy nằm ở mặt trước, bên phải, hàng dưới"><code>r U r'</code></div></div>
+<p>Trước khi làm, nhớ đúng <strong>hai vị trí</strong>:</p>
+<ol>
+  <li><strong>Lỗ trống ở trái, xa:</strong> xoay <code>U</code> để ô sai màu của mặt trên nằm bên trái, phía xa bạn.</li>
+  <li><strong>Hàng ở phải, dưới:</strong> xoay <code>F</code> để viên cần lấy nằm ở mặt trước, bên phải, hàng dưới.</li>
+</ol>
+<p>Rồi làm <code>r U r'</code>. Xong, mặt trên có thêm đúng <strong>1 viên</strong> đúng màu.</p>
+<p><strong>Vì sao nó chạy?</strong> Hãy tưởng tượng một băng chuyền. Viên mới nhảy vào ô trái <em>gần</em>, đẩy viên đang ở đó sang ô trái <em>xa</em>, còn viên ở ô trái xa thì rơi xuống mặt trước. Hai ô bên phải của mặt trên luôn an toàn.</p>
+<div class="cube-large"><div data-cube="3d" data-mask="tam:UF" data-base="r U' r'" data-arrows="1,-1,2>-1,2,1;-1,2,1>-1,2,-1;-1,2,-1>1,1,2" data-view="t" data-label="Băng chuyền: viên từ mặt trước lên ô trái gần, ô trái gần sang ô trái xa, ô trái xa rơi xuống mặt trước"></div></div>
+<p>Sơ đồ biến đổi, với ví dụ cả 4 viên vàng đều đang nằm ở mặt trước:</p>
+<div class="cube-flow">
+  <div class="cube-state"><div data-cube="3d" data-mask="tam:U" data-base="r U' r' r U' r' F2 U2 r U' r' r U' r'" data-label="Mặt trên chưa có viên vàng nào"></div><small>0 viên</small></div>
+  <span class="cube-arrow"><span>Công thức</span></span>
+  <div class="cube-state"><div data-cube="3d" data-mask="tam:U" data-base="r U' r' r U' r' F2 U2 r U' r'" data-label="Mặt trên có một viên vàng"></div><small>1 viên</small></div>
+  <span class="cube-arrow"><span>Công thức</span></span>
+  <div class="cube-state"><div data-cube="3d" data-mask="tam:U" data-base="r U' r' r U' r' F2 U2" data-label="Mặt trên có hai viên vàng tạo thành vạch"></div><small>2 viên</small></div>
+  <span class="cube-arrow"><span><code>U2 F2</code>, rồi công thức</span></span>
+  <div class="cube-state"><div data-cube="3d" data-mask="tam:U" data-base="r U' r'" data-label="Mặt trên có ba viên vàng"></div><small>3 viên</small></div>
+  <span class="cube-arrow"><span>Công thức</span></span>
+  <div class="cube-state"><div data-cube="3d" data-mask="tam:U" data-base="" data-label="Mặt trên đủ bốn viên vàng"></div><small>4 viên, xong!</small></div>
+</div>
+<p>Trên khối của bạn, các viên nằm rải rác nên phải xoay <code>U</code>, <code>F</code> hoặc quay cả khối nhiều hơn. Nhưng quy luật không đổi: <strong>mỗi lần công thức, thêm một viên đúng</strong>. Cả 6 tâm thường tốn khoảng 17 lần, tức hơn 50 động tác chưa kể lúc chuẩn bị. Chậm mà chắc.</p>
+<p><strong>Viên cần tìm không nằm ở mặt trước?</strong></p>
+<ul>
+  <li><strong>Ở mặt bên hoặc mặt sau:</strong> quay cả khối (<code>y</code>, <code>y'</code>, <code>y2</code>) để mặt đó ra trước. Mặt trên vẫn là mặt cũ. Khi đang làm 4 tâm bên, nếu đã dùng <code>y2</code> thì lấy viên xong nhớ <code>y2</code> lần nữa để vàng trở lại bên phải.</li>
+  <li><strong>Ở đáy:</strong> đi hai chặng. Ngửa khối ra sau (<code>x</code>) để mặt đáy ra trước, dùng chính công thức này đẩy viên đó sang mặt đang ở trên. Sau đó úp khối lại (<code>x'</code>), viên ấy đã nằm ở mặt trước.</li>
+</ul>
+<blockquote><strong>Một điều cấm:</strong> không lấy một tâm <strong>đã xong</strong> làm mặt trước, vì công thức sẽ rút mất một viên của nó. Hãy chọn mặt trước là mặt còn lộn xộn.</blockquote>
+
+<h3>Cách 2: ba công thức cho ba trường hợp</h3>
+<p>Cách 1 đưa từng viên một. Khi mặt trước có sẵn 2 viên cần lấy, bạn chở cả 2 trong một chuyến.</p>
+<div class="cube-grid is-three">
+  <div class="cube-card">
+    <h4>1. Một viên lẻ</h4>
+    <p>Lỗ trống ở trái, xa. Viên cần lấy ở phải, dưới. Đây là công thức của Cách 1.</p>
+    <div data-cube="3d" data-mask="tam:U" data-label="Một viên vàng ở mặt trước, mặt trên thiếu một ô"><code>r U r'</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>2. Vạch hai viên</h4>
+    <p>Cột trái của mặt trên trống. Vạch ở mặt trước dựng đứng, bên phải.</p>
+    <div data-cube="3d" data-mask="tam:U" data-label="Hai viên vàng thành vạch dọc bên phải mặt trước"><code>r U2 r'</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>3. Hai viên chéo</h4>
+    <p>Mặt trước chéo từ trái trên xuống phải dưới. Mặt trên trống ở góc trái xa và phải gần.</p>
+    <div data-cube="3d" data-mask="tam:U" data-label="Hai viên vàng nằm chéo ở mặt trước và hai viên chéo ở mặt trên"><code>r' F r2 U r'</code></div>
+  </div>
+</div>
+<p><strong>Mẹo nhớ:</strong></p>
+<ul>
+  <li><strong>Công thức 2</strong> là công thức 1 đổi <code>U</code> thành <code>U2</code>. Thật ra nó chính là làm công thức 1 hai lần liền: <code>r U r' r U r'</code>, hai động tác <code>r' r</code> ở giữa triệt tiêu nhau.</li>
+  <li><strong>Công thức 3</strong> đọc thành nhịp: "xuống, trước, <strong>lên hai</strong>, trái, xuống".</li>
+  <li><strong>Hình không khớp?</strong> Ví dụ mặt trên trống một vạch mà mặt trước lại là hai viên chéo. Cứ dùng công thức 1, từng viên một. Nó luôn đúng.</li>
+</ul>
+<p><strong>Kiểm tra trước khi sang bước 2:</strong> cầm vàng ở trên, đọc 4 mặt bên từ trái sang phải. Phải đúng là "lá, cam, dương, đỏ". Sai thì sửa ngay theo mục <a href="#tam-dong">lỗi tâm động</a>, chỉ mất 5 động tác.</p>
+
+<h2 id="giai-canh">Bước 2: Giải cạnh</h2>
+<p><strong>Mục tiêu:</strong> ghép 24 viên cạnh thành 12 cặp, hai viên trong một cặp có cùng 2 màu. Ví dụ viên vàng - đỏ phải dính với viên vàng - đỏ còn lại. <strong>Chưa cần đưa cặp về đúng chỗ</strong>, dính đôi là đủ.</p>
+
+<h3>Chuẩn bị: đưa hai viên anh em về mặt trước</h3>
+<p>Mọi công thức ở bước này đều bắt đầu giống nhau: một viên nằm ở cạnh <strong>trước - trái</strong>, viên anh em của nó nằm ở cạnh <strong>trước - phải</strong>.</p>
+<ol>
+  <li>Chọn một cạnh chưa ghép, quay cả khối để nó nằm ở <strong>trước - trái</strong>. Chọn một viên trong đó.</li>
+  <li>Tìm viên anh em có cùng 2 màu. Đưa nó lên <strong>tầng trên, bên phải</strong> rồi kéo <code>R'</code> là nó về <strong>trước - phải</strong>. Nếu nó ở tầng dưới, bên phải thì kéo <code>R</code>.</li>
+</ol>
+<p>Khi chuẩn bị, chỉ xoay các <strong>lớp ngoài</strong> <code>R U D B</code>. Chúng không đụng cạnh trước - trái, không phá tâm và không tách các cặp đã ghép.</p>
+<p>Giờ nhìn thẳng vào <strong>mặt trước</strong>. Chỉ có hai trường hợp:</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>Ngang hàng</h4>
+    <p>Hai viên anh em ở <strong>cùng độ cao</strong>. Ở mặt trước, chúng khoe <strong>cùng một màu</strong>, như hai ô vàng này.</p>
+    <div data-cube="3d" data-mask="one:-2,2,-1;-2,2,1;2,-2,-1;2,-2,1" data-base="L R d F' R U' F R' d'" data-label="Hai viên anh em ngang hàng: cùng khoe màu vàng ở mặt trước"></div>
+  </div>
+  <div class="cube-card">
+    <h4>Lệch hàng</h4>
+    <p>Một viên trên, một viên dưới. Ở mặt trước, chúng khoe <strong>hai màu khác nhau</strong>: bên này vàng, bên kia đỏ.</p>
+    <div data-cube="3d" data-mask="one:-2,2,-1;-2,2,1;2,-2,-1;2,-2,1" data-base="L R d F' R U' F R' d' F' R U' F R'" data-label="Hai viên anh em lệch hàng: một viên khoe vàng, một viên khoe đỏ"></div>
+  </div>
+</div>
+<p>Trong hình, hai cặp cần ghép là vàng - đỏ và trắng - cam. Ở cặp cạnh cuối cùng, cả hai cặp sẽ cùng xong một lúc như vậy.</p>
+
+<h3>Cách 1: chỉ dùng một công thức</h3>
+<p>Không cần phân biệt ngang hàng hay lệch hàng. Cứ làm công thức này:</p>
+<div data-cube="3d" data-mask="one:-2,2,-1;-2,2,1;2,-2,-1;2,-2,1" data-base="L R" data-label="Hai cặp cạnh ngang hàng ở mặt trước, công thức ghép cạnh"><code>d R F' U R' F d' R F' U R' F</code></div>
+<p><strong>Mẹo nhớ:</strong> 12 động tác nhưng thật ra chỉ có một khúc 5 động tác, gọi là <strong>"ruột"</strong>: <code>R F' U R' F</code>.</p>
+<ol>
+  <li><code>d</code>: mở cửa, gạt 2 lớp dưới sang phải.</li>
+  <li><code>R F' U R' F</code>: làm ruột.</li>
+  <li><code>d'</code>: đóng cửa, trả 2 lớp dưới về chỗ.</li>
+  <li><code>R F' U R' F</code>: làm ruột thêm lần nữa.</li>
+</ol>
+<p>Sơ đồ biến đổi:</p>
+<div class="cube-flow">
+  <div class="cube-state"><div data-cube="3d" data-mask="one:-2,2,-1;-2,2,1;2,-2,-1;2,-2,1" data-base="L R F' R U' F R' d F' R U' F R' d' F' R U' F R' d F' R U' F R' d'" data-label="Hai viên anh em lệch hàng"></div><small>Lệch hàng</small></div>
+  <span class="cube-arrow"><span>Công thức</span></span>
+  <div class="cube-state"><div data-cube="3d" data-mask="one:-2,2,-1;-2,2,1;2,-2,-1;2,-2,1" data-base="L R F' R U' F R' d F' R U' F R' d'" data-label="Hai viên anh em ngang hàng"></div><small>Ngang hàng</small></div>
+  <span class="cube-arrow"><span>Công thức</span></span>
+  <div class="cube-state"><div data-cube="3d" data-mask="one:-2,2,-1;-2,2,1;2,-2,-1;2,-2,1" data-base="L R" data-label="Hai cạnh đã ghép xong"></div><small>Đã ghép</small></div>
+</div>
+<ul>
+  <li><strong>Ngang hàng:</strong> làm 1 lần. <strong>Lệch hàng:</strong> làm 2 lần. Không chắc thì làm 1 lần, chưa dính thì <strong>giữ nguyên cách cầm</strong> và làm thêm lần nữa.</li>
+  <li>Ghép xong một cặp, tìm cạnh chưa ghép khác rồi chuẩn bị lại từ đầu, cho đến khi đủ 12 cặp.</li>
+</ul>
+<blockquote><strong>Giữ bình tĩnh:</strong> sau động tác <code>d</code> đầu tiên, các tâm trông như vỡ tan. Đến <code>d'</code> chúng tự lành. Vì vậy luôn làm trọn công thức rồi mới nhìn kết quả.</blockquote>
+
+<h3>Cách 2: hai công thức cho hai trường hợp</h3>
+<p>Chịu khó nhìn một giây để phân biệt, bạn chỉ cần làm đúng một lượt. Vẫn là "ruột" đó, chỉ khác chỗ đặt:</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>1. Ngang hàng</h4>
+    <p>Mở cửa, ruột, đóng cửa. Mũi tên chỉ hai viên đổi chỗ cho nhau.</p>
+    <div data-cube="3d" data-mask="one:-2,2,-1;-2,2,1;2,-2,-1;2,-2,1" data-base="L R" data-arrows="-2,-1,2F>2,1,2F;2,1,2F>-2,-1,2F" data-label="Hai viên anh em ngang hàng ở mặt trước"><code>d R F' U R' F d'</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>2. Lệch hàng</h4>
+    <p>Ruột trước để biến thành ngang hàng, rồi làm công thức 1.</p>
+    <div data-cube="3d" data-mask="one:-2,2,-1;-2,2,1;2,-2,-1;2,-2,1" data-base="L R" data-label="Hai viên anh em lệch hàng ở mặt trước"><code>R F' U R' F d R F' U R' F d'</code></div>
+  </div>
+</div>
+<h3>Lối tắt 5 động tác cho trường hợp lệch hàng</h3>
+<p>Khi còn <strong>từ 3 cạnh chưa ghép trở lên</strong>, bạn có thể rút 12 động tác xuống còn 5. Đổi lại, phải có thêm một cạnh <strong>chưa ghép</strong> nằm chờ ở tầng trên để thế chỗ. Xoay <code>U</code> đưa nó vào đúng vị trí ghi trên mỗi hình.</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>Viên bên trái ở hàng trên</h4>
+    <p>Cạnh chờ nằm ở tầng trên, <strong>bên phải</strong>.</p>
+    <div data-cube="3d" data-mask="one:-2,2,-1;-2,2,1" data-base="L F U" data-label="Viên trái ở hàng trên, viên phải ở hàng dưới"><code>u' R U R' u</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Viên bên trái ở hàng dưới</h4>
+    <p>Cạnh chờ nằm ở tầng trên, <strong>phía sau</strong>.</p>
+    <div data-cube="3d" data-mask="one:-2,2,-1;-2,2,1" data-base="L F" data-label="Viên trái ở hàng dưới, viên phải ở hàng trên"><code>d R U R' d'</code></div>
+  </div>
+</div>
+<p>Lối tắt này không dùng được cho <strong>hai cạnh cuối cùng</strong>, vì lúc đó không còn cạnh nào để thế chỗ. Khi ấy hãy quay về Cách 1 hoặc Cách 2.</p>
+<p><strong>Kiểm tra trước khi sang bước 3:</strong> đủ 12 cặp cạnh và 6 tâm một màu. Từ giây phút này, <strong>chỉ xoay lớp ngoài</strong>, trừ khi gặp các lỗi ở phần lưu ý.</p>
+
+<h2 id="nhu-3x3">Bước 3: Giải như 3x3 để hoàn thành</h2>
+<p>Nheo mắt lại một chút. Ô vuông 2x2 ở giữa là <strong>một viên tâm to</strong>, mỗi cặp cạnh là <strong>một viên cạnh to</strong>, 8 góc vẫn là 8 góc. Bạn đang cầm một khối 3x3.</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>Khối 3x3 bạn đã biết</h4>
+    <p>Ví dụ: đã xong 2 tầng đầu và chữ thập vàng</p>
+    <div data-cube="3d" data-size="3" data-mask="eo" data-label="Khối 3x3 xong hai tầng và chữ thập vàng"></div>
+  </div>
+  <div class="cube-card">
+    <h4>Khối 4x4 sau khi ghép</h4>
+    <p>Cùng giai đoạn đó, chỉ là viên to hơn</p>
+    <div data-cube="3d" data-size="4" data-mask="eo" data-label="Khối 4x4 xong hai tầng và chữ thập vàng"></div>
+  </div>
+</div>
+<p>Cầm vàng ở trên, trắng ở dưới và làm đúng 7 bước của <a href="/blog/post.html?slug=giai-rubik-3x3">bài 3x3</a>. Mọi công thức dùng lại nguyên vẹn vì chúng chỉ xoay lớp ngoài. Trên đường đi có <strong>ba trạm kiểm tra</strong>:</p>
+<table>
+  <thead><tr><th>Bước 3x3</th><th>Trạm kiểm tra trên 4x4</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1 đến 3.</strong> Chữ thập trắng, tầng 1, tầng 2</td><td>Có viên góc hoặc cạnh không tìm được chỗ đúng? Xem <a href="#tam-dong">lỗi tâm động</a>.</td></tr>
+    <tr><td><strong>4.</strong> Chữ thập vàng</td><td>Mặt trên có <strong>1 hoặc 3</strong> cạnh vàng? Xem <a href="#oll-parity">Parity lật cạnh</a>.</td></tr>
+    <tr><td><strong>5, 6.</strong> Mặt vàng, hoán vị góc</td><td>Làm như thường lệ.</td></tr>
+    <tr><td><strong>7.</strong> Hoán vị cạnh</td><td>Có <strong>đúng 2 mặt</strong> hoàn chỉnh? Xem <a href="#pll-parity">Parity hoán vị cạnh</a>.</td></tr>
+  </tbody>
+</table>
+<p>Nếu cả ba trạm đều êm, bạn vừa giải xong khối 4x4. Nhưng xin nói thật: đa số lần giải sẽ vướng ít nhất một trạm. Phần tiếp theo dành cho lúc đó.</p>
+<p><strong>Nếu bạn dùng công thức có <code>M</code>:</strong> trên 4x4, <code>M</code> là xoay <strong>cả hai lớp giữa</strong> cùng lúc.</p>
+
+<h2 id="luu-y">Lưu ý cực kỳ quan trọng</h2>
+<blockquote><strong>Bạn không làm sai, và khối của bạn không hỏng.</strong> Có ba tình huống <strong>không bao giờ xảy ra</strong> trên khối 3x3 nguyên vẹn nhưng lại rất bình thường trên 4x4. Công thức 3x3 thông thường <strong>không thể</strong> giải chúng, dù bạn làm 1 lần hay 1000 lần. Đừng tháo khối ra. Mỗi tình huống có một công thức riêng, làm xong là đi tiếp.</blockquote>
+
+<h3 id="tam-dong">1. Tâm động và lỗi tâm động</h3>
+<p><strong>Tâm động là gì?</strong> Trên 3x3, 6 viên tâm gắn chặt vào trục, nên cam mãi mãi nằm bên phải xanh lá. Trên 4x4, 24 viên tâm đều di chuyển được. Khối cho phép bạn xếp 6 tâm theo <strong>bất kỳ thứ tự nào</strong>, kể cả thứ tự sai, mà không hề báo lỗi.</p>
+<p><strong>Lỗi tâm động</strong> là khi 6 tâm đều một màu, rất đẹp, nhưng <strong>nằm sai chỗ so với nhau</strong>. Viên góc thì không đổi màu được, nên góc và tâm không còn khớp, và khối không thể giải xong.</p>
+<p><strong>Dấu hiệu nhận biết:</strong></p>
+<ul>
+  <li>Cầm vàng ở trên, đọc 4 mặt bên từ trái sang phải không ra "lá, cam, dương, đỏ".</li>
+  <li>Hoặc ở tầng 1, có một viên góc không mặt nào khớp. Ví dụ góc trắng - xanh lá - cam, nhưng tâm xanh lá và tâm cam lại nằm <strong>đối diện</strong> nhau, hoặc nằm cạnh nhau mà ngược trái phải.</li>
+</ul>
+<p><strong>Vì sao giải như 3x3 không được?</strong> Công thức 3x3 chỉ xoay lớp ngoài. Lớp ngoài chỉ làm tâm quay tại chỗ, không bao giờ đưa tâm sang mặt khác. Muốn đổi tâm, bắt buộc phải xoay lớp trong.</p>
+<p><strong>Cách khắc phục.</strong> Trước hết, nếu vàng chưa đối diện trắng, hãy đổi trắng với tâm đang nằm đối diện vàng. Sau đó đọc 4 mặt bên, bắt đầu từ xanh lá, rồi tra bảng. Chỉ có 5 kiểu sai, và kiểu nào cũng chỉ cần đổi chỗ <strong>đúng hai tâm</strong>:</p>
+<table>
+  <thead><tr><th>Bạn đọc được (trái sang phải)</th><th>Hai tâm cần đổi chỗ</th></tr></thead>
+  <tbody>
+    <tr><td>lá, cam, <strong>đỏ, dương</strong></td><td>đỏ và xanh dương (kề nhau)</td></tr>
+    <tr><td>lá, <strong>dương, cam</strong>, đỏ</td><td>xanh dương và cam (kề nhau)</td></tr>
+    <tr><td><strong>lá</strong>, dương, đỏ, <strong>cam</strong></td><td>xanh lá và cam (kề nhau)</td></tr>
+    <tr><td><strong>lá, đỏ</strong>, cam, dương</td><td>xanh lá và đỏ (kề nhau)</td></tr>
+    <tr><td>lá, <strong>đỏ</strong>, dương, <strong>cam</strong></td><td>đỏ và cam (đối diện nhau)</td></tr>
+  </tbody>
+</table>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>Hai tâm kề nhau</h4>
+    <p>Cầm khối sao cho một tâm sai ở <strong>trên</strong>, tâm sai kia ở <strong>phía trước</strong>.</p>
+    <div data-cube="3d" data-mask="tam:URFDLB" data-label="Tâm mặt trên và tâm mặt trước đang đổi chỗ cho nhau"><code>r U2 r2 F2 r</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Hai tâm đối diện nhau</h4>
+    <p>Cầm một tâm sai ở <strong>phía trước</strong>, tâm sai kia ở <strong>phía sau</strong>.</p>
+    <div data-cube="3d" data-mask="tam:URFDLB" data-label="Tâm mặt trước và tâm mặt sau đang đổi chỗ cho nhau"><code>r2 F2 B2 r2</code></div>
+  </div>
+</div>
+<ul>
+  <li>Để hai tâm bên kề nhau nằm ở trên và ở trước, bạn cầm vàng ở <strong>bên phải</strong> như lúc giải tâm.</li>
+  <li>Cả hai công thức <strong>giữ nguyên bốn tâm còn lại</strong>, và <strong>không tách</strong> các cặp cạnh bạn đã ghép.</li>
+  <li>Phát hiện <strong>ngay sau bước 1</strong>: sửa 5 động tác rồi đi tiếp, không mất gì cả.</li>
+  <li>Phát hiện <strong>khi đang giải như 3x3</strong>: sửa xong, các góc và các cặp cạnh bị xáo chỗ. Bạn quay lại <strong>đầu bước 3</strong> (chữ thập trắng), không cần làm lại tâm và cạnh.</li>
+</ul>
+<p>Vì vậy, 5 giây đọc "lá, cam, dương, đỏ" ở cuối bước 1 là 5 giây đáng giá nhất của cả lượt giải.</p>
+
+<h3 id="oll-parity">2. Parity lật cạnh (OLL Parity)</h3>
+<p><strong>Khi nào gặp?</strong> Ở bước chữ thập vàng. Bạn đếm số cạnh vàng ở mặt trên:</p>
+<div class="cube-grid is-small is-three">
+  <div class="cube-card">
+    <h4>Bình thường</h4>
+    <p>0, 2 hoặc 4 cạnh vàng. Giải tiếp như 3x3.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="eo" data-fix="F R U R' U' F'" data-label="Hai cạnh vàng tạo thành vạch ngang"></span></div>
+  </div>
+  <div class="cube-card">
+    <h4>Parity: 3 cạnh vàng</h4>
+    <p>Đúng một cạnh bị lật.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="eo" data-fix="r U2 x r U2 r U2 r' U2 l U2 r' U2 r U2 r' U2 r'" data-label="Ba cạnh vàng, cạnh gần bạn bị lật"></span></div>
+  </div>
+  <div class="cube-card">
+    <h4>Parity: 1 cạnh vàng</h4>
+    <p>Ba cạnh bị lật.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="eo" data-fix="r U2 x r U2 r U2 r' U2 l U2 r' U2 r U2 r' U2 r' U F R U R' U' F'" data-label="Chỉ một cạnh vàng"></span></div>
+  </div>
+</div>
+<p><strong>Quy tắc:</strong> đếm ra số <strong>lẻ</strong> (1 hoặc 3) là Parity. Nhớ đếm theo cặp: hai ô dính nhau tính là một cạnh.</p>
+<p><strong>Vì sao giải như 3x3 không được?</strong> Trên 3x3, mọi công thức đều lật cạnh theo đôi: 2 hoặc 4 cạnh một lúc. Số cạnh bị lật luôn chẵn, nên không thể có một cạnh lật lẻ loi. Trên 4x4, "một cạnh" thật ra là <strong>hai viên</strong>. Chỉ cần hai viên ấy đổi chỗ cho nhau, cả cặp trông như bị lật. Chuyện đó do các lần xoay lớp trong ở bước 1 và bước 2 gây ra, và lúc ấy khối không có dấu hiệu gì cho bạn biết. Trung bình cứ 2 lần giải thì gặp 1 lần.</p>
+<p>Nếu cố làm công thức chữ thập vàng, bạn chỉ chuyển qua lại giữa "1 cạnh" và "3 cạnh" mãi mãi.</p>
+<p><strong>Cách khắc phục:</strong> cầm một cạnh <strong>chưa vàng</strong> ở <strong>phía trước</strong>, rồi làm:</p>
+<div class="cube-pair"><span data-cube="top" data-mask="eo" data-fix="r U2 x r U2 r U2 r' U2 l U2 r' U2 r U2 r' U2 r'" data-label="Cạnh phía trước bị lật, ba cạnh còn lại vàng"></span><div data-cube="3d" data-mask="eo" data-label="Parity lật cạnh: cặp cạnh phía trước của tầng trên bị lật"><code>r U2 x r U2 r U2 r' U2 l U2 r' U2 r U2 r' U2 r'</code></div></div>
+<p><strong>Mẹo nhớ:</strong> trông dài đằng đẵng, nhưng gần một nửa là <code>U2</code>: cứ kéo <code>r</code> hoặc <code>l</code> một lần lại xen một <code>U2</code>. Bạn chỉ cần thuộc hai tay kéo lên hay xuống. Đọc chậm thành 5 khúc:</p>
+<ol>
+  <li><code>r U2 x</code>: kéo lên, rồi <strong>ngửa cả khối ra sau</strong>. Đây là lần ngửa khối duy nhất.</li>
+  <li><code>r U2 r U2</code>: lên, lên.</li>
+  <li><code>r' U2 l U2</code>: phải xuống, <strong>trái xuống</strong>. Đây là lần duy nhất dùng tay trái.</li>
+  <li><code>r' U2 r U2</code>: xuống, lên.</li>
+  <li><code>r' U2 r'</code>: xuống, xuống. Xong.</li>
+</ol>
+<p><strong>Sau công thức:</strong></p>
+<div class="cube-flow">
+  <div class="cube-state"><span data-cube="top" data-mask="eo" data-fix="r U2 x r U2 r U2 r' U2 l U2 r' U2 r U2 r' U2 r' U F R U R' U' F'" data-label="Một cạnh vàng, cạnh gần bạn chưa vàng"></span><small>1 cạnh vàng</small></div>
+  <span class="cube-arrow"><span>Công thức Parity</span></span>
+  <div class="cube-state"><span data-cube="top" data-mask="eo" data-fix="U F R U R' U' F'" data-label="Hai cạnh vàng tạo thành vạch dọc"></span><small>2 cạnh vàng</small></div>
+  <span class="cube-arrow"><span>Bước 4 như 3x3</span></span>
+  <div class="cube-state"><span data-cube="top" data-mask="eo" data-label="Chữ thập vàng"></span><small>Chữ thập vàng</small></div>
+</div>
+<ul>
+  <li>Đang có <strong>3 cạnh vàng</strong>: thành 4, tức là xong luôn chữ thập vàng.</li>
+  <li>Đang có <strong>1 cạnh vàng</strong>: thành 2 cạnh vàng. Làm tiếp bước chữ thập vàng như 3x3.</li>
+  <li>Hai tầng dưới được giữ nguyên. Các <strong>góc</strong> tầng trên có bị xáo, nhưng lúc này bạn chưa xếp góc nên không sao cả.</li>
+</ul>
+<blockquote><strong>Hai chỗ hay sai:</strong> (1) Quên ngửa khối <code>x</code> sau <code>r U2</code> đầu tiên. (2) Xoay <code>R</code> một lớp thay vì <code>r</code> hai lớp. Nếu hỏng, bạn sửa lại tâm và cạnh rồi đi tiếp, nên lần đầu hãy làm thật chậm.</blockquote>
+
+<h3 id="pll-parity">3. Parity hoán vị cạnh (PLL Parity)</h3>
+<p><strong>Khi nào gặp?</strong> Ở bước cuối cùng, khi bạn tưởng đã xong. Mặt trên đã vàng, các góc đã đúng. Xoay <code>U</code> cho góc khớp với mặt bên, rồi <strong>đếm số mặt bên đã hoàn chỉnh một màu</strong>:</p>
+<table>
+  <thead><tr><th>Số mặt bên hoàn chỉnh</th><th>Kết luận</th></tr></thead>
+  <tbody>
+    <tr><td><strong>4</strong></td><td>Đã xong, chúc mừng!</td></tr>
+    <tr><td><strong>1</strong></td><td>Bình thường. Làm bước 7 như 3x3.</td></tr>
+    <tr><td><strong>2</strong></td><td><strong>Chắc chắn là Parity.</strong></td></tr>
+    <tr><td><strong>0</strong></td><td>Chưa biết. Làm công thức bước 7 của 3x3 <strong>một lần</strong> rồi đếm lại: ra <strong>1</strong> là bình thường, ra <strong>0 hoặc 2</strong> là Parity.</td></tr>
+  </tbody>
+</table>
+<p>Trường hợp 2 mặt hoàn chỉnh có hai kiểu. Mũi tên chỉ hai cặp cạnh đang đổi chỗ cho nhau:</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>Hai cạnh đối diện</h4>
+    <p>Cạnh trước và cạnh sau đổi chỗ.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="all" data-fix="r2 F2 U2 r2 R2 U2 F2 r2" data-arrows="e" data-label="Hai cặp cạnh trước và sau đổi chỗ cho nhau"></span></div>
+  </div>
+  <div class="cube-card">
+    <h4>Hai cạnh kề nhau</h4>
+    <p>Cạnh trước và cạnh phải đổi chỗ.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="all" data-fix="r2 F2 U2 r2 R2 U2 F2 r2 U R2 U R U R' U' R' U' R' U R' U'" data-arrows="e" data-label="Hai cặp cạnh trước và phải đổi chỗ cho nhau"></span></div>
+  </div>
+</div>
+<p><strong>Vì sao giải như 3x3 không được?</strong> Trên 3x3, không thể chỉ có đúng hai viên đổi chỗ trong khi mọi viên khác đứng yên. Công thức 3x3 luôn xoay vòng 3 cạnh, hoặc đổi 2 đôi cùng lúc. Trên 4x4, đổi hai "cạnh to" thật ra là đổi <strong>hai đôi viên nhỏ</strong>, và điều này hoàn toàn hợp lệ. Vì thế bạn cần một công thức có xoay lớp trong.</p>
+<p><strong>Cách khắc phục:</strong> nếu hai cạnh sai nằm <strong>đối diện</strong> nhau, cầm chúng ở <strong>trước và sau</strong>. Các trường hợp khác, cầm thế nào cũng được, miễn vàng ở trên. Rồi làm:</p>
+<div class="cube-pair"><span data-cube="top" data-mask="all" data-fix="r2 F2 U2 r2 R2 U2 F2 r2" data-arrows="e" data-label="Hai cặp cạnh trước và sau đổi chỗ cho nhau"></span><div data-cube="3d" data-mask="all" data-label="Parity hoán vị cạnh: cặp cạnh trước và cặp cạnh sau của tầng trên đổi chỗ"><code>r2 F2 U2 r2 R2 U2 F2 r2</code></div></div>
+<p><strong>Mẹo nhớ:</strong> công thức này <strong>đọc xuôi hay đọc ngược đều như nhau</strong>, và động tác nào cũng là xoay 2 lần: <code>r2 F2 U2</code>, rồi <code>r2 R2</code> ở chính giữa, rồi quay về <code>U2 F2 r2</code>. Cặp <code>r2 R2</code> nghĩa là chỉ lớp trong bên phải xoay 2 lần.</p>
+<p><strong>Sau công thức:</strong></p>
+<div class="cube-flow">
+  <div class="cube-state"><span data-cube="top" data-mask="all" data-fix="r2 F2 U2 r2 R2 U2 F2 r2" data-label="Hai cạnh đối diện sai chỗ"></span><small>Hai cạnh đối diện</small></div>
+  <span class="cube-arrow"><span>Công thức Parity</span></span>
+  <div class="cube-state"><span data-cube="top" data-mask="all" data-label="Hoàn thành"></span><small>Hoàn thành</small></div>
+</div>
+<div class="cube-flow">
+  <div class="cube-state"><span data-cube="top" data-mask="all" data-fix="r2 F2 U2 r2 R2 U2 F2 r2 U R2 U R U R' U' R' U' R' U R' U'" data-label="Hai cạnh kề nhau sai chỗ"></span><small>Hai cạnh kề nhau</small></div>
+  <span class="cube-arrow"><span>Công thức Parity</span></span>
+  <div class="cube-state"><span data-cube="top" data-mask="all" data-fix="U R2 U R U R' U' R' U' R' U R' U'" data-label="Một mặt bên hoàn chỉnh"></span><small>1 mặt hoàn chỉnh</small></div>
+  <span class="cube-arrow"><span>Bước 7 như 3x3</span></span>
+  <div class="cube-state"><span data-cube="top" data-mask="all" data-label="Hoàn thành"></span><small>Hoàn thành</small></div>
+</div>
+<ul>
+  <li>Công thức chỉ đổi chỗ cặp cạnh trước với cặp cạnh sau. Góc, tâm và hai tầng dưới <strong>giữ nguyên</strong>.</li>
+  <li>Sau khi làm, lỗi Parity đã hết hẳn. Nếu khối chưa xong thì chỉ còn trường hợp bình thường của bước 7.</li>
+</ul>
+<p><strong>Hai lỗi Parity có liên quan nhau không?</strong> Không. Mỗi lỗi xuất hiện độc lập với khả năng khoảng 50%. Nghĩa là cứ 4 lần giải thì khoảng 1 lần không gặp lỗi nào, 2 lần gặp đúng một lỗi, và 1 lần gặp cả hai. Gặp cả hai cũng không sao: xử lý Parity lật cạnh trước, Parity hoán vị cạnh sau.</p>
+
+<h2 id="bang-tra">Bảng tra một trang</h2>
+<p>Ngoài các công thức 3x3, bạn chỉ cần thêm chừng này. Bạn có thể chụp màn hình bảng và để cạnh khối Rubik khi tập.</p>
+<table class="cmd-table">
+  <thead><tr><th>Việc cần làm</th><th>Công thức và cách cầm</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Giải tâm</strong></td><td><code>r U r'</code><br>Lỗ trống ở mặt trên: trái, xa. Viên cần lấy ở mặt trước: phải, dưới. Mỗi lần thêm 1 viên.</td></tr>
+    <tr><td><strong>Kiểm tra tâm</strong></td><td>Vàng ở trên, trắng ở dưới, đọc sang phải: lá, cam, dương, đỏ.</td></tr>
+    <tr><td><strong>2. Giải cạnh</strong></td><td><code>d R F' U R' F d' R F' U R' F</code><br>Hai viên anh em ở trước - trái và trước - phải. Làm 1 hoặc 2 lần.</td></tr>
+    <tr><td><strong>3. Giải như 3x3</strong></td><td>7 bước quen thuộc, chỉ xoay lớp ngoài.</td></tr>
+    <tr><td><strong>Sai hai tâm kề nhau</strong></td><td><code>r U2 r2 F2 r</code><br>Hai tâm sai ở trên và ở trước.</td></tr>
+    <tr><td><strong>Sai hai tâm đối diện</strong></td><td><code>r2 F2 B2 r2</code><br>Hai tâm sai ở trước và ở sau.</td></tr>
+    <tr><td><strong>Parity lật cạnh</strong><br>1 hoặc 3 cạnh vàng</td><td><code>r U2 x r U2 r U2 r' U2 l U2 r' U2 r U2 r' U2 r'</code><br>Một cạnh chưa vàng ở phía trước.</td></tr>
+    <tr><td><strong>Parity hoán vị cạnh</strong><br>2 mặt bên hoàn chỉnh</td><td><code>r2 F2 U2 r2 R2 U2 F2 r2</code><br>Hai cạnh sai ở trước và sau.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="go-roi">Gỡ rối khi bị kẹt</h2>
+<ul>
+  <li><strong>Làm công thức tâm mà mặt trên không thêm viên nào:</strong> ô trái xa của mặt trên vốn đã đúng màu, hoặc viên cần lấy không nằm ở phải, dưới. Xoay lại <code>U</code> và <code>F</code> rồi thử lại.</li>
+  <li><strong>Ghép cạnh xong thì tâm bị hỏng:</strong> bạn quên <code>d'</code>, hoặc xoay <code>D</code> một lớp thay vì <code>d</code> hai lớp. Nhìn xem hai lớp dưới lệch bao nhiêu rồi xoay trả lại.</li>
+  <li><strong>Chỉ còn đúng một cạnh chưa ghép:</strong> không thể xảy ra, vì viên lẻ nào cũng phải có anh em của nó. Tìm kỹ lại, chắc chắn còn một cạnh khác cũng chưa ghép.</li>
+  <li><strong>Đang giải như 3x3 mà một cặp cạnh bị tách đôi:</strong> bạn đã lỡ xoay cả lớp trong. Quay lại bước 2, ghép lại cặp đó.</li>
+  <li><strong>Mặt trên chỉ còn đúng một góc chưa vàng:</strong> đây không phải Parity. Góc đó đã bị vặn tại chỗ, bạn vặn nó lại là được.</li>
+</ul>
+<p><strong>Kế hoạch 1 tuần cho người hay quên:</strong> ngày 1 tập ký hiệu và đọc thuộc "lá, cam, dương, đỏ", ngày 2 và 3 chỉ giải tâm, ngày 4 và 5 thêm ghép cạnh, ngày 6 giải trọn khối và nhìn bảng khi gặp Parity, ngày 7 giải lại 3 lần. Mỗi ngày 20 phút. Hôm nào thấy "lá, cam, dương, đỏ" vang lên trong đầu lúc đang đánh răng, hôm đó bạn đã thành người chơi 4x4 thực thụ!</p>
+</div>
