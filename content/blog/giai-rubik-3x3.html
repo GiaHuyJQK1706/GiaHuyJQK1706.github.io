@@ -381,9 +381,9 @@
     <div class="cube-pair"><span data-cube="top" data-mask="co" data-fix="R U2 R2 U' R2 U' R2 U2 R" data-label="Chữ Pi"></span><div data-cube="3d" data-mask="co" data-label="Chữ Pi, nhìn nghiêng"><code>R U2 R2 U' R2 U' R2 U2 R</code></div></div>
   </div>
   <div class="cube-card">
-    <h4>5. Đèn pha</h4>
+    <h4>5. Chữ U</h4>
     <p>Hai góc gần bạn có vàng cùng chiếu thẳng về phía bạn.</p>
-    <div class="cube-pair"><span data-cube="top" data-mask="co" data-fix="R2 D R' U2 R D' R' U2 R'" data-label="Đèn pha"></span><div data-cube="3d" data-mask="co" data-label="Đèn pha, nhìn nghiêng"><code>R2 D R' U2 R D' R' U2 R'</code></div></div>
+    <div class="cube-pair"><span data-cube="top" data-mask="co" data-fix="R2 D R' U2 R D' R' U2 R'" data-label="Chữ U"></span><div data-cube="3d" data-mask="co" data-label="Chữ U, nhìn nghiêng"><code>R2 D R' U2 R D' R' U2 R'</code></div></div>
   </div>
   <div class="cube-card">
     <h4>6. Chữ T</h4>
@@ -399,16 +399,29 @@
 
 <h2 id="hoan-vi-goc">Bước 6: Hoán vị góc</h2>
 <p><strong>Mục tiêu:</strong> mặt trên đã vàng, giờ đưa 4 góc về đúng chỗ. Chỉ nhìn <strong>hai ô ở hai đầu hàng trên cùng</strong> của mỗi mặt bên, bỏ qua ô ở giữa.</p>
-<p>Nếu hai ô đó cùng màu, ta gọi là một <strong>cặp mắt</strong>. Xoay quanh khối và đếm số cặp mắt:</p>
+<p>Nếu hai ô đó <strong>cùng màu</strong>, mặt ấy có <strong>đèn pha</strong>, giống hai bóng đèn ở đầu xe. Nhìn mặt xanh lá ở phía trước trong hai hình sau:</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>Mặt trước có đèn pha</h4>
+    <p>Hai ô ở hai đầu hàng trên cùng màu.</p>
+    <div data-cube="3d" data-mask="cp" data-base="R U R2 F' R U R U' R' F R U' R' U'" data-label="Mặt trước có đèn pha: hai ô ở hai đầu hàng trên cùng màu"></div>
+  </div>
+  <div class="cube-card">
+    <h4>Mặt trước không có đèn pha</h4>
+    <p>Hai ô ở hai đầu hàng trên khác màu.</p>
+    <div data-cube="3d" data-mask="cp" data-base="R U R2 F' R U R U' R' F R U' R' U' R U R2 F' R U R U' R' F R U' R'" data-label="Mặt trước không có đèn pha: hai ô ở hai đầu hàng trên khác màu"></div>
+  </div>
+</div>
+<p>Xoay quanh khối và đếm số mặt có đèn pha:</p>
 <ul>
-  <li><strong>Cả 4 mặt đều có mắt:</strong> các góc đã đúng, sang bước 7.</li>
-  <li><strong>Đúng 1 mặt có mắt:</strong> hai góc nằm cạnh nhau cần đổi chỗ.</li>
-  <li><strong>Không mặt nào có mắt:</strong> hai góc chéo nhau cần đổi chỗ.</li>
+  <li><strong>Cả 4 mặt đều có đèn pha:</strong> các góc đã đúng, sang bước 7.</li>
+  <li><strong>Đúng 1 mặt có đèn pha:</strong> hai góc nằm cạnh nhau cần đổi chỗ.</li>
+  <li><strong>Không mặt nào có đèn pha:</strong> hai góc chéo nhau cần đổi chỗ.</li>
 </ul>
 
 <h3>Cách 1: chỉ dùng một công thức</h3>
-<p>Xoay <code>U</code> để cặp mắt nằm ở <strong>mặt trái</strong>, rồi làm:</p>
-<div data-cube="3d" data-mask="cp" data-label="Cặp mắt ở mặt trái, hai góc bên phải cần đổi chỗ"><code>R U R' F' R U R' U' R' F R2 U' R'</code></div>
+<p>Xoay <code>U</code> để mặt có đèn pha nằm <strong>bên tay trái bạn</strong>, rồi làm công thức dưới đây. Trong hình, mặt trái bị khuất nên bạn không thấy đèn pha.</p>
+<div data-cube="3d" data-mask="cp" data-label="Đèn pha ở mặt trái, hai góc bên phải cần đổi chỗ"><code>R U R' F' R U R' U' R' F R2 U' R'</code></div>
 <p><strong>Mẹo nhớ:</strong> đừng học 13 động tác một lúc, hãy chia thành 3 khúc:</p>
 <ol>
   <li><code>R U R' F'</code>: gần giống bốn động tác vàng, chỉ đổi động tác cuối thành <code>F'</code>.</li>
@@ -417,24 +430,24 @@
 </ol>
 <p>Sơ đồ biến đổi:</p>
 <div class="cube-flow">
-  <span class="cube-state"><span data-cube="top" data-mask="cp" data-fix="R U R' F' R U R' U' R' F R2 U' R' U R U R' F' R U R' U' R' F R2 U' R'" data-label="Không mặt nào có cặp mắt"></span><small>Không có mắt, cầm thế nào cũng được</small></span>
+  <span class="cube-state"><span data-cube="top" data-mask="cp" data-fix="R U R' F' R U R' U' R' F R2 U' R' U R U R' F' R U R' U' R' F R2 U' R'" data-label="Không mặt nào có đèn pha"></span><small>Không có đèn pha, cầm thế nào cũng được</small></span>
   <span class="cube-arrow"><span>Công thức, rồi <code>U</code></span></span>
-  <span class="cube-state"><span data-cube="top" data-mask="cp" data-fix="R U R' F' R U R' U' R' F R2 U' R'" data-label="Cặp mắt ở mặt trái"></span><small>Mắt ở mặt trái</small></span>
+  <span class="cube-state"><span data-cube="top" data-mask="cp" data-fix="R U R' F' R U R' U' R' F R2 U' R'" data-label="Đèn pha ở mặt trái"></span><small>Đèn pha ở mặt trái</small></span>
   <span class="cube-arrow"><span>Công thức</span></span>
-  <span class="cube-state"><span data-cube="top" data-mask="cp" data-label="Cả bốn mặt đều có cặp mắt"></span><small>4 góc đúng</small></span>
+  <span class="cube-state"><span data-cube="top" data-mask="cp" data-label="Cả bốn mặt đều có đèn pha"></span><small>4 góc đúng</small></span>
 </div>
-<p>Không có mắt thì làm 2 lần, có mắt thì làm 1 lần. Sau lần đầu ở trường hợp không có mắt, cặp mắt hiện ra ở <strong>mặt trước</strong>, nên chỉ cần <code>U</code> một cái là nó sang trái.</p>
+<p>Không có đèn pha thì làm 2 lần, có đèn pha thì làm 1 lần. Sau lần đầu ở trường hợp không có đèn pha, đèn pha hiện ra ở <strong>mặt trước</strong>, nên chỉ cần <code>U</code> một cái là nó sang trái.</p>
 <h3>Cách 2: hai công thức cho hai trường hợp</h3>
-<p>Trường hợp có mắt vẫn dùng công thức cũ. Bạn chỉ học thêm một công thức để xử lý hai góc chéo trong một lượt. Mũi tên chỉ hai góc sẽ đổi chỗ cho nhau.</p>
+<p>Trường hợp có đèn pha vẫn dùng công thức cũ. Bạn chỉ học thêm một công thức để xử lý hai góc chéo trong một lượt. Mũi tên chỉ hai góc sẽ đổi chỗ cho nhau.</p>
 <div class="cube-grid">
   <div class="cube-card">
     <h4>Hai góc cạnh nhau</h4>
-    <p>Cầm cặp mắt ở mặt trái. Làm xong thì xoay <code>U'</code> là các góc khớp với mặt bên.</p>
-    <div class="cube-pair"><span data-cube="top" data-mask="cp" data-fix="R U R' F' R U R' U' R' F R2 U' R' U'" data-arrows="c" data-label="Hai góc bên phải đổi chỗ"></span><div data-cube="3d" data-mask="cp" data-base="U" data-label="Cặp mắt ở mặt trái, nhìn nghiêng"><code>R U R' F' R U R' U' R' F R2 U' R'</code></div></div>
+    <p>Cầm mặt có đèn pha ở bên trái. Làm xong thì xoay <code>U'</code> là các góc khớp với mặt bên.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="cp" data-fix="R U R' F' R U R' U' R' F R2 U' R' U'" data-arrows="c" data-label="Hai góc bên phải đổi chỗ"></span><div data-cube="3d" data-mask="cp" data-base="U" data-label="Đèn pha ở mặt trái, nhìn nghiêng"><code>R U R' F' R U R' U' R' F R2 U' R'</code></div></div>
   </div>
   <div class="cube-card">
     <h4>Hai góc chéo nhau</h4>
-    <p>Không có mắt, cầm thế nào cũng được.</p>
+    <p>Không có đèn pha, cầm thế nào cũng được.</p>
     <div class="cube-pair"><span data-cube="top" data-mask="cp" data-fix="F R U' R' U' R U R' F' R U R' U' R' F R F'" data-arrows="c" data-label="Góc gần bạn bên phải và góc xa bên trái đổi chỗ"></span><div data-cube="3d" data-mask="cp" data-label="Góc gần bạn bên phải và góc xa bên trái đổi chỗ, nhìn nghiêng"><code>F R U' R' U' R U R' F' R U R' U' R' F R F'</code></div></div>
   </div>
 </div>
@@ -512,7 +525,7 @@
     <tr><td><strong>3. Tầng 2, sang trái</strong></td><td><code>U' L' U L U F U' F'</code></td></tr>
     <tr><td><strong>4. Chữ thập vàng</strong></td><td><code>F R U R' U' F'</code><br>Chữ L ở góc trên bên trái, vạch nằm ngang.</td></tr>
     <tr><td><strong>5. Mặt vàng</strong></td><td><code>R U R' U R U2 R'</code><br>Góc gần bạn, bên trái: 1 góc vàng thì hướng lên, 0 góc thì hướng trái, 2 góc thì hướng về bạn.</td></tr>
-    <tr><td><strong>6. Hoán vị góc</strong></td><td><code>R U R' F' R U R' U' R' F R2 U' R'</code><br>Cặp mắt ở mặt trái.</td></tr>
+    <tr><td><strong>6. Hoán vị góc</strong></td><td><code>R U R' F' R U R' U' R' F R2 U' R'</code><br>Đèn pha ở mặt trái.</td></tr>
     <tr><td><strong>7. Hoán vị cạnh</strong></td><td><code>R2 U R U R' U' R' U' R' U R'</code><br>Mặt hoàn chỉnh ở phía sau.</td></tr>
   </tbody>
 </table>
