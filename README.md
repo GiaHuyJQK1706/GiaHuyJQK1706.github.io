@@ -21,6 +21,7 @@ content/projects/*.html  Nội dung từng dự án
 assets/js/data.js        Dữ liệu: thể loại blog, danh sách bài, danh sách dự án
 assets/js/main.js        Hành vi chung (theme, menu mobile, hiệu ứng)
 assets/js/rubik.js       Vẽ khối Rubik từ 2x2 trở lên bằng SVG trong bài viết ([data-cube], cách dùng ở đầu file)
+assets/img/favicon.svg   Icon của web (bản gốc vector); apple-touch-icon.png và og-icon.png (ảnh khi chia sẻ link) xuất từ file này
 assets/css/style.css     CSS đã build (KHÔNG sửa tay)
 scripts/build-posts.mjs  Tạo blog/<slug>.html từ blog/post.html và data.js
 src/input.css            Nguồn Tailwind + kiểu nội dung (.prose-content)
