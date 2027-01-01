@@ -5,6 +5,8 @@
        1. Tạo file nội dung  content/blog/<slug>.html  (chỉ cần phần thân bài,
           dùng thẻ h2 = BIG SECTION, h3 = Section, p, ul, ...).
        2. Thêm một mục vào mảng `posts` bên dưới với cùng `slug`.
+       3. Chạy  npm run build:posts  để tạo blog/<slug>.html (cũng chạy lại khi sửa
+          title, excerpt hoặc xóa bài), rồi commit file đó.
    • Thêm dự án: tương tự, file  content/projects/<slug>.html  + mục trong `projects`.
    • Thể loại blog được "fix cứng" trong `blogCategories`.
    Ngày viết theo định dạng ISO: "YYYY-MM-DD" (trang sẽ hiển thị dd/mm/yyyy).

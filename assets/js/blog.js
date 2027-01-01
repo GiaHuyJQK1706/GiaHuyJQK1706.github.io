@@ -1,5 +1,5 @@
 /* ==========================================================================
-   blog.js — trang danh sách blog (/blog/) và trang bài viết (/blog/post.html)
+   blog.js — trang danh sách blog (/blog/) và trang bài viết (/blog/<slug>.html)
    ========================================================================== */
 import { site, blogCategories, posts } from "./data.js";
 import { observeReveal, formatDate, esc, getParam, loadFragment, icons } from "./main.js";
@@ -8,7 +8,7 @@ const sorted = [...posts].sort((a, b) => b.date.localeCompare(a.date));
 const catName = (id) => blogCategories.find((c) => c.id === id)?.name ?? id;
 const countOf = (id) => (id ? sorted.filter((p) => p.category === id).length : sorted.length);
 const listUrl = (id) => (id ? `/blog/?category=${encodeURIComponent(id)}` : "/blog/");
-const postUrl = (slug) => `/blog/post.html?slug=${encodeURIComponent(slug)}`;
+const postUrl = (slug) => `/blog/${encodeURIComponent(slug)}.html`;
 
 /* ---------- Thanh thể loại (menu dọc desktop + chip ngang mobile) ---------- */
 function renderCategories(activeId) {
@@ -112,17 +112,19 @@ function initProgressBar() {
 }
 
 async function initPost() {
-  const slug = getParam("slug");
+  // Trang riêng của bài có sẵn data-slug; link kiểu cũ /blog/post.html?slug=... vẫn dùng được
+  const slug = document.body.dataset.slug ?? getParam("slug");
   const post = sorted.find((p) => p.slug === slug);
   const article = document.getElementById("post-article");
 
   renderCategories(post?.category);
   if (!post) return notFound(article);
+  if (!document.body.dataset.slug) history.replaceState(null, "", postUrl(slug) + location.hash);
 
   const back = document.getElementById("back-link");
   back.href = listUrl(post.category);
 
-  document.title = `${post.title} · ${site.author}`;
+  document.title = `${post.title} - ${site.author}`;
   document.querySelector('meta[name="description"]')?.setAttribute("content", post.excerpt || post.title);
   document.getElementById("post-cat").textContent = catName(post.category);
   document.getElementById("post-title").textContent = post.title;
