@@ -93,10 +93,11 @@ const maskOf = (name = "all") =>
 /* ---------- Vẽ khối 3D ---------- */
 /* Mọi cỡ đều vẽ trong khung rộng 3 đơn vị: cell = bề rộng một viên, at(lớp) = khoảng cách từ tâm khối tới tâm viên */
 const GRIDS = {
-  24: { layers: [-1, 1], cell: 1.5, at: (v) => v * 0.75, gap: 0.19 },
-  54: { layers: [-1, 0, 1], cell: 1, at: (v) => v, gap: 0.14 },
-  96: { layers: [-2, -1, 1, 2], cell: 0.75, at: (v) => Math.sign(v) * (Math.abs(v) * 0.75 - 0.375), gap: 0.11, line: 0.085 },
+  24: { layers: [-1, 1], cell: 1.5, at: (v) => v * 0.75 },
+  54: { layers: [-1, 0, 1], cell: 1, at: (v) => v },
+  96: { layers: [-2, -1, 1, 2], cell: 0.75, at: (v) => Math.sign(v) * (Math.abs(v) * 0.75 - 0.375) },
 };
+const LINE = 0.085, BORDER = 0.12; // bề rộng khe đen giữa các mảnh và nét viền (bo góc) của ô màu, tính trên màn hình
 const gridOf = (state) => GRIDS[state.length];
 /* [xoay ngang, ngả, lật]: d = lật ngược khối để thấy đáy trắng, mặt trước vẫn hướng về người xem */
 const views = { u: [-0.62, 0.5, 0], d: [0.62, -0.5, Math.PI], l: [0.62, 0.5, 0], t: [-0.45, 0.72, 0] };
@@ -116,14 +117,13 @@ function quad(c, axis, ha, hb) {
 }
 
 /**
- * Nửa cạnh [ha, hb] của ô màu. Lưới có `line` (4x4) thì khe đen rộng đúng `line` trên màn hình ở mọi mặt:
- * mặt càng nghiêng, khe trong không gian càng phải rộng để bù lại; 0.12 là nét viền của ô màu.
+ * Nửa cạnh [ha, hb] của ô màu, sao cho khe đen rộng đúng LINE trên màn hình ở mọi mặt và mọi cỡ khối:
+ * mặt càng nghiêng, khe trong không gian càng phải rộng để bù lại.
  */
-function halfSize({ cell, gap, line }, axis, place) {
-  if (!line) return [cell / 2 - gap, cell / 2 - gap];
+function halfSize(cell, axis, place) {
   const [a, b] = [1, 2].map((k) => { const v = [0, 0, 0]; v[(axis + k) % 3] = 1; return place(v); });
   const area = Math.abs(a[0] * b[1] - a[1] * b[0]) || 1e-6;
-  return [b, a].map((v) => cell / 2 - Math.min(cell * 0.32, ((line + 0.12) / 2) * (Math.hypot(v[0], v[1]) / area)));
+  return [b, a].map((v) => cell / 2 - Math.min(cell * 0.32, ((LINE + BORDER) / 2) * (Math.hypot(v[0], v[1]) / area)));
 }
 
 /** Mũi tên chạy theo chiều xoay, vòng qua hai mặt đang nhìn thấy của lớp. */
@@ -185,14 +185,14 @@ export function draw3d(state, mask, view = views.u, move = null, progress = 0, a
       half[axis] = cell / 2;
       body += poly(quad(c, na, half[(na + 1) % 3], half[(na + 2) % 3]).map(place));
     }
-    const fills = {}, halves = [0, 1, 2].map((a) => halfSize(grid, a, place));
+    const fills = {}, halves = [0, 1, 2].map((a) => halfSize(cell, a, place));
     for (const s of state) {
       if (s.p[axis] !== layer || !visible(s.n)) continue;
       const fill = mask(s) ? COLORS[s.face] : GREY;
       fills[fill] = (fills[fill] || "") + poly(quad(s.p.map((x, i) => at(x) + (s.n[i] * cell) / 2), s.n.findIndex(Boolean), ...halves[s.n.findIndex(Boolean)]).map(place));
     }
     out += `<path d="${body}" fill="${PLASTIC}" stroke="${PLASTIC}" stroke-width=".06"/>`;
-    for (const [fill, d] of Object.entries(fills)) out += `<path d="${d}" fill="${fill}" stroke="${fill}" stroke-width=".12"${grid.line ? ' stroke-linejoin="round"' : ""}/>`;
+    for (const [fill, d] of Object.entries(fills)) out += `<path d="${d}" fill="${fill}" stroke="${fill}" stroke-width="${BORDER}" stroke-linejoin="round"/>`;
     if (moving && arrow && layer === last) out += arrow3d(move, place, view, grid);
   }
   return out;
@@ -217,14 +217,15 @@ export function drawTop(state, mask, arrows) {
     /* 4x4: hai viên của một cặp cạnh dùng chung một mũi tên */
     const mid = (p) => (layers.length === 4 && size === 2 ? p.map((v) => (Math.abs(v) === 1 ? 0 : v)) : p);
     const pairs = new Map(links.map((link) => link.map(mid)).map((link) => [String(link), link]));
+    let halo = "", lines = ""; // viền trắng nằm dưới mọi mũi tên, để mũi tên không chìm vào khe đen
     for (const [from, to] of pairs.values()) {
       const [x1, y1, x2, y2] = [from[0], from[2], to[0], to[2]].map(pos), len = Math.hypot(x2 - x1, y2 - y1);
       const ux = (x2 - x1) / len, uy = (y2 - y1) / len, f = (n) => +n.toFixed(2);
       const at = (d, off) => `${f(x1 + ux * d - uy * off)} ${f(y1 + uy * d + ux * off)}`;
-      /* 4x4: mũi tên chạy dọc khe đen giữa hai lớp nên cần viền trắng */
-      if (layers.length === 4) out += `<path d="M${at(0.2, 0)}L${at(len - 0.1, 0)}M${at(len - 0.42, 0.2)}L${at(len - 0.02, 0)}L${at(len - 0.42, -0.2)}Z" stroke="#fff" stroke-width=".3" stroke-linejoin="round" fill="#fff"/>`;
-      out += `<path d="M${at(0.2, 0)}L${at(len - 0.35, 0)}" stroke="#18181b" stroke-width=".13"/><path d="M${at(len - 0.42, 0.2)}L${at(len - 0.02, 0)}L${at(len - 0.42, -0.2)}Z" fill="#18181b"/>`;
+      halo += `<path d="M${at(0.2, 0)}L${at(len - 0.1, 0)}M${at(len - 0.42, 0.2)}L${at(len - 0.02, 0)}L${at(len - 0.42, -0.2)}Z" stroke="#fff" stroke-width=".3" stroke-linejoin="round" fill="#fff"/>`;
+      lines += `<path d="M${at(0.2, 0)}L${at(len - 0.35, 0)}" stroke="#18181b" stroke-width=".13"/><path d="M${at(len - 0.42, 0.2)}L${at(len - 0.02, 0)}L${at(len - 0.42, -0.2)}Z" fill="#18181b"/>`;
     }
+    out += halo + lines;
   }
   return out;
 }
