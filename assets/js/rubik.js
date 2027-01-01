@@ -7,12 +7,14 @@
        khối 3D có nút xem xoay; trạng thái đầu = trạng thái mà công thức sẽ giải xong.
    <span data-cube="top" data-mask="co" data-fix="R U R' U R U2 R'"></span>
        hình nhìn từ trên xuống; data-fix = các bước còn lại để giải xong.
-   Khối 2x2, 4x4, 5x5: đặt data-size="2" / "4" / "5" ở chính phần tử đó hoặc ở phần tử bọc ngoài (mặc định là 3x3).
-   Khối 4x4, 5x5 có thêm: r l u d f b = xoay 2 lớp ngoài cùng lúc;  2R 2L 2U 2D 2F 2B = chỉ lớp trong;
-             3r = xoay 3 lớp cùng lúc (5x5);  M = phần giữa còn lại (4x4: hai lớp giữa, 5x5: một lớp chính giữa).
+   Cỡ khác 3x3: đặt data-size="2", "4", "5", "6", "7"... ở chính phần tử đó hoặc ở phần tử bọc ngoài.
+   Từ 4x4 trở lên có thêm: r l u d f b = xoay 2 lớp ngoài cùng lúc;  3r, 4r... = xoay 3, 4... lớp ngoài cùng lúc;
+             2R, 3R... = chỉ lớp thứ 2, thứ 3...;  M = phần chính giữa (bậc chẵn: hai lớp giữa, bậc lẻ: một lớp).
    Tùy chọn: data-base   trạng thái đích khác khối đã giải (ghi bằng các bước xoay)
              data-mask   phần được tô màu, xem `masks`; "one:x,y,z" = chỉ một viên, thêm viên bằng dấu ";"
-                         "tam:UF" = chỉ tô viên tâm của các mặt được kể tên; 5x5: thêm "+" ở cuối = chỉ tô dấu cộng, "o" = chỉ viên chính giữa
+                         "tam:UF" = chỉ tô viên tâm của các mặt được kể tên; 5x5: thêm "+" ở cuối = chỉ tô dấu cộng, "o" = chỉ viên chính giữa;
+                         thêm số ở cuối = chỉ phần lõi có tọa độ không quá số đó ("tam:UF1"), "a-b" = chỉ một loại viên, ghép bằng dấu phẩy ("tam:UF1,0-2")
+                         "loi:1" = mọi viên tâm và các viên cạnh có tọa độ không quá 1
              data-arrows "c" / "e": mũi tên tới chỗ đúng của góc / cạnh (hình top)
                          hình 3d: "x,y,z>x,y,z;..." = mũi tên giữa các ô, thêm chữ cái mặt nếu viên có nhiều ô ("2,1,2F")
              data-view="d"  lật ngược khối để thấy đáy;  "l" thấy mặt trước và mặt trái;  "t" nhìn cao hơn, rõ mặt trên và mặt trước;  data-twist  hé sẵn bước đầu kèm mũi tên
@@ -20,7 +22,9 @@
    ========================================================================== */
 
 /* ---------- Mô hình: mỗi ô màu có vị trí viên p và hướng mặt n ----------
-   Tọa độ mỗi trục: 2x2 là -1, 1;  3x3 là -1, 0, 1;  4x4 là -2, -1, 1, 2 (không có lớp 0);  5x5 là -2 đến 2. */
+   Tọa độ mỗi trục: bậc lẻ đếm liền, ví dụ 5x5 là -2 đến 2;  bậc chẵn không có lớp 0, ví dụ 4x4 là -2, -1, 1, 2. */
+/** Tọa độ các lớp trên một trục của khối bậc size, từ nhỏ đến lớn. */
+const lineOf = (size) => Array.from({ length: size }, (_, i) => i - (size - 1) / 2).map((v) => (size % 2 ? v : v + Math.sign(v) / 2));
 const COLORS = { U: "#facc15", D: "#ffffff", F: "#16a34a", B: "#2563eb", R: "#f97316", L: "#dc2626" };
 const GREY = "#6b7280", PLASTIC = "#18181b";
 const NORMALS = { U: [0, 1, 0], D: [0, -1, 0], F: [0, 0, 1], B: [0, 0, -1], R: [1, 0, 0], L: [-1, 0, 0] };
@@ -30,19 +34,18 @@ const MOVES = { R: [0, 1, -1], L: [0, -1, 1], U: [1, 1, -1], D: [1, -1, 1], F: [
   x: [0, null, -1], y: [1, null, -1], z: [2, null, -1] };
 
 /** Các lớp mà một bước xoay làm chuyển động; null = cả khối. */
-function layersOf(text, letter, side, size) {
+function layersOf(count, letter, side, size) {
   if (side === null) return null;
   if (size < 4) return [side];
-  if (letter === "M") return size === 4 ? [-1, 1] : [0];
-  if (text[0] === "2") return [side];
-  if (text[0] === "3") return [0, side, side * 2];
-  return letter === letter.toLowerCase() ? [side, side * 2] : [side * 2];
+  if (letter === "M") return size % 2 ? [0] : [-1, 1];
+  const order = side > 0 ? lineOf(size).reverse() : lineOf(size); // từ lớp ngoài cùng phía đó trở vào
+  return letter === letter.toLowerCase() ? order.slice(0, +count || 2) : [order[(+count || 1) - 1]];
 }
 export const parse = (alg, size = 3) =>
   (alg || "").replace(/’/g, "'").split(/\s+/).filter(Boolean).map((text) => {
-    const [, letter, suffix] = text.match(/^[23]?([a-zA-Z])(.?)/);
+    const [, count, letter, suffix] = text.match(/^(\d*)([a-zA-Z])(.?)/);
     const [axis, side, dir] = MOVES[letter] ?? MOVES[letter.toUpperCase()];
-    return { text, axis, layers: layersOf(text, letter, side, size), turns: suffix === "2" ? dir * 2 : suffix === "'" ? -dir : dir };
+    return { text, axis, layers: layersOf(count, letter, side, size), turns: suffix === "2" ? dir * 2 : suffix === "'" ? -dir : dir };
   });
 export const invert = (moves) => moves.map((m) => ({ ...m, turns: -m.turns })).reverse();
 
@@ -56,7 +59,7 @@ const snap = (v) => v.map((n) => Math.round(n) + 0);
 
 /** Khối đã giải. 2x2 chính là 8 viên góc của 3x3, nên mọi cách xoay và công thức dùng chung được. */
 export function solved(size = 3) {
-  const out = [], line = size === 5 ? [-2, -1, 0, 1, 2] : size === 4 ? [-2, -1, 1, 2] : [-1, 0, 1];
+  const out = [], line = lineOf(size === 2 ? 3 : size);
   for (const [face, n] of Object.entries(NORMALS))
     for (const i of line)
       for (const j of line) {
@@ -88,20 +91,35 @@ const masks = {
   co: (s) => low(s) || s.face === "U",
   cp: (s) => low(s) || s.face === "U" || kind(s) === 3,
 };
-const maskOf = (name = "all") =>
-  name.startsWith("tam:") ? (s) => kind(s) === 1 && name.slice(4).includes(s.face) && s.home.filter((v) => v === 0).length >= (name.endsWith("+") ? 1 : name.endsWith("o") ? 2 : 0) :
-  name.startsWith("one:") ? (s) => kind(s) === 1 || name.slice(4).split(";").includes(String(s.home)) : masks[name];
+/** "tam:UF", "tam:UF+", "tam:UFo", "tam:UF1", "tam:UF1,0-2" (xem đầu file). */
+function centerMask(spec) {
+  const [, faces, rest] = spec.match(/^([A-Z]+)(.*)$/), parts = rest.split(",");
+  return (s) => {
+    if (kind(s) !== 1 || !faces.includes(s.face)) return false;
+    const [near, far] = s.home.map(Math.abs).sort((a, b) => a - b); // số lớn nhất là lớp ngoài cùng
+    return parts.some((part) =>
+      part === "" ? true : part === "+" ? near === 0 : part === "o" ? far === 0 : part.includes("-") ? part === `${near}-${far}` : far <= +part);
+  };
+}
+const maskOf = (name = "all") => {
+  const [type, spec] = name.split(":");
+  if (type === "tam") return centerMask(spec);
+  if (type === "one") return (s) => kind(s) === 1 || spec.split(";").includes(String(s.home));
+  if (type === "loi") return (s) => kind(s) === 1 || (kind(s) === 2 && s.home.some((v) => Math.abs(v) <= +spec));
+  return masks[type];
+};
 
 /* ---------- Vẽ khối 3D ---------- */
 /* Mọi cỡ đều vẽ trong khung rộng 3 đơn vị: cell = bề rộng một viên, at(lớp) = khoảng cách từ tâm khối tới tâm viên */
-const GRIDS = {
-  24: { layers: [-1, 1], cell: 1.5, at: (v) => v * 0.75 },
-  54: { layers: [-1, 0, 1], cell: 1, at: (v) => v },
-  96: { layers: [-2, -1, 1, 2], cell: 0.75, at: (v) => Math.sign(v) * (Math.abs(v) * 0.75 - 0.375) },
-  150: { layers: [-2, -1, 0, 1, 2], cell: 0.6, at: (v) => v * 0.6 },
-};
+function makeGrid(size) {
+  const cell = 3 / size, layers = lineOf(size);
+  return { layers, cell, at: (v) => (size % 2 ? v : v - Math.sign(v) / 2) * cell };
+}
+const grids = {};
 const LINE = 0.085, BORDER = 0.12; // bề rộng khe đen giữa các mảnh và nét viền (bo góc) của ô màu, tính trên màn hình
-const gridOf = (state) => GRIDS[state.length];
+const gridOf = (state) => (grids[state.length] ??= makeGrid(Math.round(Math.sqrt(state.length / 6))));
+/* từ 6x6, ô nhỏ hơn hẳn nên khe và viền thu nhỏ theo cùng tỉ lệ */
+const fine = (cell) => Math.min(1, cell / 0.6);
 /* [xoay ngang, ngả, lật]: d = lật ngược khối để thấy đáy trắng, mặt trước vẫn hướng về người xem */
 const views = { u: [-0.62, 0.5, 0], d: [0.62, -0.5, Math.PI], l: [0.62, 0.5, 0], t: [-0.45, 0.72, 0] };
 const project = (v, [yaw, pitch, roll]) => rotate(rotate(rotate(v, 1, yaw), 0, pitch), 2, roll);
@@ -126,7 +144,7 @@ function quad(c, axis, ha, hb) {
 function halfSize(cell, axis, place) {
   const [a, b] = [1, 2].map((k) => { const v = [0, 0, 0]; v[(axis + k) % 3] = 1; return place(v); });
   const area = Math.abs(a[0] * b[1] - a[1] * b[0]) || 1e-6;
-  return [b, a].map((v) => cell / 2 - Math.min(cell * 0.32, ((LINE + BORDER) / 2) * (Math.hypot(v[0], v[1]) / area)));
+  return [b, a].map((v) => cell / 2 - Math.min(cell * 0.32, ((LINE + BORDER) / 2) * fine(cell) * (Math.hypot(v[0], v[1]) / area)));
 }
 
 /** Mũi tên chạy theo chiều xoay, vòng qua hai mặt đang nhìn thấy của lớp. */
@@ -195,7 +213,7 @@ export function draw3d(state, mask, view = views.u, move = null, progress = 0, a
       fills[fill] = (fills[fill] || "") + poly(quad(s.p.map((x, i) => at(x) + (s.n[i] * cell) / 2), s.n.findIndex(Boolean), ...halves[s.n.findIndex(Boolean)]).map(place));
     }
     out += `<path d="${body}" fill="${PLASTIC}" stroke="${PLASTIC}" stroke-width=".06"/>`;
-    for (const [fill, d] of Object.entries(fills)) out += `<path d="${d}" fill="${fill}" stroke="${fill}" stroke-width="${BORDER}" stroke-linejoin="round"/>`;
+    for (const [fill, d] of Object.entries(fills)) out += `<path d="${d}" fill="${fill}" stroke="${fill}" stroke-width="${+(BORDER * fine(cell)).toFixed(3)}" stroke-linejoin="round"/>`;
     if (moving && arrow && layer === last) out += arrow3d(move, place, view, grid);
   }
   return out;
@@ -203,7 +221,7 @@ export function draw3d(state, mask, view = views.u, move = null, progress = 0, a
 
 /* ---------- Vẽ mặt trên nhìn từ trên xuống, kèm viền 4 mặt bên ---------- */
 export function drawTop(state, mask, arrows) {
-  const { layers, cell, at: pos } = gridOf(state), wide = cell - 0.16, side = cell / 2 + 0.26;
+  const { layers, cell, at: pos } = gridOf(state), wide = +(cell - 0.16 * fine(cell)).toFixed(3), side = cell / 2 + 0.26;
   let out = `<rect x="-1.56" y="-1.56" width="3.12" height="3.12" rx=".16" fill="${PLASTIC}"/>`;
   for (const s of state) {
     if (s.p[1] !== layers.at(-1)) continue;
@@ -217,8 +235,8 @@ export function drawTop(state, mask, arrows) {
   if (arrows) {
     const size = arrows === "c" ? 3 : 2;
     const links = state.filter((s) => s.face === "U" && kind(s) === size && String(s.p) !== String(s.home)).map((s) => [s.p, s.home]);
-    /* 4x4: hai viên của một cặp cạnh dùng chung một mũi tên */
-    const mid = (p) => (layers.length === 4 && size === 2 ? p.map((v) => (Math.abs(v) === 1 ? 0 : v)) : p);
+    /* bậc chẵn: các viên của cùng một cạnh dùng chung một mũi tên */
+    const last = layers.at(-1), mid = (p) => (size === 2 && layers.length % 2 === 0 ? p.map((v) => (Math.abs(v) < last ? 0 : v)) : p);
     const pairs = new Map(links.map((link) => link.map(mid)).map((link) => [String(link), link]));
     let halo = "", lines = ""; // viền trắng nằm dưới mọi mũi tên, để mũi tên không chìm vào khe đen
     for (const [from, to] of pairs.values()) {
