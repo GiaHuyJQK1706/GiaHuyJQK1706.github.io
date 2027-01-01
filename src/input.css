@@ -280,6 +280,7 @@
   .cube-bar svg { @apply size-3.5; }
   .cube-grid { @apply my-6 grid gap-4 sm:grid-cols-2; }
   .cube-grid.is-small { @apply grid-cols-2 gap-3 md:grid-cols-4; }
+  .cube-grid.is-three { @apply md:grid-cols-3; }
   .cube-card { @apply flex min-w-0 flex-col rounded-md border border-zinc-200 p-4 text-center dark:border-zinc-800; }
   .prose-content .cube-card h4 { @apply m-0; }
   .prose-content .cube-card p { @apply mb-0 mt-1 text-sm leading-relaxed; }

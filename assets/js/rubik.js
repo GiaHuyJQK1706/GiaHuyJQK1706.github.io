@@ -19,7 +19,9 @@ const COLORS = { U: "#facc15", D: "#ffffff", F: "#16a34a", B: "#2563eb", R: "#f9
 const GREY = "#6b7280", PLASTIC = "#18181b";
 const NORMALS = { U: [0, 1, 0], D: [0, -1, 0], F: [0, 0, 1], B: [0, 0, -1], R: [1, 0, 0], L: [-1, 0, 0] };
 /* [trục, lớp, chiều]: chiều -1 = quay âm quanh trục, tức xuôi kim đồng hồ khi nhìn thẳng vào mặt R, U, F */
-const MOVES = { R: [0, 1, -1], L: [0, -1, 1], U: [1, 1, -1], D: [1, -1, 1], F: [2, 1, -1], B: [2, -1, 1], M: [0, 0, 1] };
+const MOVES = { R: [0, 1, -1], L: [0, -1, 1], U: [1, 1, -1], D: [1, -1, 1], F: [2, 1, -1], B: [2, -1, 1], M: [0, 0, 1],
+  /* xoay cả khối (lớp null): x theo chiều R, y theo U, z theo F */
+  x: [0, null, -1], y: [1, null, -1], z: [2, null, -1] };
 
 export const parse = (alg) =>
   (alg || "").replace(/’/g, "'").split(/\s+/).filter(Boolean).map((text) => {
@@ -50,7 +52,7 @@ export function solved() {
 }
 export const apply = (state, moves) =>
   moves.reduce((st, m) => st.map((s) => {
-    if (s.p[m.axis] !== m.layer) return s;
+    if (m.layer !== null && s.p[m.axis] !== m.layer) return s;
     const turn = (v) => snap(rotate(v, m.axis, (m.turns * Math.PI) / 2));
     return { ...s, p: turn(s.p), n: turn(s.n) };
   }), state);
@@ -91,7 +93,7 @@ function quad(c, axis, ha, hb) {
 /** Mũi tên chạy theo chiều xoay, vòng qua hai mặt đang nhìn thấy của lớp. */
 function arrow3d(move, place, view) {
   const { axis, layer, turns } = move, a = (axis + 1) % 3, b = (axis + 2) % 3, R = 1.54;
-  const at = (i, j) => { const v = [0, 0, 0]; v[axis] = layer; v[a] = i; v[b] = j; return v; };
+  const at = (i, j) => { const v = [0, 0, 0]; v[axis] = layer ?? 0; v[a] = i; v[b] = j; return v; };
   const sa = a === 1 && view[1] < 0 ? -1 : 1, sb = b === 1 && view[1] < 0 ? -1 : 1;
   let path = [at(sa * R, -sb * 0.8), at(sa * R, sb * R), at(-sa * 0.8, sb * R)];
   if ((turns > 0) !== (sa * sb > 0)) path = path.reverse();
@@ -109,7 +111,7 @@ export function draw3d(state, mask, view = views.u, move = null, progress = 0, a
   const angle = move ? (move.turns * Math.PI * progress) / 2 : 0;
   let out = "";
   for (const layer of eye[axis] > 0 ? [-1, 0, 1] : [1, 0, -1]) {
-    const moving = move && move.layer === layer;
+    const moving = move && (move.layer === null || move.layer === layer);
     const turn = (v) => (moving ? rotate(v, axis, angle) : v);
     const place = (v) => project(turn(v), view);
     const visible = (n) => place(n)[2] > 0.001;
@@ -131,7 +133,7 @@ export function draw3d(state, mask, view = views.u, move = null, progress = 0, a
     }
     out += `<path d="${body}" fill="${PLASTIC}" stroke="${PLASTIC}" stroke-width=".06"/>`;
     for (const [fill, d] of Object.entries(fills)) out += `<path d="${d}" fill="${fill}" stroke="${fill}" stroke-width=".12"/>`;
-    if (moving && arrow) out += arrow3d(move, place, view);
+    if (moving && arrow && layer === (move.layer ?? 0)) out += arrow3d(move, place, view);
   }
   return out;
 }
