@@ -1,0 +1,491 @@
+<!-- Nội dung bài viết: chỉ viết phần thân. h2 = BIG SECTION, h3 = Section. Hình Rubik do /assets/js/rubik.js vẽ bằng SVG từ các thuộc tính data-*, cách dùng ghi ở đầu file đó -->
+<p class="lead">Bạn không cần thông minh, cũng không cần trí nhớ tốt. Bạn chỉ cần đi đúng 7 bước và lặp lại vài công thức ngắn cho đến khi tay tự nhớ.</p>
+<h3>Mục lục</h3>
+<ol>
+  <li><a href="#lam-quen">Làm quen với Rubik và các ký hiệu</a></li>
+  <li><a href="#chu-thap-trang">Bước 1: Chữ thập trắng</a></li>
+  <li><a href="#tang-1">Bước 2: Hoàn thành tầng 1</a></li>
+  <li><a href="#tang-2">Bước 3: Hoàn thành tầng 2</a></li>
+  <li><a href="#chu-thap-vang">Bước 4: Chữ thập vàng</a></li>
+  <li><a href="#mat-vang">Bước 5: Mặt vàng</a></li>
+  <li><a href="#hoan-vi-goc">Bước 6: Hoán vị góc</a></li>
+  <li><a href="#hoan-vi-canh">Bước 7: Hoán vị cạnh và hoàn thành</a></li>
+  <li><a href="#bang-tra">Bảng tra một trang</a></li>
+  <li><a href="#go-roi">Gỡ rối khi bị kẹt</a></li>
+</ol>
+
+<h2 id="lam-quen">Làm quen với Rubik và các ký hiệu</h2>
+<p>Khối Rubik do Ernő Rubik, một giảng viên kiến trúc người Hungary, nghĩ ra năm 1974. Khối 3x3 có hơn <strong>43 tỷ tỷ</strong> trạng thái, nên xoay bừa thì gần như không bao giờ xong. Tin vui là ta không cần xoay bừa: ta xếp từng tầng, từ dưới lên, mỗi bước chỉ lo một việc nhỏ.</p>
+
+<h3>Ba loại viên</h3>
+<ul>
+  <li><strong>6 viên tâm</strong> (1 màu): nằm giữa mỗi mặt và không bao giờ đổi chỗ cho nhau. Tâm màu gì thì mặt đó sẽ là màu ấy. Trắng luôn đối diện vàng.</li>
+  <li><strong>12 viên cạnh</strong> (2 màu).</li>
+  <li><strong>8 viên góc</strong> (3 màu).</li>
+</ul>
+<p>Vì vậy, ta không xếp từng ô màu mà xếp <strong>từng viên</strong>. Viên cạnh trắng - xanh lá chỉ có đúng một chỗ: nằm giữa tâm trắng và tâm xanh lá.</p>
+
+<h3>Cách cầm: nhớ một câu là đủ</h3>
+<blockquote><strong>Tâm vàng luôn ở trên, tâm trắng luôn ở dưới, từ đầu đến cuối.</strong> Bạn có thể quay cả khối sang trái, sang phải để đổi mặt trước, nhưng đừng lật úp.</blockquote>
+<p>"Mặt trước" là mặt đang hướng về phía bạn. Trong mọi hình dưới đây, xanh lá ở phía trước chỉ để làm ví dụ. Ô màu <strong>xám</strong> nghĩa là "chưa cần quan tâm".</p>
+
+<h3>Ký hiệu xoay</h3>
+<p>Mỗi chữ cái là một mặt. Có hai quy tắc:</p>
+<ul>
+  <li><strong>Chữ đứng một mình</strong> (<code>R</code>): xoay mặt đó 90 độ theo chiều kim đồng hồ, tính khi bạn <em>nhìn thẳng vào mặt đó</em>.</li>
+  <li><strong>Có dấu phẩy</strong> (<code>R'</code>): xoay ngược lại. <strong>Có số 2</strong> (<code>R2</code>): xoay 2 lần, chiều nào cũng được.</li>
+</ul>
+<p>Cứ nhìn mũi tên rồi bấm <strong>Xem xoay</strong>, tay làm theo vài lần là quen:</p>
+<div class="cube-grid is-small">
+  <div class="cube-card">
+    <h4>R</h4>
+    <p>Phải: kéo lên</p>
+    <div data-cube="3d" data-mask="all" data-twist data-label="Xoay R"><code>R</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>R'</h4>
+    <p>Phải: kéo xuống</p>
+    <div data-cube="3d" data-mask="all" data-twist data-label="Xoay R'"><code>R'</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>L</h4>
+    <p>Trái: kéo xuống</p>
+    <div data-cube="3d" data-mask="all" data-twist data-label="Xoay L"><code>L</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>L'</h4>
+    <p>Trái: kéo lên</p>
+    <div data-cube="3d" data-mask="all" data-twist data-label="Xoay L'"><code>L'</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>U</h4>
+    <p>Trên: gạt sang trái</p>
+    <div data-cube="3d" data-mask="all" data-twist data-label="Xoay U"><code>U</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>U'</h4>
+    <p>Trên: gạt sang phải</p>
+    <div data-cube="3d" data-mask="all" data-twist data-label="Xoay U'"><code>U'</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>D</h4>
+    <p>Dưới: gạt sang phải</p>
+    <div data-cube="3d" data-mask="all" data-twist data-label="Xoay D"><code>D</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>D'</h4>
+    <p>Dưới: gạt sang trái</p>
+    <div data-cube="3d" data-mask="all" data-twist data-label="Xoay D'"><code>D'</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>F</h4>
+    <p>Trước: xuôi kim đồng hồ</p>
+    <div data-cube="3d" data-mask="all" data-twist data-label="Xoay F"><code>F</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>F'</h4>
+    <p>Trước: ngược kim đồng hồ</p>
+    <div data-cube="3d" data-mask="all" data-twist data-label="Xoay F'"><code>F'</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>B</h4>
+    <p>Sau: cạnh trên đi sang trái</p>
+    <div data-cube="3d" data-mask="all" data-twist data-label="Xoay B"><code>B</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>B'</h4>
+    <p>Sau: cạnh trên đi sang phải</p>
+    <div data-cube="3d" data-mask="all" data-twist data-label="Xoay B'"><code>B'</code></div>
+  </div>
+</div>
+<p>Chữ cái lấy từ tiếng Anh: <strong>R</strong>ight (phải), <strong>L</strong>eft (trái), <strong>U</strong>p (trên), <strong>D</strong>own (dưới), <strong>F</strong>ront (trước), <strong>B</strong>ack (sau). Riêng chữ <code>M</code> (lớp giữa) chỉ xuất hiện ở cuối bài, đến đó ta học sau.</p>
+
+<h3>Bài tập 2 phút: bốn động tác vàng</h3>
+<p>Nếu chỉ được nhớ một thứ trong bài này, hãy nhớ <code>R U R' U'</code>. Đọc thành nhịp: <strong>lên, trái, xuống, phải</strong>. Lấy khối đã giải sẵn (nếu có) và lặp lại nhịp này đúng <strong>6 lần</strong>, khối sẽ trở về như cũ.</p>
+<div data-cube="3d" data-mask="all" data-base="R U R' U'" data-label="Khối Rubik minh họa bốn động tác R U R' U'"><code>R U R' U'</code></div>
+<p>Bốn động tác này giải quyết gần hết tầng 1, và còn nằm bên trong nhiều công thức phía sau.</p>
+
+<h3>Bản đồ 7 bước</h3>
+<div class="cube-grid is-small">
+  <div class="cube-card">
+    <h4>1. Chữ thập trắng</h4>
+    <p>4 cạnh trắng về đáy</p>
+    <div data-cube="3d" data-mask="cross" data-view="d" data-label="Khối Rubik sau bước 1. Chữ thập trắng"></div>
+  </div>
+  <div class="cube-card">
+    <h4>2. Tầng 1</h4>
+    <p>4 góc trắng về đáy</p>
+    <div data-cube="3d" data-mask="l1" data-view="d" data-label="Khối Rubik sau bước 2. Tầng 1"></div>
+  </div>
+  <div class="cube-card">
+    <h4>3. Tầng 2</h4>
+    <p>4 cạnh vào tầng giữa</p>
+    <div data-cube="3d" data-mask="l2" data-label="Khối Rubik sau bước 3. Tầng 2"></div>
+  </div>
+  <div class="cube-card">
+    <h4>4. Chữ thập vàng</h4>
+    <p>Dấu cộng ở mặt trên</p>
+    <div data-cube="3d" data-mask="eo" data-label="Khối Rubik sau bước 4. Chữ thập vàng"></div>
+  </div>
+  <div class="cube-card">
+    <h4>5. Mặt vàng</h4>
+    <p>Cả mặt trên vàng</p>
+    <div data-cube="3d" data-mask="co" data-label="Khối Rubik sau bước 5. Mặt vàng"></div>
+  </div>
+  <div class="cube-card">
+    <h4>6. Hoán vị góc</h4>
+    <p>4 góc đúng chỗ</p>
+    <div data-cube="3d" data-mask="cp" data-label="Khối Rubik sau bước 6. Hoán vị góc"></div>
+  </div>
+  <div class="cube-card">
+    <h4>7. Hoán vị cạnh</h4>
+    <p>Xong!</p>
+    <div data-cube="3d" data-mask="all" data-label="Khối Rubik sau bước 7. Hoán vị cạnh"></div>
+  </div>
+</div>
+<p>Hình của bước 1 và bước 2 vẽ khối <strong>lật ngược</strong> để bạn thấy mặt trắng ở đáy. Khi xếp, bạn vẫn cầm tâm vàng ở trên.</p>
+<blockquote><strong>Cách học cho người hay quên:</strong> mỗi lần chỉ học một bước. Làm được bước đó 5 lần liên tiếp mà không cần nhìn bài rồi hãy sang bước sau. Từ bước 4, mỗi bước có hai cách: <strong>Cách 1</strong> chỉ dùng một công thức, hãy học cách này trước. <strong>Cách 2</strong> nhanh hơn nhưng phải nhớ nhiều hơn, để dành khi bạn đã quen tay.</blockquote>
+
+<h2 id="chu-thap-trang">Bước 1: Chữ thập trắng</h2>
+<p><strong>Mục tiêu:</strong> đưa 4 viên cạnh có màu trắng về quanh tâm trắng ở đáy, mỗi viên khớp màu với tâm bên cạnh. Bước này không có công thức, chỉ có một mẹo rất dễ: <strong>làm bông hoa trước, chữ thập sau</strong>.</p>
+
+<h3>1a. Làm bông hoa</h3>
+<p>Đưa 4 cạnh trắng lên mặt trên, vây quanh tâm <strong>vàng</strong>. Nhị vàng, cánh trắng, trông như hoa cúc. Lúc này chưa cần khớp màu ở các mặt bên.</p>
+<div data-cube="3d" data-mask="cross" data-base="F2 R2 B2 L2" data-label="Bông hoa: tâm vàng ở trên, bốn cạnh trắng vây quanh"></div>
+<p>Tìm một cạnh trắng chưa nằm trên bông hoa, quay cả khối cho nó nằm ở mặt trước, rồi xem nó giống hình nào:</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>Tầng giữa, trắng hướng về bạn</h4>
+    <p>Kéo mặt bên đó lên. Viên nằm bên trái thì dùng <code>L'</code>.</p>
+    <div data-cube="3d" data-mask="one:1,-1,0" data-base="R2" data-label="Cạnh trắng ở tầng giữa, mặt trắng hướng về phía trước"><code>R</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Tầng giữa, trắng hướng sang phải</h4>
+    <p>Xoay mặt trước để hất viên lên. Viên nằm bên trái và trắng hướng sang trái thì dùng <code>F</code>.</p>
+    <div data-cube="3d" data-mask="one:0,-1,1" data-base="F2" data-label="Cạnh trắng ở tầng giữa, mặt trắng hướng sang phải"><code>F'</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Ở đáy, trắng úp xuống</h4>
+    <p>Xoay mặt trước 2 lần. Hình này lật ngược khối để bạn thấy đáy.</p>
+    <div data-cube="3d" data-mask="one:0,-1,1" data-base="F2" data-view="d" data-label="Cạnh trắng ở đáy, mặt trắng úp xuống, khối vẽ lật ngược"><code>F2</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Ở trên nhưng trắng quay ra trước</h4>
+    <p>Đưa viên xuống tầng giữa rồi kéo lên.</p>
+    <div data-cube="3d" data-mask="one:1,-1,0" data-base="R2" data-label="Cạnh trắng ở tầng trên nhưng mặt trắng hướng ra trước"><code>F R</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Ở đáy, trắng quay ra trước</h4>
+    <p>Cũng vậy: lên tầng giữa rồi kéo lên trên.</p>
+    <div data-cube="3d" data-mask="one:1,-1,0" data-base="R2" data-label="Cạnh trắng ở đáy, mặt trắng hướng ra trước"><code>F' R</code></div>
+  </div>
+</div>
+<blockquote><strong>Đừng làm rụng cánh hoa:</strong> trước khi xoay một mặt bên, nhìn vị trí trên bông hoa nằm sát mặt đó. Nếu ở đó đã có cánh trắng, xoay <code>U</code> cho chỗ trống tới thay, rồi mới xoay mặt bên.</blockquote>
+
+<h3>1b. Biến bông hoa thành chữ thập</h3>
+<ol>
+  <li>Nhìn một cánh hoa, xem <strong>màu còn lại</strong> của viên đó ở mặt bên.</li>
+  <li>Xoay <code>U</code> đến khi màu ấy trùng với màu tâm của mặt bên.</li>
+  <li>Quay cả khối để mặt đó ở phía trước, xoay <code>F2</code>. Cánh hoa lật xuống đáy, đúng chỗ.</li>
+  <li>Làm tương tự với 3 cánh còn lại.</li>
+</ol>
+<p>Ví dụ dưới đây giữ nguyên hướng khối nên dùng cả <code>R2</code>, <code>B2</code>, <code>L2</code>. Khi tự làm, bạn cứ quay khối và chỉ dùng <code>F2</code>.</p>
+<div data-cube="3d" data-mask="cross" data-label="Ví dụ đưa bốn cánh hoa xuống thành chữ thập trắng"><code>U F2 U' R2 U2 B2 U L2</code></div>
+<p><strong>Kiểm tra:</strong> lật xem đáy có dấu cộng trắng, và mỗi mặt bên có ô giữa hàng dưới cùng màu với tâm. Nếu cả hai đều đúng, bạn đã xong bước 1.</p>
+
+<h2 id="tang-1">Bước 2: Hoàn thành tầng 1</h2>
+<p><strong>Mục tiêu:</strong> đưa 4 viên góc có màu trắng về đáy. Bạn chỉ cần bốn động tác vàng <code>R U R' U'</code>.</p>
+<ol>
+  <li><strong>Tìm</strong> một góc có màu trắng ở tầng trên. Ví dụ góc trắng, xanh lá, cam.</li>
+  <li><strong>Đặt</strong> góc đó ngay trên chỗ của nó: xoay <code>U</code> đến khi góc nằm giữa hai mặt có tâm là hai màu kia (xanh lá và cam).</li>
+  <li><strong>Cầm</strong> khối sao cho góc ở phía trước, bên phải, tầng trên.</li>
+  <li><strong>Lặp</strong> <code>R U R' U'</code> đến khi góc nằm ở dưới, màu trắng úp xuống đáy.</li>
+</ol>
+<p>Số lần lặp tùy vào hướng của ô trắng. Không cần nhớ, cứ lặp đến khi đúng:</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>Trắng hướng sang phải</h4>
+    <p>Lặp <strong>1 lần</strong></p>
+    <div data-cube="3d" data-mask="l1" data-label="Góc trắng ở trên bên phải, trắng hướng sang phải"><code>R U R' U'</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Trắng hướng lên trên</h4>
+    <p>Lặp <strong>3 lần</strong></p>
+    <div data-cube="3d" data-mask="l1" data-label="Góc trắng ở trên bên phải, trắng hướng lên trên"><code>R U R' U' R U R' U' R U R' U'</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Trắng hướng về bạn</h4>
+    <p>Lặp <strong>5 lần</strong></p>
+    <div data-cube="3d" data-mask="l1" data-label="Góc trắng ở trên bên phải, trắng hướng về bạn"><code>R U R' U' R U R' U' R U R' U' R U R' U' R U R' U'</code></div>
+  </div>
+</div>
+<blockquote><strong>Hai điều dễ làm hỏng:</strong> (1) Luôn làm trọn cả 4 động tác rồi mới nhìn kết quả. (2) Trong lúc lặp, không quay cả khối. Giữa chừng tầng dưới trông như bị phá, nhưng xong nhịp nó sẽ tự lành.</blockquote>
+<p><strong>Góc trắng bị kẹt ở đáy</strong> (sai chỗ hoặc sai hướng)? Cầm nó ở phía trước, bên phải, tầng dưới rồi làm <code>R U R' U'</code> một lần. Góc sẽ nhảy lên tầng trên, và bạn làm lại từ đầu.</p>
+<p><strong>Kiểm tra:</strong> đáy trắng hoàn toàn, và hàng dưới cùng của mỗi mặt bên cùng màu với tâm mặt đó.</p>
+
+<h2 id="tang-2">Bước 3: Hoàn thành tầng 2</h2>
+<p><strong>Mục tiêu:</strong> đưa 4 viên cạnh <strong>không có màu vàng</strong> từ tầng trên vào tầng giữa.</p>
+<ol>
+  <li>Tìm ở tầng trên một cạnh không có màu vàng.</li>
+  <li>Xoay <code>U</code> đến khi màu ở mặt bên của nó trùng với tâm, tạo thành một vạch dọc cùng màu. Cầm vạch đó ở phía trước.</li>
+  <li>Nhìn màu <strong>trên nóc</strong> của viên cạnh: nó trùng với tâm bên phải hay bên trái thì đưa viên về bên đó.</li>
+</ol>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>Đưa sang phải</h4>
+    <p>Nóc trùng màu với mặt phải.</p>
+    <div data-cube="3d" data-mask="l2" data-label="Cạnh ở trên, phía trước, cần đưa vào tầng giữa bên phải"><code>U R U' R' U' F' U F</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Đưa sang trái</h4>
+    <p>Nóc trùng màu với mặt trái. Đây là hình trong gương của công thức bên phải.</p>
+    <div data-cube="3d" data-mask="l2" data-label="Cạnh ở trên, phía trước, cần đưa vào tầng giữa bên trái"><code>U' L' U L U F U' F'</code></div>
+  </div>
+</div>
+<p><strong>Mẹo nhớ:</strong> động tác đầu tiên luôn là "né ra xa". Muốn vào bên phải thì gạt tầng trên sang trái (<code>U</code>), muốn vào bên trái thì gạt sang phải (<code>U'</code>). Sau đó là nhịp quen thuộc: kéo mặt bên lên, đón viên cạnh, kéo xuống, rồi mặt trước làm nốt phần còn lại.</p>
+<p><strong>Tầng trên không còn cạnh nào thiếu màu vàng mà tầng 2 vẫn sai?</strong> Có viên đang nằm sai chỗ hoặc bị ngược. Cầm viên đó ở phía trước, bên phải, làm công thức "Đưa sang phải" một lần để đẩy nó lên trên, rồi đưa nó về lại cho đúng.</p>
+<p>Đến đây bạn đã xong hai phần ba khối. Nghỉ tay một chút rồi đi tiếp.</p>
+
+<h2 id="chu-thap-vang">Bước 4: Chữ thập vàng</h2>
+<p><strong>Mục tiêu:</strong> tạo dấu cộng vàng ở mặt trên. Chỉ nhìn 4 ô cạnh của mặt trên, bỏ qua các góc và các màu ở mặt bên.</p>
+<p>Từ đây có thêm loại hình <strong>nhìn từ trên xuống</strong>. Cạnh dưới của hình là phía gần bạn nhất, các vạch nhỏ xung quanh là màu ở mặt bên.</p>
+<blockquote><strong>Giữ bình tĩnh:</strong> từ bước này, giữa chừng mỗi công thức hai tầng dưới sẽ lộn xộn. Làm trọn công thức thì chúng tự về chỗ. Nếu lỡ quên đang ở động tác nào, khối có thể rối thật và bạn phải quay lại bước 1. Vì vậy, hãy làm chậm và đọc thành tiếng.</blockquote>
+
+<h3>Cách 1: chỉ dùng một công thức</h3>
+<div data-cube="3d" data-mask="eo" data-label="Mặt trên có một vạch ngang vàng"><code>F R U R' U' F'</code></div>
+<p><strong>Mẹo nhớ:</strong> đó chính là bốn động tác vàng, kẹp giữa <code>F</code> và <code>F'</code>. Mở cửa, làm nhịp "lên, trái, xuống, phải", đóng cửa.</p>
+<p>Mỗi lần làm công thức, hình trên mặt vàng biến đổi theo đúng thứ tự sau:</p>
+<div class="cube-flow">
+  <span class="cube-state"><span data-cube="top" data-mask="eo" data-fix="F R U R' U' F' U2 F R U R' U' F' F R U R' U' F'" data-label="Chỉ có chấm vàng ở giữa"></span><small>Dấu chấm</small></span>
+  <span class="cube-arrow"><span>Công thức, rồi <code>U2</code></span></span>
+  <span class="cube-state"><span data-cube="top" data-mask="eo" data-fix="F R U R' U' F' F R U R' U' F'" data-label="Chữ L vàng ở góc trên bên trái"></span><small>Chữ L ở góc trên bên trái</small></span>
+  <span class="cube-arrow"><span>Công thức</span></span>
+  <span class="cube-state"><span data-cube="top" data-mask="eo" data-fix="F R U R' U' F'" data-label="Vạch ngang vàng"></span><small>Vạch nằm ngang</small></span>
+  <span class="cube-arrow"><span>Công thức</span></span>
+  <span class="cube-state"><span data-cube="top" data-mask="eo" data-label="Chữ thập vàng"></span><small>Chữ thập</small></span>
+</div>
+<ul>
+  <li>Thấy <strong>dấu chấm</strong>: làm 3 lần. Thấy <strong>chữ L</strong>: làm 2 lần. Thấy <strong>vạch</strong>: làm 1 lần.</li>
+  <li>Trước khi làm, xoay <code>U</code> cho hình nằm đúng như sơ đồ: chữ L ở <strong>góc trên bên trái</strong>, vạch nằm <strong>ngang</strong>. Dấu chấm thì cầm thế nào cũng được.</li>
+</ul>
+<h3>Cách 2: ba công thức cho ba trường hợp</h3>
+<p>Mỗi trường hợp giải xong trong một lượt. Công thức cho chữ L chỉ đổi thứ tự <code>R</code> và <code>U</code> so với công thức cho vạch. Dấu chấm là hai công thức ấy ghép lại, ở giữa có <code>U2</code>.</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>Vạch ngang</h4>
+    <p>Cầm vạch nằm ngang.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="eo" data-fix="F R U R' U' F'" data-label="Vạch ngang vàng"></span><div data-cube="3d" data-mask="eo" data-label="Vạch ngang vàng, nhìn nghiêng"><code>F R U R' U' F'</code></div></div>
+  </div>
+  <div class="cube-card">
+    <h4>Chữ L</h4>
+    <p>Cầm chữ L ở góc trên bên trái.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="eo" data-fix="F U R U' R' F'" data-label="Chữ L vàng ở góc trên bên trái"></span><div data-cube="3d" data-mask="eo" data-label="Chữ L vàng ở góc trên bên trái, nhìn nghiêng"><code>F U R U' R' F'</code></div></div>
+  </div>
+  <div class="cube-card">
+    <h4>Dấu chấm</h4>
+    <p>Cầm thế nào cũng được.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="eo" data-fix="F R U R' U' F' U2 F U R U' R' F'" data-label="Chỉ có chấm vàng ở giữa"></span><div data-cube="3d" data-mask="eo" data-label="Chỉ có chấm vàng ở giữa, nhìn nghiêng"><code>F R U R' U' F' U2 F U R U' R' F'</code></div></div>
+  </div>
+</div>
+
+<h2 id="mat-vang">Bước 5: Mặt vàng</h2>
+<p><strong>Mục tiêu:</strong> cả mặt trên đều vàng. Chữ thập đã có, giờ chỉ còn 4 góc.</p>
+
+<h3>Cách 1: chỉ dùng một công thức</h3>
+<div data-cube="3d" data-mask="co" data-label="Hình con cá, một góc vàng ở phía trước bên trái"><code>R U R' U R U2 R'</code></div>
+<p><strong>Mẹo nhớ:</strong> tay phải chỉ lên rồi xuống, tầng trên luôn gạt <strong>sang trái</strong>. Đọc thành nhịp: "lên, trái, xuống, trái, lên, <strong>trái trái</strong>, xuống".</p>
+<p>Đếm số góc đã vàng ở mặt trên, rồi xoay <code>U</code> để cầm cho đúng. Bạn chỉ cần nhìn <strong>một góc duy nhất: góc gần bạn, bên trái</strong>.</p>
+<table>
+  <thead><tr><th>Số góc vàng ở mặt trên</th><th>Góc gần bạn, bên trái phải thế nào?</th><th>Số lần</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1 góc</strong></td><td>Vàng hướng <strong>lên trên</strong></td><td>1 hoặc 2</td></tr>
+    <tr><td><strong>0 góc</strong></td><td>Vàng hướng <strong>sang trái</strong></td><td>2</td></tr>
+    <tr><td><strong>2 góc</strong></td><td>Vàng hướng <strong>về phía bạn</strong></td><td>3</td></tr>
+  </tbody>
+</table>
+<p>Làm công thức một lần, đếm lại số góc vàng, cầm lại theo bảng, rồi làm tiếp. Sơ đồ biến đổi của đủ 7 trường hợp:</p>
+<div class="cube-flow">
+  <span class="cube-state"><span class="cube-row"><span data-cube="top" data-mask="co" data-fix="R U R' U R U2 R' U' R U R' U R U2 R' U2 R U R' U R U2 R'" data-label="Hai góc vàng phía sau"></span><span data-cube="top" data-mask="co" data-fix="R U R' U R U2 R' U R U R' U R U2 R' U2 R U R' U R U2 R'" data-label="Hai góc vàng bên phải"></span><span data-cube="top" data-mask="co" data-fix="R U R' U R U2 R' R U R' U R U2 R' U2 R U R' U R U2 R'" data-label="Hai góc vàng chéo nhau"></span></span><small>2 góc vàng (3 trường hợp)</small></span>
+  <span class="cube-arrow"><span>Công thức, rồi cầm lại</span></span>
+  <span class="cube-state"><span data-cube="top" data-mask="co" data-fix="R U R' U R U2 R' U2 R U R' U R U2 R'" data-label="Một góc vàng ở phía trước bên trái, chưa phải con cá cuối"></span><small>1 góc vàng</small></span>
+  <span class="cube-arrow"><span>Công thức, rồi <code>U2</code></span></span>
+  <span class="cube-state"><span data-cube="top" data-mask="co" data-fix="R U R' U R U2 R'" data-label="Con cá: một góc vàng ở phía trước bên trái"></span><small>Con cá, 1 góc vàng</small></span>
+  <span class="cube-arrow"><span>Công thức</span></span>
+  <span class="cube-state"><span data-cube="top" data-mask="co" data-label="Mặt trên vàng hoàn toàn"></span><small>Mặt vàng</small></span>
+</div>
+<div class="cube-flow">
+  <span class="cube-state"><span class="cube-row"><span data-cube="top" data-mask="co" data-fix="R U R' U R U2 R' R U R' U R U2 R'" data-label="Không góc nào vàng, kiểu chữ H"></span><span data-cube="top" data-mask="co" data-fix="R U R' U R U2 R' U' R U R' U R U2 R'" data-label="Không góc nào vàng, kiểu chữ Pi"></span></span><small>0 góc vàng (2 trường hợp)</small></span>
+  <span class="cube-arrow"><span>Công thức, rồi cầm lại</span></span>
+  <span class="cube-state"><span data-cube="top" data-mask="co" data-fix="R U R' U R U2 R'" data-label="Con cá: một góc vàng ở phía trước bên trái"></span><small>Con cá, 1 góc vàng</small></span>
+  <span class="cube-arrow"><span>Công thức</span></span>
+  <span class="cube-state"><span data-cube="top" data-mask="co" data-label="Mặt trên vàng hoàn toàn"></span><small>Mặt vàng</small></span>
+</div>
+<p>Mọi con đường đều dẫn về "con cá", nên dù lúc đầu gặp hình nào, bạn cũng xong sau tối đa 3 lần.</p>
+<h3>Cách 2: bảy công thức cho bảy trường hợp</h3>
+<p>Xoay <code>U</code> đến khi mặt trên giống hệt hình, kể cả các vạch vàng ở mặt bên, rồi làm công thức. Nên học lần lượt từ trên xuống: con cá 1 bạn đã biết sẵn, con cá 2 chính là con cá 1 làm ngược lại từ cuối về đầu.</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>1. Con cá 1</h4>
+    <p>Góc vàng ở gần bạn, bên trái. Vàng ở góc gần bạn bên phải hướng về bạn.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="co" data-fix="R U R' U R U2 R'" data-label="Con cá 1"></span><div data-cube="3d" data-mask="co" data-label="Con cá 1, nhìn nghiêng"><code>R U R' U R U2 R'</code></div></div>
+  </div>
+  <div class="cube-card">
+    <h4>2. Con cá 2</h4>
+    <p>Góc vàng ở phía xa, bên phải. Vàng ở góc gần bạn bên trái hướng về bạn.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="co" data-fix="R U2 R' U' R U' R'" data-label="Con cá 2"></span><div data-cube="3d" data-mask="co" data-label="Con cá 2, nhìn nghiêng"><code>R U2 R' U' R U' R'</code></div></div>
+  </div>
+  <div class="cube-card">
+    <h4>3. Chữ H</h4>
+    <p>Không góc nào vàng. Hai cặp vạch vàng nằm ở bên trái và bên phải.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="co" data-fix="R U R' U R U' R' U R U2 R'" data-label="Chữ H"></span><div data-cube="3d" data-mask="co" data-label="Chữ H, nhìn nghiêng"><code>R U R' U R U' R' U R U2 R'</code></div></div>
+  </div>
+  <div class="cube-card">
+    <h4>4. Chữ Pi</h4>
+    <p>Không góc nào vàng. Một cặp vạch vàng nằm ở bên trái.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="co" data-fix="R U2 R2 U' R2 U' R2 U2 R" data-label="Chữ Pi"></span><div data-cube="3d" data-mask="co" data-label="Chữ Pi, nhìn nghiêng"><code>R U2 R2 U' R2 U' R2 U2 R</code></div></div>
+  </div>
+  <div class="cube-card">
+    <h4>5. Đèn pha</h4>
+    <p>Hai góc gần bạn có vàng cùng chiếu thẳng về phía bạn.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="co" data-fix="R2 D R' U2 R D' R' U2 R'" data-label="Đèn pha"></span><div data-cube="3d" data-mask="co" data-label="Đèn pha, nhìn nghiêng"><code>R2 D R' U2 R D' R' U2 R'</code></div></div>
+  </div>
+  <div class="cube-card">
+    <h4>6. Chữ T</h4>
+    <p>Hai góc bên trái chưa vàng: một vạch hướng về bạn, một vạch hướng ra xa.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="co" data-fix="L F R' F' L' F R F'" data-label="Chữ T"></span><div data-cube="3d" data-mask="co" data-label="Chữ T, nhìn nghiêng"><code>L F R' F' L' F R F'</code></div></div>
+  </div>
+  <div class="cube-card">
+    <h4>7. Cái nơ</h4>
+    <p>Hai góc vàng nằm chéo nhau. Vàng ở góc gần bạn bên phải hướng về bạn.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="co" data-fix="F' L F R' F' L' F R" data-label="Cái nơ"></span><div data-cube="3d" data-mask="co" data-label="Cái nơ, nhìn nghiêng"><code>F' L F R' F' L' F R</code></div></div>
+  </div>
+</div>
+
+<h2 id="hoan-vi-goc">Bước 6: Hoán vị góc</h2>
+<p><strong>Mục tiêu:</strong> mặt trên đã vàng, giờ đưa 4 góc về đúng chỗ. Chỉ nhìn <strong>hai ô ở hai đầu hàng trên cùng</strong> của mỗi mặt bên, bỏ qua ô ở giữa.</p>
+<p>Nếu hai ô đó cùng màu, ta gọi là một <strong>cặp mắt</strong>. Xoay quanh khối và đếm số cặp mắt:</p>
+<ul>
+  <li><strong>Cả 4 mặt đều có mắt:</strong> các góc đã đúng, sang bước 7.</li>
+  <li><strong>Đúng 1 mặt có mắt:</strong> hai góc nằm cạnh nhau cần đổi chỗ.</li>
+  <li><strong>Không mặt nào có mắt:</strong> hai góc chéo nhau cần đổi chỗ.</li>
+</ul>
+
+<h3>Cách 1: chỉ dùng một công thức</h3>
+<p>Xoay <code>U</code> để cặp mắt nằm ở <strong>mặt trái</strong>, rồi làm:</p>
+<div data-cube="3d" data-mask="cp" data-label="Cặp mắt ở mặt trái, hai góc bên phải cần đổi chỗ"><code>R U R' F' R U R' U' R' F R2 U' R'</code></div>
+<p><strong>Mẹo nhớ:</strong> đừng học 13 động tác một lúc, hãy chia thành 3 khúc:</p>
+<ol>
+  <li><code>R U R' F'</code>: gần giống bốn động tác vàng, chỉ đổi động tác cuối thành <code>F'</code>.</li>
+  <li><code>R U R' U'</code>: đúng bốn động tác vàng.</li>
+  <li><code>R' F R2 U' R'</code>: khúc mới duy nhất cần học.</li>
+</ol>
+<p>Sơ đồ biến đổi:</p>
+<div class="cube-flow">
+  <span class="cube-state"><span data-cube="top" data-mask="cp" data-fix="R U R' F' R U R' U' R' F R2 U' R' U R U R' F' R U R' U' R' F R2 U' R'" data-label="Không mặt nào có cặp mắt"></span><small>Không có mắt, cầm thế nào cũng được</small></span>
+  <span class="cube-arrow"><span>Công thức, rồi <code>U</code></span></span>
+  <span class="cube-state"><span data-cube="top" data-mask="cp" data-fix="R U R' F' R U R' U' R' F R2 U' R'" data-label="Cặp mắt ở mặt trái"></span><small>Mắt ở mặt trái</small></span>
+  <span class="cube-arrow"><span>Công thức</span></span>
+  <span class="cube-state"><span data-cube="top" data-mask="cp" data-label="Cả bốn mặt đều có cặp mắt"></span><small>4 góc đúng</small></span>
+</div>
+<p>Không có mắt thì làm 2 lần, có mắt thì làm 1 lần. Sau lần đầu ở trường hợp không có mắt, cặp mắt hiện ra ở <strong>mặt trước</strong>, nên chỉ cần <code>U</code> một cái là nó sang trái.</p>
+<h3>Cách 2: hai công thức cho hai trường hợp</h3>
+<p>Trường hợp có mắt vẫn dùng công thức cũ. Bạn chỉ học thêm một công thức để xử lý hai góc chéo trong một lượt. Mũi tên chỉ hai góc sẽ đổi chỗ cho nhau.</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>Hai góc cạnh nhau</h4>
+    <p>Cầm cặp mắt ở mặt trái. Làm xong thì xoay <code>U'</code> là các góc khớp với mặt bên.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="cp" data-fix="R U R' F' R U R' U' R' F R2 U' R' U'" data-arrows="c" data-label="Hai góc bên phải đổi chỗ"></span><div data-cube="3d" data-mask="cp" data-base="U" data-label="Cặp mắt ở mặt trái, nhìn nghiêng"><code>R U R' F' R U R' U' R' F R2 U' R'</code></div></div>
+  </div>
+  <div class="cube-card">
+    <h4>Hai góc chéo nhau</h4>
+    <p>Không có mắt, cầm thế nào cũng được.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="cp" data-fix="F R U' R' U' R U R' F' R U R' U' R' F R F'" data-arrows="c" data-label="Góc gần bạn bên phải và góc xa bên trái đổi chỗ"></span><div data-cube="3d" data-mask="cp" data-label="Góc gần bạn bên phải và góc xa bên trái đổi chỗ, nhìn nghiêng"><code>F R U' R' U' R U R' F' R U R' U' R' F R F'</code></div></div>
+  </div>
+</div>
+<p>Công thức cho hai góc chéo dài 17 động tác, chia được thành 4 khúc: <code>F R U' R'</code>, <code>U' R U R' F'</code>, <code>R U R' U'</code>, <code>R' F R F'</code>.</p>
+
+<h2 id="hoan-vi-canh">Bước 7: Hoán vị cạnh và hoàn thành</h2>
+<p><strong>Mục tiêu:</strong> đưa 4 cạnh cuối cùng về chỗ. Trước tiên, xoay <code>U</code> cho các góc khớp màu với mặt bên. Nếu cả khối đã xong thì xin chúc mừng, bạn gặp may!</p>
+
+<h3>Cách 1: chỉ dùng một công thức</h3>
+<p>Tìm mặt bên nào đã <strong>hoàn chỉnh một màu</strong>, quay cả khối để mặt đó ở <strong>phía sau</strong>, rồi làm:</p>
+<div data-cube="3d" data-mask="all" data-label="Mặt sau đã hoàn chỉnh, ba cạnh còn lại cần xoay vòng"><code>R2 U R U R' U' R' U' R' U R'</code></div>
+<p><strong>Mẹo nhớ:</strong> tay phải và tầng trên thay phiên nhau, không có mặt nào khác. Chia 3 khúc: <code>R2 U</code>, rồi bốn động tác vàng <code>R U R' U'</code>, rồi <code>R' U' R' U R'</code>.</p>
+<p>Công thức này giữ nguyên cạnh phía sau và xoay vòng 3 cạnh còn lại. Sơ đồ biến đổi:</p>
+<div class="cube-flow">
+  <span class="cube-state"><span data-cube="top" data-mask="all" data-fix="R2 U R U R' U' R' U' R' U R' R2 U R U R' U' R' U' R' U R'" data-label="Mặt sau hoàn chỉnh, ba cạnh cần đi hai nấc"></span><small>Mặt sau xong, cần 2 lần</small></span>
+  <span class="cube-arrow"><span>Công thức</span></span>
+  <span class="cube-state"><span data-cube="top" data-mask="all" data-fix="R2 U R U R' U' R' U' R' U R'" data-label="Mặt sau hoàn chỉnh, ba cạnh cần đi một nấc"></span><small>Mặt sau xong, cần 1 lần</small></span>
+  <span class="cube-arrow"><span>Công thức</span></span>
+  <span class="cube-state"><span data-cube="top" data-mask="all" data-label="Khối Rubik hoàn thành"></span><small>Hoàn thành</small></span>
+</div>
+<div class="cube-flow">
+  <span class="cube-state"><span class="cube-row"><span data-cube="top" data-mask="all" data-fix="R2 U R U R' U' R' U' R' U R' U' R2 U R U R' U' R' U' R' U R'" data-label="Chưa mặt nào hoàn chỉnh, các cạnh đổi chỗ với cạnh đối diện"></span><span data-cube="top" data-mask="all" data-fix="R2 U R U R' U' R' U' R' U R' U R2 U R U R' U' R' U' R' U R'" data-label="Chưa mặt nào hoàn chỉnh, các cạnh đổi chỗ với cạnh kề bên"></span></span><small>Chưa mặt nào xong, cầm thế nào cũng được</small></span>
+  <span class="cube-arrow"><span>Công thức, rồi đưa mặt vừa xong ra sau</span></span>
+  <span class="cube-state"><span data-cube="top" data-mask="all" data-fix="R2 U R U R' U' R' U' R' U R'" data-label="Mặt sau hoàn chỉnh"></span><small>Mặt sau xong</small></span>
+  <span class="cube-arrow"><span>Công thức, 1 hoặc 2 lần</span></span>
+  <span class="cube-state"><span data-cube="top" data-mask="all" data-label="Khối Rubik hoàn thành"></span><small>Hoàn thành</small></span>
+</div>
+<p>Không cần phân biệt "1 lần" hay "2 lần": làm một lần, chưa xong thì <strong>giữ nguyên cách cầm</strong> và làm thêm lần nữa. Cuối cùng, nếu tầng trên bị lệch, xoay <code>U</code> cho khớp.</p>
+<h3>Cách 2: bốn công thức cho bốn trường hợp</h3>
+<p>Hai trường hợp cuối dùng ký hiệu <code>M</code>, tức lớp <strong>giữa</strong> mặt trái và mặt phải. <code>M</code> xoay cùng chiều với <code>L</code> (ở phía trước thì đi xuống), <code>M'</code> đi ngược lại.</p>
+<div class="cube-grid is-small">
+  <div class="cube-card">
+    <h4>M</h4>
+    <p>Lớp giữa: kéo xuống</p>
+    <div data-cube="3d" data-mask="all" data-twist data-label="Xoay M"><code>M</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>M'</h4>
+    <p>Lớp giữa: đẩy lên</p>
+    <div data-cube="3d" data-mask="all" data-twist data-label="Xoay M'"><code>M'</code></div>
+  </div>
+</div>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>1. Ba cạnh, chiều thứ nhất</h4>
+    <p>Mặt hoàn chỉnh ở phía sau. Cạnh trước cần sang trái. Đây là công thức của Cách 1.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="all" data-fix="R2 U R U R' U' R' U' R' U R'" data-arrows="e" data-label="Ba cạnh xoay vòng, cạnh trước sang trái"></span><div data-cube="3d" data-mask="all" data-label="Ba cạnh xoay vòng, cạnh trước sang trái, nhìn nghiêng"><code>R2 U R U R' U' R' U' R' U R'</code></div></div>
+  </div>
+  <div class="cube-card">
+    <h4>2. Ba cạnh, chiều thứ hai</h4>
+    <p>Mặt hoàn chỉnh ở phía sau. Cạnh trước cần sang phải.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="all" data-fix="R U' R U R U R U' R' U' R2" data-arrows="e" data-label="Ba cạnh xoay vòng, cạnh trước sang phải"></span><div data-cube="3d" data-mask="all" data-label="Ba cạnh xoay vòng, cạnh trước sang phải, nhìn nghiêng"><code>R U' R U R U R U' R' U' R2</code></div></div>
+  </div>
+  <div class="cube-card">
+    <h4>3. Đổi hai cặp đối diện</h4>
+    <p>Chưa mặt nào xong. Mỗi cạnh đổi chỗ với cạnh <strong>đối diện</strong>.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="all" data-fix="M2 U M2 U2 M2 U M2" data-arrows="e" data-label="Các cạnh đối diện đổi chỗ cho nhau"></span><div data-cube="3d" data-mask="all" data-label="Các cạnh đối diện đổi chỗ cho nhau, nhìn nghiêng"><code>M2 U M2 U2 M2 U M2</code></div></div>
+  </div>
+  <div class="cube-card">
+    <h4>4. Đổi hai cặp kề nhau</h4>
+    <p>Chưa mặt nào xong. Cạnh trước đổi với cạnh trái, cạnh sau đổi với cạnh phải.</p>
+    <div class="cube-pair"><span data-cube="top" data-mask="all" data-fix="M' U M2 U M2 U M' U2 M2 U'" data-arrows="e" data-label="Các cạnh kề nhau đổi chỗ cho nhau"></span><div data-cube="3d" data-mask="all" data-label="Các cạnh kề nhau đổi chỗ cho nhau, nhìn nghiêng"><code>M' U M2 U M2 U M' U2 M2 U'</code></div></div>
+  </div>
+</div>
+<p>Vậy là xong. Chụp một tấm ảnh kỷ niệm, rồi xáo khối lên và làm lại từ đầu!</p>
+
+<h2 id="bang-tra">Bảng tra một trang</h2>
+<p>Toàn bộ Cách 1 chỉ gồm <strong>7 công thức</strong>. Bạn có thể chụp màn hình bảng này và để cạnh khối Rubik khi tập.</p>
+<table class="cmd-table">
+  <thead><tr><th>Việc cần làm</th><th>Công thức và cách cầm</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Chữ thập trắng</strong></td><td>Làm bông hoa, khớp màu bên, lật xuống bằng <code>F2</code></td></tr>
+    <tr><td><strong>2. Tầng 1</strong></td><td><code>R U R' U'</code><br>Góc ở phía trước, bên phải. Lặp đến khi đúng.</td></tr>
+    <tr><td><strong>3. Tầng 2, sang phải</strong></td><td><code>U R U' R' U' F' U F</code></td></tr>
+    <tr><td><strong>3. Tầng 2, sang trái</strong></td><td><code>U' L' U L U F U' F'</code></td></tr>
+    <tr><td><strong>4. Chữ thập vàng</strong></td><td><code>F R U R' U' F'</code><br>Chữ L ở góc trên bên trái, vạch nằm ngang.</td></tr>
+    <tr><td><strong>5. Mặt vàng</strong></td><td><code>R U R' U R U2 R'</code><br>Góc gần bạn, bên trái: 1 góc vàng thì hướng lên, 0 góc thì hướng trái, 2 góc thì hướng về bạn.</td></tr>
+    <tr><td><strong>6. Hoán vị góc</strong></td><td><code>R U R' F' R U R' U' R' F R2 U' R'</code><br>Cặp mắt ở mặt trái.</td></tr>
+    <tr><td><strong>7. Hoán vị cạnh</strong></td><td><code>R2 U R U R' U' R' U' R' U R'</code><br>Mặt hoàn chỉnh ở phía sau.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="go-roi">Gỡ rối khi bị kẹt</h2>
+<ul>
+  <li><strong>Làm công thức xong mà tầng dưới hỏng:</strong> bạn đã xoay thiếu hoặc sai chiều một động tác. Chuyện này ai cũng gặp. Quay lại bước đầu tiên bị sai, thường chỉ mất vài phút.</li>
+  <li><strong>Mặt trên chỉ có 1 hoặc 3 cạnh vàng ở bước 4:</strong> không thể xảy ra với khối nguyên vẹn. Có viên cạnh từng bị tháo ra và lắp ngược.</li>
+  <li><strong>Bước 5 làm đúng cách cầm quá 3 lần vẫn chưa xong:</strong> đếm lại góc vàng và kiểm tra cách cầm. Nếu chỉ còn đúng một góc chưa vàng, góc đó đã bị vặn tại chỗ.</li>
+  <li><strong>Bước 7 chỉ còn đúng hai cạnh đổi chỗ cho nhau:</strong> khối đã bị tháo ra và lắp sai. Cách sửa cho cả ba lỗi này là tháo các viên ra rồi lắp lại theo trạng thái đã giải.</li>
+</ul>
+<p><strong>Kế hoạch 1 tuần cho người hay quên:</strong> ngày 1 tập ký hiệu và bông hoa, ngày 2 tầng 1, ngày 3 tầng 2, mỗi ngày từ 4 đến 7 thêm một công thức của tầng 3. Mỗi ngày 15 phút, và luôn bắt đầu bằng việc làm lại những bước đã thuộc. Chúc bạn sớm tự tay giải xong khối Rubik đầu tiên!</p>

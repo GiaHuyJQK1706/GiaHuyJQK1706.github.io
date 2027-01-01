@@ -19,6 +19,7 @@ content/blog/*.html      Nội dung từng bài blog
 content/projects/*.html  Nội dung từng dự án
 assets/js/data.js        Dữ liệu: thể loại blog, danh sách bài, danh sách dự án
 assets/js/main.js        Hành vi chung (theme, menu mobile, hiệu ứng)
+assets/js/rubik.js       Vẽ khối Rubik bằng SVG trong bài viết ([data-cube], cách dùng ở đầu file)
 assets/css/style.css     CSS đã build (KHÔNG sửa tay)
 src/input.css            Nguồn Tailwind + kiểu nội dung (.prose-content)
 ```

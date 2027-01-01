@@ -134,6 +134,9 @@ async function initPost() {
   const html = await loadFragment(`/content/blog/${encodeURIComponent(post.slug)}.html`);
   body.innerHTML = html ?? `<p class="text-center italic text-zinc-500">Nội dung bài viết đang được cập nhật.</p>`;
 
+  // Hình Rubik: chỉ tải bộ vẽ SVG khi bài viết có dùng
+  if (body.querySelector("[data-cube]")) (await import("./rubik.js")).mountCubes(body);
+
   initProgressBar();
   observeReveal();
 }
