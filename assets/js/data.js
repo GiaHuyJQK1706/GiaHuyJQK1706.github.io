@@ -59,6 +59,13 @@ export const posts = [
     excerpt: "Làm quen với 32 quân Pai Gow Tiles, 16 cặp từ mạnh đến yếu, luật chơi Classic cho 2 đến 8 người và luật 3-Tile Drafting cho 2 đến 5 người.",
   },
   {
+    slug: "giai-rubik-5x5",
+    title: "Cách giải Rubik 5x5 cho người mới bắt đầu",
+    date: "2026-03-07",
+    category: "boardgame",
+    excerpt: "Đưa khối 5x5 về 3x3 bằng 4 công thức cơ bản: giải tâm theo dấu cộng rồi góc, ghép cạnh bộ ba, kèm bảng nhận diện các trường hợp cuối và hình xoay từng động tác.",
+  },
+  {
     slug: "giai-rubik-4x4",
     title: "Cách giải Rubik 4x4 cho người mới bắt đầu",
     date: "2026-02-27",
