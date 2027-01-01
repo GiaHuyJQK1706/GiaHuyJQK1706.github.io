@@ -270,6 +270,7 @@
   [data-cube="top"] { @apply block size-24 shrink-0; }
   [data-cube="3d"] { @apply my-4 flex flex-col items-center gap-3; }
   .cube-3d { @apply size-40; }
+  .cube-large .cube-3d { @apply size-64; }
   .prose-content [data-cube] code { @apply flex flex-wrap justify-center gap-x-1 px-2 py-1 text-base; }
   [data-cube] code span { @apply rounded-sm px-0.5 transition-colors; }
   [data-cube] code .is-on { @apply bg-brand-600 text-white dark:bg-brand-400 dark:text-zinc-950; }
@@ -293,6 +294,9 @@
   .cube-state { @apply flex shrink-0 flex-col items-center gap-1 text-center; }
   .cube-state small { @apply max-w-48 text-sm leading-snug xl:max-w-28; }
   .cube-flow .cube-state > [data-cube] { @apply xl:size-20; }
+  .cube-flow [data-cube="3d"] { @apply my-0; }
+  .cube-flow .cube-3d { @apply size-28; }
+  .cube-flow .cube-state > [data-cube="3d"] { @apply xl:size-auto; }
   .cube-row { @apply flex justify-center gap-1; }
   .cube-row [data-cube] { @apply size-20 xl:size-14; }
   .cube-arrow { @apply flex flex-col items-center text-center text-sm font-medium leading-snug text-brand-700 xl:max-w-24 dark:text-brand-300; }
