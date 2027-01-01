@@ -7,11 +7,12 @@
        khối 3D có nút xem xoay; trạng thái đầu = trạng thái mà công thức sẽ giải xong.
    <span data-cube="top" data-mask="co" data-fix="R U R' U R U2 R'"></span>
        hình nhìn từ trên xuống; data-fix = các bước còn lại để giải xong.
-   Khối 2x2, 4x4: đặt data-size="2" / "4" ở chính phần tử đó hoặc ở phần tử bọc ngoài (mặc định là 3x3).
-   Khối 4x4 có thêm: r l u d f b = xoay 2 lớp ngoài cùng lúc;  2R 2L 2U 2D 2F 2B = chỉ lớp trong;  M = cả hai lớp giữa.
+   Khối 2x2, 4x4, 5x5: đặt data-size="2" / "4" / "5" ở chính phần tử đó hoặc ở phần tử bọc ngoài (mặc định là 3x3).
+   Khối 4x4, 5x5 có thêm: r l u d f b = xoay 2 lớp ngoài cùng lúc;  2R 2L 2U 2D 2F 2B = chỉ lớp trong;
+             3r = xoay 3 lớp cùng lúc (5x5);  M = phần giữa còn lại (4x4: hai lớp giữa, 5x5: một lớp chính giữa).
    Tùy chọn: data-base   trạng thái đích khác khối đã giải (ghi bằng các bước xoay)
              data-mask   phần được tô màu, xem `masks`; "one:x,y,z" = chỉ một viên, thêm viên bằng dấu ";"
-                         "tam:UF" = chỉ tô viên tâm của các mặt được kể tên
+                         "tam:UF" = chỉ tô viên tâm của các mặt được kể tên; 5x5: thêm "+" ở cuối = chỉ tô dấu cộng, "o" = chỉ viên chính giữa
              data-arrows "c" / "e": mũi tên tới chỗ đúng của góc / cạnh (hình top)
                          hình 3d: "x,y,z>x,y,z;..." = mũi tên giữa các ô, thêm chữ cái mặt nếu viên có nhiều ô ("2,1,2F")
              data-view="d"  lật ngược khối để thấy đáy;  "l" thấy mặt trước và mặt trái;  "t" nhìn cao hơn, rõ mặt trên và mặt trước;  data-twist  hé sẵn bước đầu kèm mũi tên
@@ -19,7 +20,7 @@
    ========================================================================== */
 
 /* ---------- Mô hình: mỗi ô màu có vị trí viên p và hướng mặt n ----------
-   Tọa độ mỗi trục: 2x2 là -1, 1;  3x3 là -1, 0, 1;  4x4 là -2, -1, 1, 2 (không có lớp 0). */
+   Tọa độ mỗi trục: 2x2 là -1, 1;  3x3 là -1, 0, 1;  4x4 là -2, -1, 1, 2 (không có lớp 0);  5x5 là -2 đến 2. */
 const COLORS = { U: "#facc15", D: "#ffffff", F: "#16a34a", B: "#2563eb", R: "#f97316", L: "#dc2626" };
 const GREY = "#6b7280", PLASTIC = "#18181b";
 const NORMALS = { U: [0, 1, 0], D: [0, -1, 0], F: [0, 0, 1], B: [0, 0, -1], R: [1, 0, 0], L: [-1, 0, 0] };
@@ -32,13 +33,14 @@ const MOVES = { R: [0, 1, -1], L: [0, -1, 1], U: [1, 1, -1], D: [1, -1, 1], F: [
 function layersOf(text, letter, side, size) {
   if (side === null) return null;
   if (size < 4) return [side];
-  if (letter === "M") return [-1, 1];
+  if (letter === "M") return size === 4 ? [-1, 1] : [0];
   if (text[0] === "2") return [side];
+  if (text[0] === "3") return [0, side, side * 2];
   return letter === letter.toLowerCase() ? [side, side * 2] : [side * 2];
 }
 export const parse = (alg, size = 3) =>
   (alg || "").replace(/’/g, "'").split(/\s+/).filter(Boolean).map((text) => {
-    const [, letter, suffix] = text.match(/^2?([a-zA-Z])(.?)/);
+    const [, letter, suffix] = text.match(/^[23]?([a-zA-Z])(.?)/);
     const [axis, side, dir] = MOVES[letter] ?? MOVES[letter.toUpperCase()];
     return { text, axis, layers: layersOf(text, letter, side, size), turns: suffix === "2" ? dir * 2 : suffix === "'" ? -dir : dir };
   });
@@ -54,7 +56,7 @@ const snap = (v) => v.map((n) => Math.round(n) + 0);
 
 /** Khối đã giải. 2x2 chính là 8 viên góc của 3x3, nên mọi cách xoay và công thức dùng chung được. */
 export function solved(size = 3) {
-  const out = [], line = size === 4 ? [-2, -1, 1, 2] : [-1, 0, 1];
+  const out = [], line = size === 5 ? [-2, -1, 0, 1, 2] : size === 4 ? [-2, -1, 1, 2] : [-1, 0, 1];
   for (const [face, n] of Object.entries(NORMALS))
     for (const i of line)
       for (const j of line) {
@@ -87,7 +89,7 @@ const masks = {
   cp: (s) => low(s) || s.face === "U" || kind(s) === 3,
 };
 const maskOf = (name = "all") =>
-  name.startsWith("tam:") ? (s) => kind(s) === 1 && name.slice(4).includes(s.face) :
+  name.startsWith("tam:") ? (s) => kind(s) === 1 && name.slice(4).includes(s.face) && s.home.filter((v) => v === 0).length >= (name.endsWith("+") ? 1 : name.endsWith("o") ? 2 : 0) :
   name.startsWith("one:") ? (s) => kind(s) === 1 || name.slice(4).split(";").includes(String(s.home)) : masks[name];
 
 /* ---------- Vẽ khối 3D ---------- */
@@ -96,6 +98,7 @@ const GRIDS = {
   24: { layers: [-1, 1], cell: 1.5, at: (v) => v * 0.75 },
   54: { layers: [-1, 0, 1], cell: 1, at: (v) => v },
   96: { layers: [-2, -1, 1, 2], cell: 0.75, at: (v) => Math.sign(v) * (Math.abs(v) * 0.75 - 0.375) },
+  150: { layers: [-2, -1, 0, 1, 2], cell: 0.6, at: (v) => v * 0.6 },
 };
 const LINE = 0.085, BORDER = 0.12; // bề rộng khe đen giữa các mảnh và nét viền (bo góc) của ô màu, tính trên màn hình
 const gridOf = (state) => GRIDS[state.length];
