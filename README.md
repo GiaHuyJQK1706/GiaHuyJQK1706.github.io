@@ -11,7 +11,8 @@ Trang web cá nhân của **Do Gia Huy**: https://giahuyjqk1706.github.io
 ```
 index.html               Trang Profile (giới thiệu)
 blog/index.html          Danh sách blog + menu dọc thể loại (?category=it)
-blog/post.html           Trang bài viết (?slug=cheatsheet-git)
+blog/<slug>.html         Trang riêng từng bài, có og:title riêng (tạo tự động, KHÔNG sửa tay)
+blog/post.html           Khuôn của trang bài viết, cũng nhận link kiểu cũ (?slug=cheatsheet-git)
 projects/index.html      Danh sách dự án / sản phẩm
 projects/detail.html     Chi tiết dự án (?slug=du-an-abc)
 404.html                 Trang không tìm thấy
@@ -21,6 +22,7 @@ assets/js/data.js        Dữ liệu: thể loại blog, danh sách bài, danh s
 assets/js/main.js        Hành vi chung (theme, menu mobile, hiệu ứng)
 assets/js/rubik.js       Vẽ khối Rubik từ 2x2 trở lên bằng SVG trong bài viết ([data-cube], cách dùng ở đầu file)
 assets/css/style.css     CSS đã build (KHÔNG sửa tay)
+scripts/build-posts.mjs  Tạo blog/<slug>.html từ blog/post.html và data.js
 src/input.css            Nguồn Tailwind + kiểu nội dung (.prose-content)
 ```
 
@@ -32,6 +34,9 @@ src/input.css            Nguồn Tailwind + kiểu nội dung (.prose-content)
    - dùng được `p, ul, ol, strong, a, code, pre, blockquote, img, table`
    - xem `content/blog/cheatsheet-git.html` làm mẫu (mục lục, bảng, khối code)
 2. Thêm một mục vào mảng `posts` trong `assets/js/data.js` (cùng `slug`, `date` dạng `YYYY-MM-DD`, `category` là id trong `blogCategories`).
+3. Chạy `npm run build:posts` (không cần `npm install`) để tạo `blog/<slug>.html`, rồi commit file đó. Nhờ file này, link chia sẻ lên Facebook, Zalo... hiện đúng tiêu đề và mô tả của bài. Chạy lại mỗi khi sửa `title`, `excerpt`, xóa bài hoặc sửa `blog/post.html`.
+
+Link tới bài khác trong nội dung viết dạng `/blog/<slug>.html`.
 
 Thêm thể loại: sửa mảng `blogCategories` trong `assets/js/data.js`.
 Thêm dự án: tạo `content/projects/<slug>.html` (mẫu: `du-an-abc.html`) và thêm mục vào `projects`, gồm `slug`, `title`, `category` (id trong `projectCategories`), `summary`, `tags`, `links.repo`, `links.demo`.
@@ -44,5 +49,5 @@ npm run dev       # Tailwind watch, tự build lại CSS khi sửa HTML/JS/CSS
 python3 -m http.server 5173   # xem thử tại http://localhost:5173
 ```
 
-Chỉ khi dùng class Tailwind **mới** mới cần build lại CSS (`npm run build`) rồi commit `assets/css/style.css`.
+Chỉ khi dùng class Tailwind **mới** mới cần build lại CSS (`npm run build:css`) rồi commit `assets/css/style.css`.
 Trang cần chạy qua web server (GitHub Pages hoặc server cục bộ), mở file trực tiếp sẽ không tải được nội dung bài viết.

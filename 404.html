@@ -2,6 +2,8 @@
 <html lang="vi" class="no-js">
 <head>
   <meta charset="UTF-8">
+  <!-- Bài blog chưa chạy npm run build:posts thì vẫn mở được qua trang chung -->
+  <script>(function(){var m=location.pathname.match(/^\/blog\/([a-z0-9-]+)(\.html)?$/);if(m&&m[1]!=="post"&&m[1]!=="index")location.replace("/blog/post.html?slug="+m[1]+location.hash)})()</script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Không tìm thấy trang - Do Gia Huy</title>
   <meta name="description" content="Trang bạn tìm không tồn tại.">
