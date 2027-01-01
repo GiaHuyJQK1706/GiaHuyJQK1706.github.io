@@ -264,6 +264,39 @@
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.09), 1px 2px 3px rgb(0 0 0 / 0.35);
   }
 
+  /* Khối Rubik vẽ bằng assets/js/rubik.js: .cube-grid > .cube-card, .cube-pair (nhìn từ trên + khối 3D),
+     .cube-flow = sơ đồ biến đổi gồm .cube-state và .cube-arrow xen kẽ */
+  [data-cube] svg { @apply block size-full; }
+  [data-cube="top"] { @apply block size-24 shrink-0; }
+  [data-cube="3d"] { @apply my-4 flex flex-col items-center gap-3; }
+  .cube-3d { @apply size-40; }
+  .prose-content [data-cube] code { @apply flex flex-wrap justify-center gap-x-1 px-2 py-1 text-base; }
+  [data-cube] code span { @apply rounded-sm px-0.5 transition-colors; }
+  [data-cube] code .is-on { @apply bg-brand-600 text-white dark:bg-brand-400 dark:text-zinc-950; }
+  .cube-bar { @apply flex gap-1.5; }
+  .cube-bar button {
+    @apply inline-flex h-9 min-w-9 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded border border-zinc-200 bg-white px-2.5 text-sm font-medium text-zinc-700 transition-colors hover:border-brand-500 hover:text-brand-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:text-brand-300;
+  }
+  .cube-bar svg { @apply size-3.5; }
+  .cube-grid { @apply my-6 grid gap-4 sm:grid-cols-2; }
+  .cube-grid.is-small { @apply grid-cols-2 gap-3 md:grid-cols-4; }
+  .cube-card { @apply flex min-w-0 flex-col rounded-md border border-zinc-200 p-4 text-center dark:border-zinc-800; }
+  .prose-content .cube-card h4 { @apply m-0; }
+  .prose-content .cube-card p { @apply mb-0 mt-1 text-sm leading-relaxed; }
+  .cube-card > :last-child { @apply mb-0 mt-auto pt-3; }
+  .is-small .cube-card { @apply px-2 py-3; }
+  .is-small .cube-3d { @apply size-28; }
+  .cube-pair { @apply flex flex-col items-center; }
+  .cube-pair [data-cube="3d"] { @apply mb-0 mt-3; }
+  .cube-flow { @apply my-6 flex flex-col items-center gap-3 rounded-md border border-zinc-200 p-3 xl:flex-row xl:justify-center xl:gap-2 dark:border-zinc-800; }
+  .cube-state { @apply flex shrink-0 flex-col items-center gap-1 text-center; }
+  .cube-state small { @apply max-w-48 text-sm leading-snug xl:max-w-28; }
+  .cube-flow .cube-state > [data-cube] { @apply xl:size-20; }
+  .cube-row { @apply flex justify-center gap-1; }
+  .cube-row [data-cube] { @apply size-20 xl:size-14; }
+  .cube-arrow { @apply flex flex-col items-center text-center text-sm font-medium leading-snug text-brand-700 xl:max-w-24 dark:text-brand-300; }
+  .cube-arrow::after { content: "↓"; @apply text-xl leading-none xl:content-['→']; }
+
   /* Timeline (kinh nghiệm/học vấn) */
   .timeline { @apply relative my-6 space-y-6 border-l-2 border-zinc-200 pl-6 dark:border-zinc-800; list-style: none; }
   .prose-content ul.timeline > li::before {
