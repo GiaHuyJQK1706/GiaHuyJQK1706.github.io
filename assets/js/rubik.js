@@ -95,7 +95,7 @@ const maskOf = (name = "all") =>
 const GRIDS = {
   24: { layers: [-1, 1], cell: 1.5, at: (v) => v * 0.75, gap: 0.19 },
   54: { layers: [-1, 0, 1], cell: 1, at: (v) => v, gap: 0.14 },
-  96: { layers: [-2, -1, 1, 2], cell: 0.75, at: (v) => Math.sign(v) * (Math.abs(v) * 0.75 - 0.375), gap: 0.11 },
+  96: { layers: [-2, -1, 1, 2], cell: 0.75, at: (v) => Math.sign(v) * (Math.abs(v) * 0.75 - 0.375), gap: 0.11, line: 0.085 },
 };
 const gridOf = (state) => GRIDS[state.length];
 /* [xoay ngang, ngả, lật]: d = lật ngược khối để thấy đáy trắng, mặt trước vẫn hướng về người xem */
@@ -113,6 +113,17 @@ function quad(c, axis, ha, hb) {
     v[b] += j * hb;
     return v;
   });
+}
+
+/**
+ * Nửa cạnh [ha, hb] của ô màu. Lưới có `line` (4x4) thì khe đen rộng đúng `line` trên màn hình ở mọi mặt:
+ * mặt càng nghiêng, khe trong không gian càng phải rộng để bù lại; 0.12 là nét viền của ô màu.
+ */
+function halfSize({ cell, gap, line }, axis, place) {
+  if (!line) return [cell / 2 - gap, cell / 2 - gap];
+  const [a, b] = [1, 2].map((k) => { const v = [0, 0, 0]; v[(axis + k) % 3] = 1; return place(v); });
+  const area = Math.abs(a[0] * b[1] - a[1] * b[0]) || 1e-6;
+  return [b, a].map((v) => cell / 2 - Math.min(cell * 0.32, ((line + 0.12) / 2) * (Math.hypot(v[0], v[1]) / area)));
 }
 
 /** Mũi tên chạy theo chiều xoay, vòng qua hai mặt đang nhìn thấy của lớp. */
@@ -155,7 +166,7 @@ function links3d(spec, state, view) {
 export function draw3d(state, mask, view = views.u, move = null, progress = 0, arrow = false) {
   const axis = move?.axis ?? 1, eye = rotate(rotate([0, 0, 1], 0, -view[1]), 1, -view[0]);
   const angle = move ? (move.turns * Math.PI * progress) / 2 : 0;
-  const grid = gridOf(state), { layers, cell, at, gap } = grid, order = eye[axis] > 0 ? layers : [...layers].reverse();
+  const grid = gridOf(state), { layers, cell, at } = grid, order = eye[axis] > 0 ? layers : [...layers].reverse();
   /* vẽ mũi tên sau lớp xoay cuối cùng để không bị lớp khác đè lên */
   const last = move && (move.layers ? order.filter((l) => move.layers.includes(l)).at(-1) : order[1]);
   let out = "";
@@ -174,14 +185,14 @@ export function draw3d(state, mask, view = views.u, move = null, progress = 0, a
       half[axis] = cell / 2;
       body += poly(quad(c, na, half[(na + 1) % 3], half[(na + 2) % 3]).map(place));
     }
-    const fills = {};
+    const fills = {}, halves = [0, 1, 2].map((a) => halfSize(grid, a, place));
     for (const s of state) {
       if (s.p[axis] !== layer || !visible(s.n)) continue;
       const fill = mask(s) ? COLORS[s.face] : GREY;
-      fills[fill] = (fills[fill] || "") + poly(quad(s.p.map((x, i) => at(x) + (s.n[i] * cell) / 2), s.n.findIndex(Boolean), cell / 2 - gap, cell / 2 - gap).map(place));
+      fills[fill] = (fills[fill] || "") + poly(quad(s.p.map((x, i) => at(x) + (s.n[i] * cell) / 2), s.n.findIndex(Boolean), ...halves[s.n.findIndex(Boolean)]).map(place));
     }
     out += `<path d="${body}" fill="${PLASTIC}" stroke="${PLASTIC}" stroke-width=".06"/>`;
-    for (const [fill, d] of Object.entries(fills)) out += `<path d="${d}" fill="${fill}" stroke="${fill}" stroke-width=".12"/>`;
+    for (const [fill, d] of Object.entries(fills)) out += `<path d="${d}" fill="${fill}" stroke="${fill}" stroke-width=".12"${grid.line ? ' stroke-linejoin="round"' : ""}/>`;
     if (moving && arrow && layer === last) out += arrow3d(move, place, view, grid);
   }
   return out;
