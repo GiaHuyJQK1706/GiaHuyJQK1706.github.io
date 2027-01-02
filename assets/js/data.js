@@ -61,6 +61,13 @@ export const posts = [
     excerpt: "Làm quen với 32 quân Pai Gow Tiles, 16 cặp từ mạnh đến yếu, luật chơi Classic cho 2 đến 8 người và luật 3-Tile Drafting cho 2 đến 5 người.",
   },
   {
+    slug: "giai-rubik-pyraminx",
+    title: "Cách giải Rubik Pyraminx cho người mới bắt đầu",
+    date: "2026-04-02",
+    category: "boardgame",
+    excerpt: "Giải Rubik tam giác theo 3 bước, chỉ với 3 công thức ngắn: có hình xoay từng động tác, sơ đồ biến đổi, mẹo đếm chấm và cách giải trong 5 đến 10 giây.",
+  },
+  {
     slug: "giai-rubik-6x6-7x7",
     title: "Cách giải Rubik 6x6, 7x7 và các khối bậc cao hơn cho người mới bắt đầu",
     date: "2026-03-24",
