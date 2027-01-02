@@ -298,6 +298,13 @@
   .cube-flow [data-cube="3d"] { @apply my-0; }
   .cube-flow .cube-3d { @apply size-28; }
   .cube-flow .cube-state > [data-cube="3d"] { @apply xl:size-auto; }
+  /* Square-1 (square1.js): "2d" = sơ đồ hai tầng, .is-half = chỉ một tầng, .cube-map = sơ đồ chạy theo hình 3D */
+  [data-cube="2d"], .cube-map { @apply block w-52 max-w-full shrink-0 text-zinc-700 dark:text-zinc-300; }
+  .cube-flow .cube-state > [data-cube="2d"] { @apply xl:h-auto xl:w-44; }
+  [data-cube="2d"].is-half, .cube-map.is-half { @apply w-28; }
+  .cube-flow .cube-state > [data-cube="2d"].is-half { @apply xl:w-28; }
+  .cube-flow.is-wrap { @apply xl:flex-wrap xl:gap-x-6 xl:gap-y-5; }
+  .cube-3d + .cube-map { @apply -mt-2; }
   .cube-row { @apply flex justify-center gap-1; }
   .cube-row [data-cube] { @apply size-20 xl:size-14; }
   .cube-arrow { @apply flex flex-col items-center text-center text-sm font-medium leading-snug text-brand-700 xl:max-w-24 dark:text-brand-300; }

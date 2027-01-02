@@ -1,0 +1,652 @@
+<!-- Nội dung bài viết: chỉ viết phần thân. h2 = BIG SECTION, h3 = Section. Hình Square-1 do /assets/js/square1.js vẽ bằng SVG từ các thuộc tính data-*, data-size="sq1" ở thẻ bọc = khối Square-1 -->
+<div data-size="sq1">
+<p class="lead">Mới xoay vài cái, khối lập phương đã méo thành một thứ chẳng ai gọi tên được. Đừng hoảng. Chỉ cần một cách nghĩ và 9 công thức, bạn sẽ đưa nó về hình vuông rồi về đủ 6 màu.</p>
+<h3>Mục lục</h3>
+<ol>
+  <li><a href="#lam-quen">Làm quen với Square-1 và các ký hiệu</a></li>
+  <li><a href="#don-manh">Bước 1: Dồn mảnh</a></li>
+  <li><a href="#hinh-vuong">Bước 2: Đưa hai tầng về hình vuông</a></li>
+  <li><a href="#dieu-hai-tang">Bước 3: Đưa mảnh diều về đúng tầng</a></li>
+  <li><a href="#tam-giac-hai-tang">Bước 4: Đưa mảnh tam giác về đúng tầng</a></li>
+  <li><a href="#hoan-vi-dieu">Bước 5: Hoán vị mảnh diều trong từng tầng</a></li>
+  <li><a href="#hoan-vi-tam-giac">Bước 6: Hoán vị mảnh tam giác trong từng tầng</a></li>
+  <li><a href="#tang-giua">Bước 7: Xử lý tầng giữa</a></li>
+  <li><a href="#luot-giai-mau">Xem trọn một lượt giải</a></li>
+  <li><a href="#bang-tra">Bảng tra một trang</a></li>
+  <li><a href="#go-roi">Gỡ rối khi bị kẹt</a></li>
+</ol>
+
+<h2 id="lam-quen">Làm quen với Square-1 và các ký hiệu</h2>
+<p>Square-1 ra đời năm 1990, do hai người Tiệp Khắc là Karel Hršel và Vojtěch Kopský nghĩ ra. Tên đầy đủ của nó là <em>Back to Square One</em>, tức "quay về vạch xuất phát". Xoay thử vài phút, bạn sẽ hiểu vì sao nó mang cái tên đó.</p>
+<blockquote><strong>Khối duy nhất biết biến hình ở đấu trường.</strong> Trong các khối được thi đấu chính thức của Hiệp hội Rubik Thế giới (WCA), Square-1 là khối <strong>duy nhất đổi hình dạng khi xoay</strong>. Khối 7x7 dù xáo nát đến đâu vẫn là khối lập phương. Square-1 thì không.</blockquote>
+<div class="cube-grid is-small is-three">
+  <div class="cube-card">
+    <h4>Đã giải</h4>
+    <p>Một khối lập phương ngay ngắn</p>
+    <div data-cube="3d" data-mask="all" data-label="Khối Square-1 đã giải"></div>
+  </div>
+  <div class="cube-card">
+    <h4>Cắt một nhát</h4>
+    <p>Bắt đầu méo</p>
+    <div data-cube="3d" data-mask="all" data-base="/" data-label="Khối Square-1 sau một nhát cắt"></div>
+  </div>
+  <div class="cube-card">
+    <h4>Xáo vài bước</h4>
+    <p>Hết nhận ra</p>
+    <div data-cube="3d" data-mask="all" data-base="(3,3)/(6,3)/(3,-2)/(-4,-4)/(6,0)/" data-label="Khối Square-1 đã xáo, không còn hình lập phương"></div>
+  </div>
+</div>
+<p>Tính riêng hình dạng, bỏ qua màu sắc, mỗi cặp tầng trên và dưới có <strong>170 kiểu</strong>. Tính cả màu là hơn <strong>552 tỷ</strong> trạng thái. Tin vui: bạn không phải nhớ kiểu nào trong 170 kiểu đó. Bước 1 đưa tất cả về cùng một dạng.</p>
+
+<h3>Chỉ có ba loại mảnh</h3>
+<ul>
+  <li><strong>8 mảnh diều</strong> (mảnh góc): to, hình giống con diều, có 3 màu.</li>
+  <li><strong>8 mảnh tam giác</strong> (mảnh cạnh): nhỏ, hình tam giác, có 2 màu.</li>
+  <li><strong>Tầng giữa</strong>: chỉ gồm 2 nửa, để dành đến bước cuối.</li>
+</ul>
+<div class="cube-large"><div data-cube="3d" data-mask="hinh" data-map data-label="Mảnh diều tô tím, mảnh tam giác tô xám"></div></div>
+<p>Khi chỉ bàn về hình dạng, bài này tô <strong>mảnh diều màu tím</strong>, <strong>tam giác màu xám</strong>. Từ bước 3 trở đi, màu thật xuất hiện, còn ô xám nghĩa là "chưa cần quan tâm". Khối của bạn có bộ màu khác cũng không sao, vì mọi bước chỉ so màu của các mảnh với nhau.</p>
+<blockquote><strong>Con số vàng: 1 diều = 2 tam giác.</strong> Chia mỗi tầng thành 12 nấc như mặt đồng hồ. Tam giác chiếm 1 nấc, diều chiếm 2 nấc. Tầng nào cũng phải đủ 12 nấc.</blockquote>
+
+<h3>Cách đọc sơ đồ hai tầng</h3>
+<p>Dưới nhiều hình 3D có một sơ đồ. Hãy tưởng tượng bạn mở khối ra như mở hộp:</p>
+<ul>
+  <li><strong>Tầng trên:</strong> bạn nhìn từ trên xuống. Mặt trước nằm ở <strong>phía dưới</strong> hình.</li>
+  <li><strong>Tầng dưới:</strong> bạn ngửa khối lên để nhìn đáy. Mặt trước nằm ở <strong>phía trên</strong> hình.</li>
+  <li><strong>Hai vạch ngoài mép</strong> là hai đầu của <strong>đường cắt</strong>. Bên phải luôn là bên phải, ở cả hai tầng.</li>
+</ul>
+
+<h3>Cách cầm: đường cắt lệch trái</h3>
+<p>Nhìn vào mặt trước, bạn thấy một khe dọc chạy suốt ba tầng. Đó là <strong>đường cắt</strong>. Cầm khối sao cho khe này nằm <strong>lệch về bên trái</strong> một chút so với chính giữa, như vạch trong hình:</p>
+<div data-cube="3d" data-mask="all" data-cut data-label="Đường cắt ở mặt trước nằm lệch về bên trái"></div>
+<p>Mọi công thức trong bài đều dùng cách cầm này. Nếu khe của bạn lệch phải, làm <code>(-1,1)</code>, tức gạt cả tầng trên lẫn tầng dưới sang phải một chút cho thẳng hàng lại. Lúc đó tầng giữa trông hơi lệch, cứ kệ nó.</p>
+
+<h3>Ký hiệu: hai con số và một dấu gạch</h3>
+<p>Quên <code>R U R' U'</code> đi. Square-1 có bộ ký hiệu riêng, và nó ngắn đến bất ngờ:</p>
+<ul>
+  <li><strong><code>(x,y)</code></strong>: số đầu là tầng <strong>trên</strong>, số sau là tầng <strong>dưới</strong>. Giá trị là số nấc cần xoay, mỗi nấc 30 độ, tức bề rộng <strong>một mảnh tam giác</strong>.</li>
+  <li><strong>Số dương</strong>: xuôi kim đồng hồ, tính khi bạn <em>nhìn thẳng vào mặt đó</em>. <strong>Số âm</strong>: ngược lại. <strong>Số 0</strong>: tầng đó đứng yên.</li>
+  <li><strong><code>/</code></strong>: một <strong>nhát cắt</strong>. Lật cả nửa phải 180 độ, từ trước lên trên rồi ra sau.</li>
+</ul>
+<p>Nhìn mũi tên, bấm <strong>Xem xoay</strong>, rồi làm theo trên khối của bạn:</p>
+<div class="cube-grid is-small">
+  <div class="cube-card">
+    <h4>(1,0)</h4>
+    <p>Trên: gạt trái 1 nấc</p>
+    <div data-cube="3d" data-mask="all" data-base="(1,0)" data-twist data-label="Tầng trên xoay 1 nấc sang trái"><code>(1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>(-1,0)</h4>
+    <p>Trên: gạt phải 1 nấc</p>
+    <div data-cube="3d" data-mask="all" data-base="(-1,0)" data-twist data-label="Tầng trên xoay 1 nấc sang phải"><code>(-1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>(0,1)</h4>
+    <p>Dưới: gạt phải 1 nấc</p>
+    <div data-cube="3d" data-mask="all" data-base="(0,1)" data-twist data-label="Tầng dưới xoay 1 nấc sang phải"><code>(0,1)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>(0,-1)</h4>
+    <p>Dưới: gạt trái 1 nấc</p>
+    <div data-cube="3d" data-mask="all" data-base="(0,-1)" data-twist data-label="Tầng dưới xoay 1 nấc sang trái"><code>(0,-1)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>(3,0)</h4>
+    <p>Trên: gạt trái một phần tư vòng</p>
+    <div data-cube="3d" data-mask="all" data-base="(3,0)" data-twist data-label="Tầng trên xoay 3 nấc sang trái"><code>(3,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>(0,3)</h4>
+    <p>Dưới: gạt phải một phần tư vòng</p>
+    <div data-cube="3d" data-mask="all" data-base="(0,3)" data-twist data-label="Tầng dưới xoay 3 nấc sang phải"><code>(0,3)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>(3,3)</h4>
+    <p>Cả hai: trên gạt trái, dưới gạt phải</p>
+    <div data-cube="3d" data-mask="all" data-base="(3,3)" data-twist data-label="Tầng trên xoay 3 nấc sang trái, tầng dưới 3 nấc sang phải"><code>(3,3)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>/</h4>
+    <p>Lật nửa phải 180 độ</p>
+    <div data-cube="3d" data-mask="all" data-base="(1,0)/" data-twist data-label="Lật nửa phải 180 độ"><code>/</code></div>
+  </div>
+</div>
+<p><strong>Mẹo nhớ chiều:</strong> nhìn từ phía trước, <strong>số dương thì trên sang trái, dưới sang phải</strong>. Chỉ cần thuộc câu đó, số âm là ngược lại.</p>
+<blockquote><strong>Không cắt được?</strong> Một mảnh diều đang nằm vắt ngang đường cắt. Xoay tầng đó thêm 1 nấc là cắt được. <strong>Đừng bẻ cố</strong>, khối rất dễ hỏng.</blockquote>
+
+<h3>Làm quen với công thức Square-1</h3>
+<p>Công thức trông như một dòng mật mã, nhưng đọc lên lại có nhịp: <em>trên, dưới, chém. Trên, dưới, chém.</em> Bốn thói quen sau giúp bạn nhớ nhanh gấp đôi:</p>
+<ol>
+  <li><strong>Đọc theo cặp.</strong> <code>(3,0) / (-3,0) /</code> đọc là "trên ba, chém, trên trừ ba, chém". Đừng đọc từng ký tự.</li>
+  <li><strong>Đổi số thành hình.</strong> <code>3</code> là một phần tư vòng, <code>6</code> là nửa vòng, <code>1</code> là "nhích một chút".</li>
+  <li><strong>Tìm khúc đi và khúc về.</strong> Rất nhiều công thức là "làm vài bước, rồi làm ngược lại". Nhớ nửa đầu là có nửa sau.</li>
+  <li><strong>Hiểu cái mở đầu <code>(1,0)</code>.</strong> Hai hình dưới là kết quả khi bắt đầu từ khối vuông. Nhìn một lần là nhớ.</li>
+</ol>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4><code>/</code></h4>
+    <p>Cắt ngay: hai tầng <strong>méo</strong>.</p>
+    <div data-cube="3d" data-mask="hinh" data-base="/" data-map data-label="Khối vuông bị cắt ngay nên hai tầng méo"></div>
+  </div>
+  <div class="cube-card">
+    <h4><code>(1,0) /</code></h4>
+    <p>Nhích 1 nấc rồi mới cắt: hai tầng <strong>vẫn vuông</strong>.</p>
+    <div data-cube="3d" data-mask="hinh" data-base="(1,0)/" data-map data-label="Khối vuông nhích tầng trên 1 nấc rồi cắt nên hai tầng vẫn vuông"></div>
+  </div>
+</div>
+<p>Vì thế gần như mọi công thức từ bước 3 đều mở đầu bằng <code>(1,0)</code> và kết thúc bằng <code>(-1,0)</code> hoặc <code>(0,1)</code>. Mở đầu là "nhích ra", kết thúc là "nhích về". Phần cần nhớ chỉ là khúc giữa.</p>
+<p><strong>Bài tập 2 phút:</strong> từ khối đã giải, làm công thức sau <strong>hai lần liền</strong>. Nếu khối trở về nguyên vẹn, bạn đã đọc ký hiệu đúng.</p>
+<div data-cube="3d" data-mask="all" data-map data-label="Bài tập làm quen: làm hai lần thì khối trở về như cũ"><code>(1,0) / (-1,-1) / (0,1) (1,0) / (-1,-1) / (0,1)</code></div>
+
+<h3>Cả hành trình trong một bảng</h3>
+<table>
+  <thead><tr><th>Bước</th><th>Mục tiêu</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Dồn mảnh</strong></td><td>Một tầng có 6 mảnh diều, tầng kia có 2 diều và 8 tam giác.</td></tr>
+    <tr><td><strong>2. Hình vuông</strong></td><td>Hai tầng trở lại hình vuông.</td></tr>
+    <tr><td><strong>3. Diều đúng tầng</strong></td><td>4 diều vàng một tầng, 4 diều trắng một tầng.</td></tr>
+    <tr><td><strong>4. Tam giác đúng tầng</strong></td><td>Mặt trên và mặt đáy mỗi mặt một màu.</td></tr>
+    <tr><td><strong>5. Hoán vị diều</strong></td><td>Các góc đúng chỗ.</td></tr>
+    <tr><td><strong>6. Hoán vị tam giác</strong></td><td>Các cạnh đúng chỗ.</td></tr>
+    <tr><td><strong>7. Tầng giữa</strong></td><td>Nếu tầng giữa lệch thì sửa, rồi xong.</td></tr>
+  </tbody>
+</table>
+<p>Từ bước 2 đến bước 6, mỗi bước có <strong>hai cách</strong>. Cách 1 ít công thức nhất, dành cho lần đầu. Cách 2 nhiều công thức hơn nhưng nhanh hơn. Lần đầu, bạn hãy chỉ đọc Cách 1 và bỏ qua Cách 2.</p>
+
+<h2 id="don-manh">Bước 1: Dồn mảnh</h2>
+<p><strong>Mục tiêu:</strong> dồn <strong>6 mảnh diều</strong> về cùng một tầng. 6 diều là 12 nấc, vừa khít một tầng, xòe ra như bông hoa. Tầng còn lại tự động có đủ <strong>8 tam giác và 2 diều</strong>.</p>
+<div class="cube-large"><div data-cube="3d" data-mask="hinh" data-base="/(-3,-3)/(-2,-1)/(-2,-2)/" data-map data-label="Đích của bước 1: tầng trên có 6 mảnh diều, tầng dưới có 8 tam giác và 2 diều"></div></div>
+<p>Bước này <strong>không có công thức</strong>, chỉ có một cách nghĩ. Nhưng bạn sẽ thấy nó dễ hơn vẻ ngoài.</p>
+
+<h3>Hiểu một nhát cắt</h3>
+<p>Nhát cắt chỉ làm đúng một việc: <strong>đổi chỗ hai nửa phải</strong> của tầng trên và tầng dưới. Nửa trái không hề nhúc nhích. Và khi bay sang tầng kia, mảnh đang ở <strong>phía trước nhảy ra phía sau</strong>, mảnh ở phía sau nhảy ra phía trước.</p>
+<blockquote><strong>Nửa trái là két sắt, nửa phải là chuyến phà.</strong> Mảnh nào muốn giữ thì cất sang trái. Mảnh nào muốn chở đi thì để bên phải.</blockquote>
+
+<h3>Tư duy "3 cộng 3"</h3>
+<p>Một nửa tầng có 6 nấc, chứa vừa khít <strong>3 mảnh diều</strong>. Vậy nếu mỗi tầng đều có 3 mảnh diều <strong>đứng liền nhau</strong>, bạn chỉ còn cách đích <strong>đúng một nhát cắt</strong>:</p>
+<ol>
+  <li><strong>Gom bộ ba thứ nhất:</strong> làm cho một tầng có 3 diều liền nhau.</li>
+  <li><strong>Khóa két:</strong> nếu bộ ba ở tầng dưới thì lật úp khối. Xoay tầng trên cho bộ ba nằm trọn ở <strong>nửa trái</strong>. Từ giờ không xoay tầng trên nữa.</li>
+  <li><strong>Gom bộ ba thứ hai:</strong> chỉ xoay tầng dưới và cắt, cho đến khi tầng dưới cũng có 3 diều liền nhau.</li>
+  <li><strong>Lên phà:</strong> xoay bộ ba của tầng dưới sang <strong>nửa phải</strong> rồi cắt. Hoa nở.</li>
+</ol>
+<p><strong>Cách nối dài một dãy diều:</strong> đặt dãy đang có ở nửa trái, <strong>một đầu chạm đường cắt</strong>. Ở tầng kia, đặt một mảnh diều ở nửa phải, chạm <strong>đầu đường cắt bên kia</strong> (dãy chạm phía trước thì mảnh diều chờ ở phía sau, và ngược lại). Cắt. Hai bên dính vào nhau.</p>
+
+<h3>Ví dụ: ba nhát cắt là xong</h3>
+<p>Khối này không có bộ ba nào, mỗi tầng chỉ có hai cặp đôi. Bấm từng bước và nhìn sơ đồ:</p>
+<div class="cube-grid is-three">
+  <div class="cube-card">
+    <h4>Nhát 1: gom</h4>
+    <p>Cặp diều tầng trên chạm đường cắt phía sau. Cặp diều tầng dưới chờ ở phía trước, bên phải. Cắt, chúng nối thành dãy 4.</p>
+    <div data-cube="3d" data-mask="hinh" data-base="/(-3,-3)/(-2,-1)/(-4,-2)/(0,-2)/(0,-4)/(2,-1)" data-map data-label="Nhát cắt 1: hai cặp diều nối thành dãy bốn"><code>/</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Nhát 2: khóa và gom tiếp</h4>
+    <p><code>(-2,1)</code> cất 3 diều vào nửa trái. Mảnh thứ tư nằm ở phía sau, bên phải. Cắt, nó bay xuống nối với cặp đôi của tầng dưới.</p>
+    <div data-cube="3d" data-mask="hinh" data-base="/(-3,-3)/(-2,-1)/(-4,-2)/(0,-2)/(0,-4)" data-map data-label="Nhát cắt 2: tầng dưới có bộ ba diều"><code>(-2,1) /</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Nhát 3: lên phà</h4>
+    <p><code>(0,4)</code> đưa bộ ba tầng dưới sang nửa phải. Cắt, tầng trên đủ 6 diều.</p>
+    <div data-cube="3d" data-mask="hinh" data-base="/(-3,-3)/(-2,-1)/(-4,-2)/(0,-2)" data-map data-label="Nhát cắt 3: tầng trên đủ sáu mảnh diều"><code>(0,4) /</code></div>
+  </div>
+</div>
+<p><strong>Ba điều giúp bạn không bị lạc:</strong></p>
+<ul>
+  <li><strong>Luôn có đường ra.</strong> Từ bất kỳ hình dạng nào trong 170 kiểu, tối đa 4 nhát cắt là tới đích nếu đi đường ngắn nhất. Còn khi đã khóa được một bộ ba, chỉ xoay tầng dưới cũng tới đích trong tối đa 5 nhát.</li>
+  <li><strong>Đừng ham dãy 5.</strong> Một tầng có 5 diều liền nhau trông như sắp xong, nhưng thường là ngõ cụt. Hãy chia chúng ra thành 3 và 3.</li>
+  <li><strong>Bị quẩn?</strong> Xoay tầng dưới sang một chỗ cắt được khác rồi cắt thử. Két sắt bên trái vẫn an toàn nên bạn không mất gì.</li>
+</ul>
+<p><strong>Khối của bạn đang vuông sẵn hai tầng?</strong> Bỏ qua bước 1 và bước 2, nhảy thẳng tới <a href="#dieu-hai-tang">bước 3</a>.</p>
+<p><strong>Muốn tập riêng bước 2?</strong> Từ khối vuông, làm <code>/ (-3,-3) / (-2,-1) / (-2,-2) /</code> là có ngay một bông hoa 6 diều để luyện.</p>
+
+<h2 id="hinh-vuong">Bước 2: Đưa hai tầng về hình vuông</h2>
+<p>Cầm <strong>tầng 6 diều ở trên</strong>. Nếu nó ở dưới, lật úp cả khối. Giờ ngửa khối lên nhìn tầng dưới: 2 mảnh diều chia 8 tam giác thành hai khe. <strong>Đếm số tam giác ở khe ngắn hơn.</strong> Chỉ có thể là 0, 1, 2, 3 hoặc 4.</p>
+
+<h3>Cách 1: chỉ dùng hai công thức</h3>
+<p>Công thức thứ nhất là cái <strong>thang</strong>: mỗi lần làm, khe ngắn dài thêm 1 tam giác. Công thức thứ hai là cái <strong>cửa</strong>: khi hai khe bằng nhau (4 và 4), nó mở ra hình vuông.</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>Công thức 1: cái thang</h4>
+    <p>Chỉ xoay tầng dưới: <strong>2, 3, trừ 2</strong>. Khe ngắn thêm 1 tam giác.</p>
+    <div data-cube="3d" data-mask="hinh" data-base="/(-3,-3)/(-2,-1)/(-2,-2)/(0,1)/(0,2)/(0,-3)/(0,-2)/(0,4)" data-map data-label="Cái thang: khe ngắn từ 2 lên 3 tam giác"><code>/ (0,2) / (0,3) / (0,-2) /</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Công thức 2: cái cửa</h4>
+    <p>Đọc: <strong>hai hai, hai một, ba ba</strong>. Kết thúc bằng nhát cắt.</p>
+    <div data-cube="3d" data-mask="hinh" data-map data-label="Cái cửa: từ 4 và 4 về hình vuông"><code>/ (2,2) / (2,1) / (3,3) /</code></div>
+  </div>
+</div>
+<p>Sơ đồ biến đổi. Nhãn trên mũi tên là việc cần làm, đi từ hình này sang hình kế tiếp:</p>
+<div class="cube-flow is-wrap">
+  <div class="cube-state"><span data-cube="2d" data-mask="hinh" data-only="b" data-fix="/(0,2)/(0,3)/(0,-2)/(0,-4)/(0,2)/(0,3)/(0,-2)/ /(0,2)/(0,3)/(0,-2)/(0,-4)/(0,2)/(0,3)/(0,-2)/(0,-1)/(2,2)/(2,1)/(3,3)/" data-label="Tầng dưới: hai mảnh diều dính nhau"></span><small>Khe 0</small></div>
+  <span class="cube-arrow"><span>Thang</span></span>
+  <div class="cube-state"><span data-cube="2d" data-mask="hinh" data-only="b" data-fix="/(0,2)/(0,3)/(0,-2)/ /(0,2)/(0,3)/(0,-2)/(0,-4)/(0,2)/(0,3)/(0,-2)/(0,-1)/(2,2)/(2,1)/(3,3)/" data-label="Tầng dưới: khe ngắn có 1 tam giác"></span><small>Khe 1</small></div>
+  <span class="cube-arrow"><span>Thang</span></span>
+  <div class="cube-state"><span data-cube="2d" data-mask="hinh" data-only="b" data-fix="/(0,2)/(0,3)/(0,-2)/(0,-4)/(0,2)/(0,3)/(0,-2)/(0,-1)/(2,2)/(2,1)/(3,3)/" data-label="Tầng dưới: khe ngắn có 2 tam giác"></span><small>Khe 2</small></div>
+  <span class="cube-arrow"><span>Thang</span></span>
+  <div class="cube-state"><span data-cube="2d" data-mask="hinh" data-only="b" data-fix="/(0,2)/(0,3)/(0,-2)/(0,-1)/(2,2)/(2,1)/(3,3)/" data-label="Tầng dưới: khe ngắn có 3 tam giác"></span><small>Khe 3</small></div>
+  <span class="cube-arrow"><span>Thang</span></span>
+  <div class="cube-state"><span data-cube="2d" data-mask="hinh" data-only="b" data-fix="/(2,2)/(2,1)/(3,3)/" data-label="Tầng dưới: hai khe bằng nhau, 4 và 4"></span><small>Khe 4</small></div>
+  <span class="cube-arrow"><span>Cửa</span></span>
+  <div class="cube-state"><span data-cube="2d" data-mask="hinh" data-only="b" data-fix="" data-label="Tầng dưới đã thành hình vuông"></span><small>Vuông!</small></div>
+</div>
+<p><strong>Cách cầm:</strong> trước mỗi lần làm, xoay <strong>tầng dưới</strong> cho giống hệt hình tương ứng ở trên. Có một mẹo để khỏi nhớ 4 hình:</p>
+<ul>
+  <li><strong>Cái thang:</strong> một mảnh diều luôn đứng ở <strong>bên phải</strong>, cách đầu đường cắt phía sau <strong>đúng 1 tam giác</strong>. Gọi nó là <strong>cột mốc</strong>. Khe 0 hoặc 1: mảnh diều kia nằm <strong>phía trước</strong> cột mốc. Khe 2 hoặc 3: mảnh diều kia nằm bên kia đường cắt <strong>phía sau</strong>.</li>
+  <li><strong>Cái cửa:</strong> hai mảnh diều đối xứng nhau. Mảnh bên phải chạm đường cắt <strong>phía trước</strong>, mảnh bên trái chạm đường cắt <strong>phía sau</strong>.</li>
+  <li><strong>Tầng trên:</strong> xoay thế nào cũng được, miễn là cắt được.</li>
+</ul>
+<p>Bạn bắt đầu từ bậc nào cũng được. Khe 3 chỉ cần 1 lần thang rồi mở cửa. Lỡ cầm sai và khe tụt xuống? Không sao, đếm lại rồi leo tiếp.</p>
+
+<h3>Cách 2: năm công thức cho năm dạng</h3>
+<p>Nhìn số tam giác ở khe ngắn, làm thẳng một công thức là ra hình vuông. Cầm tầng dưới đúng như sơ đồ:</p>
+<div class="cube-grid is-three">
+  <div class="cube-card">
+    <h4>Khe 4</h4>
+    <p>Hai khe bằng nhau. Chính là cái cửa của Cách 1.</p>
+    <div data-cube="3d" data-mask="hinh" data-map="b" data-label="Dạng Khe 4"><code>/ (2,2) / (2,1) / (3,3) /</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Khe 0</h4>
+    <p>Hai diều dính nhau, ở phía sau. Khác cái cửa đúng một số: mở đầu bằng 4.</p>
+    <div data-cube="3d" data-mask="hinh" data-map="b" data-label="Dạng Khe 0"><code>/ (4,2) / (2,1) / (3,3) /</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Khe 2</h4>
+    <p>Khe ngắn ở phía sau, mỗi bên 1 tam giác.</p>
+    <div data-cube="3d" data-mask="hinh" data-map="b" data-label="Dạng Khe 2"><code>/ (4,2) / (-4,1) / (3,0) /</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Khe 1</h4>
+    <p>Cả hai diều ở nửa phải, một mảnh chạm đường cắt phía trước.</p>
+    <div data-cube="3d" data-mask="hinh" data-map="b" data-label="Dạng Khe 1"><code>/ (0,-2) / (-2,-3) / (2,-3) / (2,1) / (3,0) /</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Khe 3</h4>
+    <p>Khe ngắn ở bên phải, lùi về sau. Mảnh bên trái chạm đường cắt phía sau.</p>
+    <div data-cube="3d" data-mask="hinh" data-map="b" data-label="Dạng Khe 3"><code>/ (0,-4) / (-2,-1) / (2,-3) / (2,1) / (3,0) /</code></div>
+  </div>
+</div>
+<p><strong>Mẹo nhớ:</strong> khe 0 và khe 4 chung đuôi <code>(2,1) / (3,3) /</code>. Khe 1 và khe 3 chung đuôi <code>(2,-3) / (2,1) / (3,0) /</code>. Vậy thực ra bạn chỉ học hai cái đuôi và vài bước dẫn vào.</p>
+<p><strong>Xong bước 2:</strong> hai tầng đều vuông. Nếu hai tầng vuông mà lệch góc so với nhau, xoay cho khớp, giữ đường cắt ở phía trước lệch trái. <strong>Tầng giữa có thể vẫn méo.</strong> Cứ kệ nó cho đến bước 7.</p>
+
+<h2 id="dieu-hai-tang">Bước 3: Đưa mảnh diều về đúng tầng</h2>
+<p><strong>Mục tiêu:</strong> 4 mảnh diều có mặt vàng nằm cùng một tầng, 4 mảnh diều có mặt trắng nằm tầng kia. Chỉ nhìn <strong>màu ở mặt trên và mặt đáy</strong>, chưa cần để ý màu bên hông và các tam giác.</p>
+<p>Đếm trên mặt trên: màu nào nhiều hơn thì gọi đó là màu của tầng trên. Mảnh diều khác màu là <strong>mảnh lạc</strong>. Số mảnh lạc ở hai tầng luôn bằng nhau. Hòa 2 và 2 thì chọn màu nào cũng được.</p>
+
+<h3>Cách 1: chỉ dùng một công thức</h3>
+<p>Công thức này đổi chỗ <strong>đúng một</strong> mảnh diều của tầng trên với <strong>đúng một</strong> mảnh diều của tầng dưới. Chỉ cắt 2 nhát:</p>
+<div class="cube-large"><div data-cube="3d" data-mask="co" data-map data-label="Mảnh lạc tầng trên ở phía trước bên trái, mảnh lạc tầng dưới ở phía trước bên phải"><code>(1,0) / (-3,0) / (-1,0)</code></div></div>
+<ol>
+  <li>Xoay tầng trên để mảnh lạc nằm ở <strong>phía trước, bên trái</strong>.</li>
+  <li>Xoay tầng dưới để mảnh lạc nằm ở <strong>phía trước, bên phải</strong>.</li>
+  <li>Làm <code>(1,0) / (-3,0) / (-1,0)</code>. Hai mảnh lạc về đúng nhà.</li>
+</ol>
+<p><strong>Mẹo nhớ:</strong> nhích ra, chém, <strong>trừ ba</strong>, chém, nhích về.</p>
+<div class="cube-flow">
+  <div class="cube-state"><span data-cube="2d" data-mask="co" data-fix="(1,0)/(-3,0)/(-1,0)  (1,0)/(-3,0)/(-1,0)" data-label="Mỗi tầng có hai mảnh lạc"></span><small>2 mảnh lạc mỗi tầng</small></div>
+  <span class="cube-arrow"><span>Công thức</span></span>
+  <div class="cube-state"><span data-cube="2d" data-mask="co" data-fix="(1,0)/(-3,0)/(-1,0)" data-label="Mỗi tầng còn một mảnh lạc"></span><small>1 mảnh lạc mỗi tầng</small></div>
+  <span class="cube-arrow"><span>Công thức</span></span>
+  <div class="cube-state"><span data-cube="2d" data-mask="co" data-fix="" data-label="Diều đã đúng tầng"></span><small>Diều đúng tầng</small></div>
+</div>
+<p>Nhiều nhất là 2 lần công thức. Giữa hai lần, xoay từng tầng để đưa mảnh lạc còn lại vào đúng vị trí.</p>
+
+<h3>Cách 2: ba công thức cho ba trường hợp hay gặp</h3>
+<div class="cube-grid is-three">
+  <div class="cube-card">
+    <h4>1. Mỗi tầng 1 mảnh lạc</h4>
+    <p>Trên: trước, trái. Dưới: trước, phải. Hay gặp nhất.</p>
+    <div data-cube="3d" data-mask="co" data-map data-label="Mỗi tầng một mảnh diều lạc"><code>(1,0) / (-3,0) / (-1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>2. Hai mảnh kề, cả hai tầng</h4>
+    <p>Cả hai cặp lạc nằm bên phải. Chỉ một nhát cắt!</p>
+    <div data-cube="3d" data-mask="co" data-map data-label="Hai mảnh lạc kề nhau ở cả hai tầng"><code>(1,0) / (-1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>3. Trên kề, dưới chéo</h4>
+    <p>Trên: cặp lạc ở bên phải. Dưới: một mảnh lạc ở phía trước, bên trái.</p>
+    <div data-cube="3d" data-mask="co" data-map data-label="Tầng trên hai mảnh lạc kề nhau, tầng dưới hai mảnh lạc chéo nhau"><code>(1,0) / (3,0) / (0,3) / (-1,0)</code></div>
+  </div>
+</div>
+<ul>
+  <li><strong>Trên chéo, dưới kề?</strong> Lật úp cả khối là về trường hợp 3. Sau khi lật, đường cắt nhảy sang phải: xoay <code>(-1,1)</code> để đưa nó về bên trái rồi làm như thường.</li>
+  <li><strong>Cả hai tầng đều chéo?</strong> Hiếm gặp, và cũng chỉ 2 nhát: <code>(1,0) / (2,2) / (0,1)</code>. Cầm để tầng trên có mảnh lạc ở phía trước, bên phải, tầng dưới có mảnh lạc ở phía trước, bên trái.</li>
+</ul>
+
+<h2 id="tam-giac-hai-tang">Bước 4: Đưa mảnh tam giác về đúng tầng</h2>
+<p><strong>Mục tiêu:</strong> làm y như bước 3, nhưng cho mảnh tam giác, mà <strong>không phá</strong> các mảnh diều vừa xếp. Tam giác khác màu với 4 mảnh diều cùng tầng là <strong>tam giác lạc</strong>.</p>
+
+<h3>Cách 1: chỉ dùng một công thức</h3>
+<div class="cube-large"><div data-cube="3d" data-mask="eo" data-map data-label="Tam giác lạc tầng trên ở phía trước, tam giác lạc tầng dưới ở bên phải"><code>(1,0) / (2,-1) / (-3,0) / (3,0) / (-2,1) / (-1,0)</code></div></div>
+<ol>
+  <li>Xoay tầng trên để tam giác lạc nằm ở <strong>phía trước</strong>.</li>
+  <li>Xoay tầng dưới để tam giác lạc nằm ở <strong>bên phải</strong>.</li>
+  <li>Làm <code>(1,0) / (2,-1) / (-3,0) / (3,0) / (-2,1) / (-1,0)</code>.</li>
+</ol>
+<p><strong>Mẹo nhớ:</strong> khúc giữa là đi rồi về. Đi: <code>(2,-1) / (-3,0)</code>. Về: <code>(3,0) / (-2,1)</code>, đúng các số đó, đảo thứ tự và đảo dấu.</p>
+<div class="cube-flow">
+  <div class="cube-state"><span data-cube="2d" data-mask="eo" data-fix="(1,0)/(2,-1)/(-3,0)/(3,0)/(-2,1)/(-1,0) (3,3) (1,0)/(2,-1)/(-3,0)/(3,0)/(-2,1)/(-1,0)" data-label="Mỗi tầng có hai tam giác lạc"></span><small>2 tam giác lạc mỗi tầng</small></div>
+  <span class="cube-arrow"><span>Công thức, rồi <code>(3,3)</code></span></span>
+  <div class="cube-state"><span data-cube="2d" data-mask="eo" data-fix="(1,0)/(2,-1)/(-3,0)/(3,0)/(-2,1)/(-1,0)" data-label="Mỗi tầng còn một tam giác lạc"></span><small>1 tam giác lạc mỗi tầng</small></div>
+  <span class="cube-arrow"><span>Công thức</span></span>
+  <div class="cube-state"><span data-cube="2d" data-mask="eo" data-fix="" data-label="Mặt trên vàng, mặt đáy trắng"></span><small>Hai mặt cùng màu</small></div>
+</div>
+<p>Mỗi lần công thức sửa đúng một cặp, nên nhiều nhất là 4 lần.</p>
+
+<h3>Cách 2: ba công thức cho ba trường hợp hay gặp</h3>
+<div class="cube-grid is-three">
+  <div class="cube-card">
+    <h4>1. Mỗi tầng 1 tam giác lạc</h4>
+    <p>Trên: phía trước. Dưới: bên phải.</p>
+    <div data-cube="3d" data-mask="eo" data-map data-label="Mỗi tầng một tam giác lạc"><code>(1,0) / (2,-1) / (-3,0) / (3,0) / (-2,1) / (-1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>2. Hai tam giác kề, cả hai tầng</h4>
+    <p>Trên: trước và trái. Dưới: trước và phải.</p>
+    <div data-cube="3d" data-mask="eo" data-map data-label="Hai tam giác lạc kề nhau ở cả hai tầng"><code>(1,0) / (3,0) / (-1,-1) / (-3,0) / (0,1)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>3. Trên kề, dưới đối diện</h4>
+    <p>Trên: trước và phải. Dưới: trước và sau.</p>
+    <div data-cube="3d" data-mask="eo" data-map data-label="Tầng trên hai tam giác lạc kề nhau, tầng dưới hai tam giác lạc đối diện"><code>(1,0) / (2,-1) / (-2,1) / (2,-1) / (-3,0) / (0,1)</code></div>
+  </div>
+</div>
+<ul>
+  <li><strong>Trên đối diện, dưới kề?</strong> Lật úp khối, xoay <code>(-1,1)</code> để đường cắt về bên trái, rồi làm trường hợp 3.</li>
+  <li><strong>Cả hai tầng đều đối diện?</strong> Hiếm nhưng ngắn: <code>(1,0) / (-1,-1) / (0,1)</code>, tam giác lạc ở phía trước và phía sau trên cả hai tầng. Đây chính là bài tập 2 phút ở đầu bài.</li>
+  <li><strong>Mỗi tầng lạc 3 hoặc 4 tam giác?</strong> Dùng Cách 1 vài lần để giảm xuống.</li>
+</ul>
+<blockquote><strong>Chúc mừng!</strong> Xong bước 4, <strong>mặt trên và mặt đáy đã giải xong, mỗi mặt một màu</strong>. Từ đây chỉ còn đổi chỗ các mảnh trong tầng cho khớp màu bên hông.</blockquote>
+
+<h2 id="hoan-vi-dieu">Bước 5: Hoán vị mảnh diều trong từng tầng</h2>
+<p><strong>Mục tiêu:</strong> 4 mảnh diều của mỗi tầng đứng đúng thứ tự. Nhìn <strong>màu bên hông</strong>, bỏ qua tam giác.</p>
+<p><strong>Dấu hiệu nhận biết: đèn pha.</strong> Ở mỗi mặt bên, so màu của hai mảnh diều ở hai đầu. Cùng màu là mặt đó có <strong>đèn pha</strong>. Xét riêng từng tầng:</p>
+<ul>
+  <li><strong>4 mặt có đèn pha:</strong> tầng này đã đúng.</li>
+  <li><strong>1 mặt có đèn pha:</strong> <strong>lệch kề</strong>, hai mảnh diều kề nhau cần đổi chỗ.</li>
+  <li><strong>Không mặt nào có:</strong> <strong>lệch chéo</strong>, hai mảnh diều chéo nhau cần đổi chỗ.</li>
+</ul>
+
+<h3>Cách 1: chỉ dùng một công thức</h3>
+<p>Cầm <strong>đèn pha ở bên trái</strong>. Công thức đổi chỗ hai mảnh diều bên phải. Tầng nào lệch thì làm bản của tầng đó:</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>Sửa tầng trên</h4>
+    <p>Đèn pha của tầng trên ở bên trái.</p>
+    <div data-cube="3d" data-mask="cp" data-base="(0,3)" data-map data-arrows="c" data-label="Hai mảnh diều bên phải tầng trên đổi chỗ cho nhau"><code>(1,0) / (3,0) / (-3,0) / (-3,3) / (-3,0) / (3,0) / (-1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Sửa tầng dưới</h4>
+    <p>Đèn pha của tầng dưới ở bên trái. Cùng công thức, <strong>đổi chỗ hai số</strong> ở khúc giữa.</p>
+    <div data-cube="3d" data-mask="cp" data-base="(3,0)" data-map data-arrows="c" data-label="Hai mảnh diều bên phải tầng dưới đổi chỗ cho nhau"><code>(1,0) / (0,3) / (0,-3) / (3,-3) / (0,-3) / (0,3) / (-1,0)</code></div>
+  </div>
+</div>
+<p><strong>Mẹo nhớ:</strong> khúc giữa của tầng trên chỉ toàn số 3: <em>ba, trừ ba, <strong>cả hai</strong>, trừ ba, ba</em>. Cặp "cả hai" ở chính giữa là <code>(-3,3)</code>.</p>
+<blockquote><strong>Quy tắc đổi tầng.</strong> Muốn một công thức tác động lên tầng dưới thay vì tầng trên: <strong>giữ nguyên cặp mở đầu và cặp kết thúc, đổi chỗ hai số ở mọi cặp giữa</strong>. Quy tắc này dùng được cho mọi công thức mở đầu bằng <code>(1,0)</code> và kết thúc bằng <code>(-1,0)</code> hoặc <code>(0,1)</code>. Khi đó, sơ đồ tầng dưới sẽ giống hệt sơ đồ tầng trên của công thức gốc.</blockquote>
+<p>Gặp <strong>lệch chéo</strong>, bạn vẫn dùng công thức đó, chỉ là hai lần:</p>
+<div class="cube-flow">
+  <div class="cube-state"><span data-cube="2d" data-mask="cp" data-only="t" data-fix="(1,0)/(3,0)/(-3,0)/(-3,3)/(-3,0)/(3,0)/(-1,0) (6,0) (1,0)/(3,0)/(-3,0)/(-3,3)/(-3,0)/(3,0)/(-1,0)" data-label="Tầng trên lệch chéo, không có đèn pha"></span><small>Lệch chéo, cầm thế nào cũng được</small></div>
+  <span class="cube-arrow"><span>Công thức, rồi <code>(6,0)</code> để đèn pha sang trái</span></span>
+  <div class="cube-state"><span data-cube="2d" data-mask="cp" data-only="t" data-base="(0,3)" data-fix="(1,0)/(3,0)/(-3,0)/(-3,3)/(-3,0)/(3,0)/(-1,0)" data-label="Tầng trên lệch kề, đèn pha bên trái"></span><small>Lệch kề, đèn pha bên trái</small></div>
+  <span class="cube-arrow"><span>Công thức</span></span>
+  <div class="cube-state"><span data-cube="2d" data-mask="cp" data-only="t" data-fix="" data-label="Mảnh diều tầng trên đã đúng"></span><small>Diều đúng chỗ</small></div>
+</div>
+
+<h3>Cách 2: bốn công thức cho bốn trường hợp</h3>
+<p>Hai công thức sửa <strong>một tầng</strong>:</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>1. Lệch kề / đúng</h4>
+    <p>Tầng trên lệch kề, tầng dưới đã đúng. Đèn pha ở bên trái.</p>
+    <div data-cube="3d" data-mask="cp" data-base="(0,3)" data-map data-arrows="c" data-label="Tầng trên lệch kề, tầng dưới đúng"><code>(1,0) / (3,0) / (-3,0) / (-3,3) / (-3,0) / (3,0) / (-1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>2. Lệch chéo / đúng</h4>
+    <p>Tầng trên lệch chéo, tầng dưới đã đúng. Cầm thế nào cũng được.</p>
+    <div data-cube="3d" data-mask="cp" data-base="(3,3)" data-map data-arrows="c" data-label="Tầng trên lệch chéo, tầng dưới đúng"><code>(1,0) / (2,2) / (-3,0) / (-2,-2) / (3,0) / (2,2) / (0,1)</code></div>
+  </div>
+</div>
+<p>Hai công thức sửa <strong>cả hai tầng cùng lúc</strong>, và còn ngắn hơn:</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>3. Lệch kề / lệch kề</h4>
+    <p>Hay gặp nhất. Đèn pha của <strong>cả hai tầng</strong> ở phía trước.</p>
+    <div data-cube="3d" data-mask="cp" data-base="(6,6)" data-map data-arrows="c" data-label="Cả hai tầng lệch kề"><code>(1,0) / (3,0) / (3,3) / (3,0) / (-1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>4. Lệch kề / lệch chéo</h4>
+    <p>Tầng trên có đèn pha ở bên trái. Tầng dưới cầm thế nào cũng được.</p>
+    <div data-cube="3d" data-mask="cp" data-map data-arrows="c" data-label="Tầng trên lệch kề, tầng dưới lệch chéo"><code>(1,0) / (0,-3) / (0,3) / (0,-3) / (0,3) / (-1,0)</code></div>
+  </div>
+</div>
+<ul>
+  <li><strong>Trường hợp 3</strong> đáng học đầu tiên: trung bình cứ 9 lần giải thì gặp 4 lần, mà khúc giữa chỉ là <em>ba, cả hai ba, ba</em>.</li>
+  <li><strong>Hình của bạn bị ngược tầng?</strong> Ví dụ tầng trên lệch chéo, tầng dưới lệch kề. Dùng quy tắc đổi tầng ở trên.</li>
+  <li><strong>Cả hai tầng lệch chéo?</strong> Rất hiếm, chỉ 1 trong 36 lần: <code>(1,0) / (3,-3) / (-3,3) / (-1,0)</code>, cầm thế nào cũng được.</li>
+</ul>
+
+<h2 id="hoan-vi-tam-giac">Bước 6: Hoán vị mảnh tam giác trong từng tầng</h2>
+<p><strong>Mục tiêu:</strong> mỗi tam giác khớp màu với hai mảnh diều đứng hai bên nó. Xét riêng từng tầng, đếm số <strong>tam giác đúng</strong>. Kết quả chỉ có thể là 0, 1, 2 hoặc 4.</p>
+
+<h3>Cách 1: chỉ dùng hai công thức</h3>
+<p><strong>Công thức Ub:</strong> một tam giác đứng yên, ba tam giác còn lại chạy vòng <strong>xuôi kim đồng hồ</strong>. Cầm tam giác đúng ở phía trước.</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>Ub, tầng trên</h4>
+    <p>Tam giác đúng của tầng trên ở <strong>phía trước</strong>.</p>
+    <div data-cube="3d" data-mask="ep" data-map data-arrows="e" data-label="Ub: ba tam giác tầng trên chạy vòng"><code>/ (3,0) / (1,0) / (0,-3) / (-1,0) / (-3,0) / (1,0) / (0,3) / (-1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Ub, tầng dưới</h4>
+    <p>Tam giác đúng của tầng dưới ở <strong>phía sau</strong>.</p>
+    <div data-cube="3d" data-mask="ep" data-map data-arrows="e" data-label="Ub cho tầng dưới"><code>(1,-1) / (0,3) / (0,1) / (-3,0) / (0,-1) / (0,-3) / (0,1) / (3,0) / (-1,0)</code></div>
+  </div>
+</div>
+<p><strong>Mẹo nhớ bản tầng trên:</strong> đọc hai nửa. Nửa đầu: <code>(3,0) / (1,0) / (0,-3) / (-1,0)</code>. Nửa sau: y hệt, chỉ <strong>đảo dấu các số 3</strong>. Giữa chừng khối sẽ méo đi, hoàn toàn bình thường, làm hết là vuông lại.</p>
+<div class="cube-flow">
+  <div class="cube-state"><span data-cube="2d" data-mask="ep" data-only="t" data-fix="/(3,0)/(1,0)/(0,-3)/(-1,0)/(-3,0)/(1,0)/(0,3)/(-1,0) (3,0) /(3,0)/(1,0)/(0,-3)/(-1,0)/(-3,0)/(1,0)/(0,3)/(-1,0)" data-arrows="e" data-label="Không tam giác nào đúng"></span><small>0 đúng, cầm thế nào cũng được</small></div>
+  <span class="cube-arrow"><span>Ub, rồi <code>(3,0)</code></span></span>
+  <div class="cube-state"><span data-cube="2d" data-mask="ep" data-only="t" data-fix="/(3,0)/(1,0)/(0,-3)/(-1,0)/(-3,0)/(1,0)/(0,3)/(-1,0)" data-arrows="e" data-label="Một tam giác đúng, ở phía trước"></span><small>1 đúng, để ở phía trước</small></div>
+  <span class="cube-arrow"><span>Ub</span></span>
+  <div class="cube-state"><span data-cube="2d" data-mask="ep" data-only="t" data-fix="" data-label="Tầng trên hoàn thành"></span><small>Xong</small></div>
+</div>
+<p>Mũi tên trong sơ đồ của bạn chạy ngược chiều? Cứ làm Ub <strong>hai lần</strong>, giữ nguyên cách cầm.</p>
+
+<p><strong>Công thức Parity (Adj/Solved):</strong> đổi chỗ <strong>đúng hai</strong> tam giác kề nhau. Dùng khi một tầng có <strong>đúng 2 tam giác đúng</strong>, thứ mà Ub không bao giờ giải nổi.</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>Parity, tầng trên</h4>
+    <p>Hai tam giác sai ở <strong>phía trước và bên phải</strong>.</p>
+    <div data-cube="3d" data-mask="ep" data-map data-arrows="e" data-label="Parity: tam giác phía trước và bên phải tầng trên đổi chỗ"><code>/ (-3,0) / (0,3) / (0,-3) / (0,3) / (2,0) / (0,2) / (-2,0) / (4,0) / (0,-2) / (0,2) / (-1,4) / (0,-3) / (0,3)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Parity, tầng dưới</h4>
+    <p>Hai tam giác sai ở <strong>phía sau và bên phải</strong>.</p>
+    <div data-cube="3d" data-mask="ep" data-map data-arrows="e" data-label="Parity cho tầng dưới"><code>(1,-1) / (0,-3) / (3,0) / (-3,0) / (3,0) / (0,2) / (2,0) / (0,-2) / (0,4) / (-2,0) / (2,0) / (4,-1) / (-3,0) / (2,1)</code></div>
+  </div>
+</div>
+<p>Nó dài, 13 nhát cắt, nhưng chia khúc ra thì dễ thở hơn. Đây là bản tầng trên:</p>
+<ol>
+  <li><code>/ (-3,0) / (0,3) / (0,-3) / (0,3) /</code>: bốn cặp toàn số 3.</li>
+  <li><code>(2,0) / (0,2) / (-2,0) /</code>: trên hai, dưới hai, trên trừ hai.</li>
+  <li><code>(4,0) /</code>: số 4 đứng một mình, chính giữa công thức.</li>
+  <li><code>(0,-2) / (0,2) / (-1,4) /</code>: dưới trừ hai, dưới hai, rồi cặp lạ nhất bài.</li>
+  <li><code>(0,-3) / (0,3)</code>: về đích.</li>
+</ol>
+<blockquote><strong>Không cần thuộc Parity ngay.</strong> Cứ chép nó ra giấy và đặt cạnh khối. Trung bình mỗi lượt giải theo Cách 1 bạn gặp nó một lần, nên sẽ thuộc dần lúc nào không hay.</blockquote>
+<div class="cube-flow">
+  <div class="cube-state"><span data-cube="2d" data-mask="ep" data-only="t" data-fix="/(-3,0)/(0,3)/(0,-3)/(0,3)/(2,0)/(0,2)/(-2,0)/(4,0)/(0,-2)/(0,2)/(-1,4)/(0,-3)/(0,3) (6,0) /(3,0)/(1,0)/(0,-3)/(-1,0)/(-3,0)/(1,0)/(0,3)/(-1,0)" data-arrows="e" data-label="Hai tam giác đối diện sai chỗ"></span><small>2 đúng, hai mảnh sai đối diện nhau</small></div>
+  <span class="cube-arrow"><span>Parity, rồi <code>(6,0)</code></span></span>
+  <div class="cube-state"><span data-cube="2d" data-mask="ep" data-only="t" data-fix="/(3,0)/(1,0)/(0,-3)/(-1,0)/(-3,0)/(1,0)/(0,3)/(-1,0)" data-arrows="e" data-label="Một tam giác đúng, ở phía trước"></span><small>1 đúng</small></div>
+  <span class="cube-arrow"><span>Ub</span></span>
+  <div class="cube-state"><span data-cube="2d" data-mask="ep" data-only="t" data-fix="" data-label="Tầng trên hoàn thành"></span><small>Xong</small></div>
+</div>
+<p><strong>Chỉ cần nhớ bảng này.</strong> Làm xong một công thức thì đếm lại từ đầu:</p>
+<table>
+  <thead><tr><th>Số tam giác đúng trong tầng</th><th>Việc cần làm</th></tr></thead>
+  <tbody>
+    <tr><td><strong>4</strong></td><td>Tầng này xong. Sang tầng kia.</td></tr>
+    <tr><td><strong>2</strong></td><td>Làm Parity. Hai mảnh sai kề nhau thì cầm đúng như hình. Hai mảnh sai đối diện nhau thì cầm thế nào cũng được.</td></tr>
+    <tr><td><strong>1</strong></td><td>Làm Ub một hoặc hai lần, giữ nguyên cách cầm.</td></tr>
+    <tr><td><strong>0</strong></td><td>Làm Ub một lần rồi đếm lại. Nếu vẫn là 0 thì làm Parity một lần rồi đếm lại.</td></tr>
+  </tbody>
+</table>
+<p>Theo bảng này, mỗi tầng tốn nhiều nhất 4 lần công thức.</p>
+
+<h3>Cách 2: tám công thức cho tám trường hợp</h3>
+<p><strong>Bốn công thức cho một tầng</strong>, tầng kia giữ nguyên:</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>1. Ub</h4>
+    <p>Ba tam giác chạy xuôi kim đồng hồ. Tam giác đúng ở phía trước.</p>
+    <div data-cube="3d" data-mask="ep" data-map data-arrows="e" data-label="Ub tầng trên"><code>/ (3,0) / (1,0) / (0,-3) / (-1,0) / (-3,0) / (1,0) / (0,3) / (-1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>2. Ua</h4>
+    <p>Ba tam giác chạy ngược kim đồng hồ. Tam giác đúng ở phía trước.</p>
+    <div data-cube="3d" data-mask="ep" data-map data-arrows="e" data-label="Ua tầng trên"><code>(1,0) / (0,-3) / (-1,0) / (3,0) / (1,0) / (0,3) / (-1,0) / (-3,0) /</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>3. H</h4>
+    <p>Hai cặp <strong>đối diện</strong> đổi chỗ. Cầm thế nào cũng được.</p>
+    <div data-cube="3d" data-mask="ep" data-base="(3,0)" data-map data-arrows="e" data-label="H tầng trên: hai cặp đối diện đổi chỗ"><code>(1,0) / (5,-1) / (-5,1) / (3,0) / (5,-1) / (-5,1) / (-1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>4. Z</h4>
+    <p>Hai cặp <strong>kề nhau</strong> đổi chỗ: trước với trái, sau với phải.</p>
+    <div data-cube="3d" data-mask="ep" data-map data-arrows="e" data-label="Z tầng trên: hai cặp kề nhau đổi chỗ"><code>(1,0) / (-1,-1) / (-3,0) / (1,1) / (3,0) / (-1,-1) / (0,1)</code></div>
+  </div>
+</div>
+<p><strong>Bốn công thức cho cả hai tầng cùng lúc:</strong></p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>5. Đối diện / đối diện</h4>
+    <p>Mỗi tầng chỉ có cặp trước và sau đổi chỗ. Ngắn nhất: 3 nhát cắt.</p>
+    <div data-cube="3d" data-mask="ep" data-base="(6,0)" data-map data-arrows="e" data-label="Hai tầng, mỗi tầng một cặp đối diện đổi chỗ"><code>(1,0) / (5,-1) / (-5,1) / (-1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>6. Kề / kề</h4>
+    <p>Trên: trái và sau đổi chỗ. Dưới: phải và sau đổi chỗ. 4 nhát cắt.</p>
+    <div data-cube="3d" data-mask="ep" data-map data-arrows="e" data-label="Hai tầng, mỗi tầng một cặp kề nhau đổi chỗ"><code>(1,0) / (3,0) / (-1,-1) / (-2,1) / (-1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>7. U / U, kiểu 1</h4>
+    <p>Trên: tam giác đúng ở bên phải. Dưới: ở bên trái. Trong sơ đồ, hai vòng mũi tên chạy <strong>cùng chiều</strong>.</p>
+    <div data-cube="3d" data-mask="ep" data-base="(6,0)" data-map data-arrows="e" data-label="Hai tầng, mỗi tầng ba tam giác chạy vòng, kiểu 1"><code>(1,0) / (3,0) / (-1,-1) / (3,0) / (-5,1) / (-1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>8. U / U, kiểu 2</h4>
+    <p>Trên: tam giác đúng ở bên phải. Dưới: ở phía sau. Trong sơ đồ, hai vòng mũi tên chạy <strong>ngược chiều nhau</strong>.</p>
+    <div data-cube="3d" data-mask="ep" data-base="(6,3)" data-map data-arrows="e" data-label="Hai tầng, mỗi tầng ba tam giác chạy vòng, kiểu 2"><code>(0,-1) / (-2,1) / (-1,-1) / (3,0) / (0,3) / (-5,1) / (5,-1) / (0,1)</code></div>
+  </div>
+</div>
+<ul>
+  <li><strong>Trường hợp 5 và 6</strong> cứu bạn khỏi Parity: cả hai tầng đều có 2 tam giác đúng, nhìn tưởng phải làm hai lần Parity, hóa ra chỉ cần 3 hoặc 4 nhát cắt.</li>
+  <li><strong>Trường hợp 7 và 8 mà cả hai vòng mũi tên đều ngược với hình?</strong> Cầm y như hình, làm công thức, xoay hai tầng về lại đúng cách cầm đó rồi làm thêm lần nữa.</li>
+  <li><strong>Gặp kiểu khác?</strong> Quay lại bảng của Cách 1, nó xử lý được mọi trường hợp.</li>
+</ul>
+
+<h2 id="tang-giua">Bước 7: Xử lý tầng giữa</h2>
+<p>Hai tầng trên và dưới đã đẹp, mà khối vẫn chưa xong? Thủ phạm là <strong>tầng giữa</strong>. Nó chỉ có hai nửa, nên chỉ có hai trường hợp.</p>
+<p><strong>Trước hết</strong>, xoay hai tầng cho thẳng hàng với tầng giữa và khớp màu ở mặt trước. Rất có thể chỉ thế là xong. Nếu chưa, tra tiếp:</p>
+<div class="cube-grid">
+  <div class="cube-card">
+    <h4>Trường hợp 1: tầng giữa bị méo</h4>
+    <p><strong>Một nửa</strong> của tầng giữa bị ngược, nên nó thò ra khỏi khối.</p>
+    <div data-cube="3d" data-mask="all" data-label="Tầng giữa bị méo, nửa phải thò ra ngoài"><code>/ (6,0) / (6,0) / (6,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Trường hợp 2: tầng giữa vuông nhưng ngược màu</h4>
+    <p><strong>Cả hai nửa</strong> bị ngược. Mặt trước và mặt sau khớp, nhưng <strong>bên trái và bên phải đổi màu cho nhau</strong>.</p>
+    <div data-cube="3d" data-mask="all" data-label="Tầng giữa vuông nhưng màu bên trái và bên phải bị đổi cho nhau"><code>/ (6,6) / (-1,1)</code></div>
+  </div>
+</div>
+<ul>
+  <li><strong>Trường hợp 1:</strong> <code>/ (6,0) / (6,0) / (6,0)</code>, tức "chém, nửa vòng, chém, nửa vòng, chém, nửa vòng". Hai tầng kia trở về y như cũ, chỉ có tầng giữa được sửa. Trung bình cứ 2 lần giải thì gặp 1 lần.</li>
+  <li><strong>Trường hợp 2:</strong> <code>/ (6,6) / (-1,1)</code>. Chỉ 2 nhát cắt. Tầng trên và tầng dưới đổi chỗ cho nhau, nhờ đó mọi màu khớp lại. Cặp cuối chỉ để ba tầng thẳng hàng: nếu lúc bắt đầu đường cắt ở mặt trước lệch phải thì đổi cặp cuối thành <code>(1,-1)</code>.</li>
+  <li><strong>Sửa trường hợp 1 xong lại ra trường hợp 2?</strong> Bình thường. Làm tiếp công thức 2 là hết.</li>
+</ul>
+<p>Cuối cùng, xoay từng tầng cho khớp màu. <strong>Khối Square-1 của bạn đã hoàn thành.</strong> Bạn vừa thuần phục khối rubik duy nhất biết biến hình ở đấu trường.</p>
+
+<h2 id="luot-giai-mau">Xem trọn một lượt giải</h2>
+<p>Cầm khối đã giải, <strong>vàng ở trên, xanh lá ở trước</strong>, đường cắt lệch trái. Xáo bằng:</p>
+<p><code>(3,3) / (6,3) / (3,-2) / (-4,-4) / (6,0) /</code></p>
+<p>Rồi giải theo từng thẻ, chỉ dùng <strong>Cách 1</strong>. Cặp số đầu tiên của mỗi thẻ thường đã gộp luôn bước xoay chuẩn bị:</p>
+<div class="cube-grid is-three">
+  <div class="cube-card">
+    <h4>Bước 1: dồn mảnh</h4>
+    <p>3 nhát cắt, tầng trên đủ 6 diều.</p>
+    <div data-cube="3d" data-mask="all" data-base="(-2,6)/(0,-3)/(-1,0)/(3,0)/(1,0)/(0,3)/(-1,0)/(-3,0)/(4,0)/(-3,0)/(3,0)/(3,-3)/(3,0)/(-3,0)/(6,0)/(2,-1)/(-3,0)/(3,0)/(-2,1)/(6,-3)/(2,-1)/(-3,0)/(3,0)/(-2,1)//(3,0)/(-1,-3)/(-3,-3)/(-2,-1)/(-2,-2)/(0,1)/(0,2)/(0,-3)/(0,-2)/(0,4)/(0,2)/(0,-3)/(0,-2)/(0,-6)" data-map data-label="Bước 1: dồn mảnh"><code>(-2,-5) / (0,-4) / (-2,-4) /</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Bước 2: cái thang</h4>
+    <p>Khe 2 lên khe 3.</p>
+    <div data-cube="3d" data-mask="all" data-base="(-2,6)/(0,-3)/(-1,0)/(3,0)/(1,0)/(0,3)/(-1,0)/(-3,0)/(4,0)/(-3,0)/(3,0)/(3,-3)/(3,0)/(-3,0)/(6,0)/(2,-1)/(-3,0)/(3,0)/(-2,1)/(6,-3)/(2,-1)/(-3,0)/(3,0)/(-2,1)//(3,0)/(-1,-3)/(-3,-3)/(-2,-1)/(-2,-2)/(0,1)/(0,2)/(0,-3)/(0,-2)/(0,4)" data-map data-label="Bước 2: cái thang"><code>(0,6) / (0,2) / (0,3) / (0,-2) /</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Bước 2: cái thang</h4>
+    <p>Khe 3 lên khe 4.</p>
+    <div data-cube="3d" data-mask="all" data-base="(-2,6)/(0,-3)/(-1,0)/(3,0)/(1,0)/(0,3)/(-1,0)/(-3,0)/(4,0)/(-3,0)/(3,0)/(3,-3)/(3,0)/(-3,0)/(6,0)/(2,-1)/(-3,0)/(3,0)/(-2,1)/(6,-3)/(2,-1)/(-3,0)/(3,0)/(-2,1)//(3,0)/(-1,-3)/(-3,-3)/(-2,-1)/(-2,-2)/(0,1)" data-map data-label="Bước 2: cái thang"><code>(0,-4) / (0,2) / (0,3) / (0,-2) /</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Bước 2: cái cửa</h4>
+    <p>Hai tầng vuông trở lại.</p>
+    <div data-cube="3d" data-mask="all" data-base="(-2,6)/(0,-3)/(-1,0)/(3,0)/(1,0)/(0,3)/(-1,0)/(-3,0)/(4,0)/(-3,0)/(3,0)/(3,-3)/(3,0)/(-3,0)/(6,0)/(2,-1)/(-3,0)/(3,0)/(-2,1)/(6,-3)/(2,-1)/(-3,0)/(3,0)/(-2,1)//(3,0)/(-1,-3)" data-map data-label="Bước 2: cái cửa"><code>(0,-1) / (2,2) / (2,1) / (3,3) /</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Bước 3: diều</h4>
+    <p>Mỗi tầng một mảnh lạc, làm một lần.</p>
+    <div data-cube="3d" data-mask="all" data-base="(-2,6)/(0,-3)/(-1,0)/(3,0)/(1,0)/(0,3)/(-1,0)/(-3,0)/(4,0)/(-3,0)/(3,0)/(3,-3)/(3,0)/(-3,0)/(6,0)/(2,-1)/(-3,0)/(3,0)/(-2,1)/(6,-3)/(2,-1)/(-3,0)/(3,0)/(-2,1)/(-1,0)" data-map data-label="Bước 3: diều"><code>(1,3) / (-3,0) / (-1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Bước 4: tam giác</h4>
+    <p>Mỗi tầng hai tam giác lạc. Lần thứ nhất.</p>
+    <div data-cube="3d" data-mask="all" data-base="(-2,6)/(0,-3)/(-1,0)/(3,0)/(1,0)/(0,3)/(-1,0)/(-3,0)/(4,0)/(-3,0)/(3,0)/(3,-3)/(3,0)/(-3,0)/(6,0)/(2,-1)/(-3,0)/(3,0)/(-2,1)/(5,-3)" data-map data-label="Bước 4: tam giác"><code>(1,0) / (2,-1) / (-3,0) / (3,0) / (-2,1) / (-1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Bước 4: tam giác</h4>
+    <p>Lần thứ hai. Mặt trên và đáy xong.</p>
+    <div data-cube="3d" data-mask="all" data-base="(-2,6)/(0,-3)/(-1,0)/(3,0)/(1,0)/(0,3)/(-1,0)/(-3,0)/(4,0)/(-3,0)/(3,0)/(3,-3)/(3,0)/(-3,0)/(5,0)" data-map data-label="Bước 4: tam giác"><code>(-5,3) / (2,-1) / (-3,0) / (3,0) / (-2,1) / (-1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Bước 5: hoán vị diều</h4>
+    <p>Tầng trên lệch kề, đèn pha đưa sang trái.</p>
+    <div data-cube="3d" data-mask="all" data-base="(-2,6)/(0,-3)/(-1,0)/(3,0)/(1,0)/(0,3)/(-1,0)/(-3,0)/(3,0)" data-map data-label="Bước 5: hoán vị diều"><code>(-5,0) / (3,0) / (-3,0) / (-3,3) / (-3,0) / (3,0) / (-1,0)</code></div>
+  </div>
+  <div class="cube-card">
+    <h4>Bước 6: Ub</h4>
+    <p>Một lần Ub, rồi xoay hai tầng cho khớp. Tầng giữa vuông sẵn nên xong luôn!</p>
+    <div data-cube="3d" data-mask="all" data-map data-label="Bước 6: Ub"><code>(-3,0) / (3,0) / (1,0) / (0,-3) / (-1,0) / (-3,0) / (1,0) / (0,3) / (2,6)</code></div>
+  </div>
+</div>
+
+<h2 id="bang-tra">Bảng tra một trang</h2>
+<p>Đây là toàn bộ Cách 1. Bạn có thể chụp màn hình bảng này và để cạnh khối Square-1 khi tập.</p>
+<table class="cmd-table">
+  <thead><tr><th>Việc cần làm</th><th>Công thức và cách cầm</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Dồn mảnh</strong></td><td>Gom 3 diều liền nhau ở mỗi tầng. Trên để bên trái, dưới để bên phải, cắt.</td></tr>
+    <tr><td><strong>2a. Cái thang</strong></td><td><code>/ (0,2) / (0,3) / (0,-2) /</code><br>6 diều ở trên. Cột mốc ở bên phải, cách đường cắt phía sau 1 tam giác. Lặp đến khi hai khe là 4 và 4.</td></tr>
+    <tr><td><strong>2b. Cái cửa</strong></td><td><code>/ (2,2) / (2,1) / (3,3) /</code><br>Diều bên phải chạm đường cắt phía trước, diều bên trái chạm đường cắt phía sau.</td></tr>
+    <tr><td><strong>3. Diều đúng tầng</strong></td><td><code>(1,0) / (-3,0) / (-1,0)</code><br>Mảnh lạc: trên ở trước trái, dưới ở trước phải.</td></tr>
+    <tr><td><strong>4. Tam giác đúng tầng</strong></td><td><code>(1,0) / (2,-1) / (-3,0) / (3,0) / (-2,1) / (-1,0)</code><br>Tam giác lạc: trên ở phía trước, dưới ở bên phải.</td></tr>
+    <tr><td><strong>5. Hoán vị diều</strong></td><td>Trên: <code>(1,0) / (3,0) / (-3,0) / (-3,3) / (-3,0) / (3,0) / (-1,0)</code><br>Dưới: <code>(1,0) / (0,3) / (0,-3) / (3,-3) / (0,-3) / (0,3) / (-1,0)</code><br>Đèn pha ở bên trái. Không có đèn pha thì làm 2 lần.</td></tr>
+    <tr><td><strong>6a. Ub</strong></td><td>Trên, tam giác đúng ở phía trước: <code>/ (3,0) / (1,0) / (0,-3) / (-1,0) / (-3,0) / (1,0) / (0,3) / (-1,0)</code><br>Dưới, tam giác đúng ở phía sau: <code>(1,-1) / (0,3) / (0,1) / (-3,0) / (0,-1) / (0,-3) / (0,1) / (3,0) / (-1,0)</code></td></tr>
+    <tr><td><strong>6b. Parity</strong></td><td>Trên, hai mảnh sai ở trước và phải: <code>/ (-3,0) / (0,3) / (0,-3) / (0,3) / (2,0) / (0,2) / (-2,0) / (4,0) / (0,-2) / (0,2) / (-1,4) / (0,-3) / (0,3)</code><br>Dưới, hai mảnh sai ở sau và phải: <code>(1,-1) / (0,-3) / (3,0) / (-3,0) / (3,0) / (0,2) / (2,0) / (0,-2) / (0,4) / (-2,0) / (2,0) / (4,-1) / (-3,0) / (2,1)</code></td></tr>
+    <tr><td><strong>7. Tầng giữa</strong></td><td>Méo: <code>/ (6,0) / (6,0) / (6,0)</code><br>Vuông nhưng trái phải ngược màu: <code>/ (6,6) / (-1,1)</code></td></tr>
+  </tbody>
+</table>
+
+<h2 id="go-roi">Gỡ rối khi bị kẹt</h2>
+<ul>
+  <li><strong>Giữa công thức thì không cắt được nữa:</strong> bạn đã xoay thiếu hoặc nhầm chiều một cặp số. Xoay cho cắt được rồi quay lại bước 1. Nghe xót xa, nhưng vài lần là bạn hết nhầm.</li>
+  <li><strong>Làm đúng công thức mà khối vẫn méo:</strong> kiểm tra đường cắt ở mặt trước có lệch <strong>trái</strong> không. Đây là chỗ rất dễ nhầm.</li>
+  <li><strong>Tầng dưới luôn bị ngược:</strong> số dương ở tầng dưới là gạt sang <strong>phải</strong>, khi bạn nhìn từ phía trước.</li>
+  <li><strong>Một tầng có 2 tam giác đúng, làm Ub mãi không xong:</strong> đó là Parity. Ub không giải được, dù làm 1000 lần.</li>
+  <li><strong>Tầng giữa cứ lúc méo lúc vuông:</strong> mỗi nhát cắt lật nửa phải của nó một lần. Đừng sửa giữa chừng, để dành cho bước 7.</li>
+</ul>
+<p><strong>Kế hoạch 7 ngày cho người hay quên:</strong> ngày 1 tập ký hiệu và bài tập 2 phút, ngày 2 dồn mảnh, ngày 3 cái thang và cái cửa, ngày 4 bước 3 và bước 4, ngày 5 hoán vị mảnh diều, ngày 6 Ub và Parity (nhìn bảng tra), ngày 7 giải trọn khối 3 lần. Mỗi ngày 20 phút là đủ. Nếu bạn muốn quay lại thế giới của những khối không biết biến hình, hãy ghé bài <a href="/blog/giai-rubik-3x3.html">3x3</a> hoặc <a href="/blog/giai-rubik-4x4.html">4x4</a>.</p>
+</div>

@@ -25,8 +25,8 @@
    Tọa độ mỗi trục: bậc lẻ đếm liền, ví dụ 5x5 là -2 đến 2;  bậc chẵn không có lớp 0, ví dụ 4x4 là -2, -1, 1, 2. */
 /** Tọa độ các lớp trên một trục của khối bậc size, từ nhỏ đến lớn. */
 const lineOf = (size) => Array.from({ length: size }, (_, i) => i - (size - 1) / 2).map((v) => (size % 2 ? v : v + Math.sign(v) / 2));
-const COLORS = { U: "#facc15", D: "#ffffff", F: "#16a34a", B: "#2563eb", R: "#f97316", L: "#dc2626" };
-const GREY = "#6b7280", PLASTIC = "#18181b";
+export const COLORS = { U: "#facc15", D: "#ffffff", F: "#16a34a", B: "#2563eb", R: "#f97316", L: "#dc2626" };
+export const GREY = "#6b7280", PLASTIC = "#18181b";
 const NORMALS = { U: [0, 1, 0], D: [0, -1, 0], F: [0, 0, 1], B: [0, 0, -1], R: [1, 0, 0], L: [-1, 0, 0] };
 /* [trục, phía, chiều]: chiều -1 = quay âm quanh trục, tức xuôi kim đồng hồ khi nhìn thẳng vào mặt R, U, F */
 const MOVES = { R: [0, 1, -1], L: [0, -1, 1], U: [1, 1, -1], D: [1, -1, 1], F: [2, 1, -1], B: [2, -1, 1], M: [0, 0, 1],
@@ -116,15 +116,15 @@ function makeGrid(size) {
   return { layers, cell, at: (v) => (size % 2 ? v : v - Math.sign(v) / 2) * cell };
 }
 const grids = {};
-const LINE = 0.085, BORDER = 0.12; // bề rộng khe đen giữa các mảnh và nét viền (bo góc) của ô màu, tính trên màn hình
+export const LINE = 0.085, BORDER = 0.12; // bề rộng khe đen giữa các mảnh và nét viền (bo góc) của ô màu, tính trên màn hình
 const gridOf = (state) => (grids[state.length] ??= makeGrid(Math.round(Math.sqrt(state.length / 6))));
 /* từ 6x6, ô nhỏ hơn hẳn nên khe và viền thu nhỏ theo cùng tỉ lệ */
 const fine = (cell) => Math.min(1, cell / 0.6);
 /* [xoay ngang, ngả, lật]: d = lật ngược khối để thấy đáy trắng, mặt trước vẫn hướng về người xem */
-const views = { u: [-0.62, 0.5, 0], d: [0.62, -0.5, Math.PI], l: [0.62, 0.5, 0], t: [-0.45, 0.72, 0] };
-const project = (v, [yaw, pitch, roll]) => rotate(rotate(rotate(v, 1, yaw), 0, pitch), 2, roll);
-const pt = (v) => `${Math.round(v[0] * 100) / 100} ${Math.round(-v[1] * 100) / 100}`;
-const poly = (pts) => `M${pts.map(pt).join("L")}Z`;
+export const views = { u: [-0.62, 0.5, 0], d: [0.62, -0.5, Math.PI], l: [0.62, 0.5, 0], t: [-0.45, 0.72, 0] };
+export const project = (v, [yaw, pitch, roll]) => rotate(rotate(rotate(v, 1, yaw), 0, pitch), 2, roll);
+export const pt = (v) => `${Math.round(v[0] * 100) / 100} ${Math.round(-v[1] * 100) / 100}`;
+export const poly = (pts) => `M${pts.map(pt).join("L")}Z`;
 
 /** Bốn góc của một ô vuông tâm c, pháp tuyến dọc trục `axis`, nửa cạnh ha / hb. */
 function quad(c, axis, ha, hb) {
@@ -255,27 +255,40 @@ export function drawTop(state, mask, arrows) {
 const icon = (d) => `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
 const ICONS = { play: icon("M7 4v16l13-8z"), pause: icon("M6 4h4v16H6zm8 0h4v16h-4z"), step: icon("M5 4v16l10-8zm11 0h3v16h-3z"), reset: icon("M12 5V1L6 6l6 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z") };
 const attr = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
-const svg = (box, label, body) => `<svg viewBox="${box}" role="img" aria-label="${attr(label)}">${body}</svg>`;
+export const svg = (box, label, body) => `<svg viewBox="${box}" role="img" aria-label="${attr(label)}">${body}</svg>`;
 const sizeOf = (el) => +(el.closest("[data-size]")?.dataset.size ?? 3);
 const still = matchMedia?.("(prefers-reduced-motion: reduce)");
 
 function mountPlayer(el) {
   const { mask: name, base, view: v, label = "Khối Rubik", twist, arrows } = el.dataset, size = sizeOf(el);
-  const code = el.querySelector("code"), moves = parse(code?.textContent, size);
+  const moves = parse(el.querySelector("code")?.textContent, size);
   const mask = maskOf(name), view = views[v || "u"];
   const states = [apply(apply(solved(size), parse(base, size)), invert(moves))];
   for (const m of moves) states.push(apply(states.at(-1), [m]));
+  player(el, moves, {
+    label,
+    time: (m) => 380 + 170 * (Math.abs(m.turns) - 1),
+    rest: (at) => {
+      const hint = twist !== undefined && at === 0;
+      return draw3d(states[at], mask, view, hint ? moves[0] : null, hint ? 0.22 / Math.abs(moves[0].turns) : 0, hint) + (arrows && at === 0 ? links3d(arrows, states[0], view) : "");
+    },
+    frame: (from, t) => draw3d(states[from], mask, view, moves[from], t),
+  });
+}
 
-  const box = document.createElement("div");
+/**
+ * Gắn khung hình và các nút xem xoay vào el, dùng chung cho mọi loại khối.
+ * moves: các bước, mỗi bước có `text`;  rest(at): hình đứng yên sau `at` bước;  frame(from, t): hình giữa bước `from`, t từ 0 đến 1;
+ * time(move): số mili giây của một bước;  onRest(at): gọi mỗi khi khối dừng lại.
+ */
+export function player(el, moves, { label, rest: draw, frame: drawFrame, time: timeOf, onRest }) {
+  const code = el.querySelector("code"), box = document.createElement("div");
   box.className = "cube-3d";
   box.innerHTML = svg("-2.75 -2.75 5.5 5.5", label, "");
   el.prepend(box);
   const canvas = box.firstChild;
   let at = 0, raf = 0, timer = 0, playing = false;
-  const rest = () => {
-    const hint = twist !== undefined && at === 0;
-    canvas.innerHTML = draw3d(states[at], mask, view, hint ? moves[0] : null, hint ? 0.22 / Math.abs(moves[0].turns) : 0, hint) + (arrows && at === 0 ? links3d(arrows, states[0], view) : "");
-  };
+  const rest = () => { canvas.innerHTML = draw(at); onRest?.(at); };
   rest();
   if (!moves.length) return;
 
@@ -293,7 +306,7 @@ function mountPlayer(el) {
   const stop = () => { cancelAnimationFrame(raf); clearTimeout(timer); playing = false; rest(); sync(); };
 
   function step(done) {
-    const from = at, move = moves[from], time = still?.matches ? 0 : 380 + 170 * (Math.abs(move.turns) - 1);
+    const from = at, move = moves[from], time = still?.matches ? 0 : timeOf(move);
     at++;
     sync();
     if (!time) { rest(); return done(); }
@@ -302,7 +315,7 @@ function mountPlayer(el) {
       start ??= now;
       const t = Math.min(1, (now - start) / time);
       if (t === 1) { rest(); return done(); }
-      canvas.innerHTML = draw3d(states[from], mask, view, move, t * t * (3 - 2 * t));
+      canvas.innerHTML = drawFrame(from, t * t * (3 - 2 * t));
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
