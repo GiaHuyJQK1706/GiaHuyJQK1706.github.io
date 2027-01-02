@@ -127,7 +127,8 @@ async function initPost() {
   document.title = `${post.title} - ${site.author}`;
   document.querySelector('meta[name="description"]')?.setAttribute("content", post.excerpt || post.title);
   document.getElementById("post-cat").textContent = catName(post.category);
-  document.getElementById("post-title").textContent = post.title;
+  /* không để "Square-1" bị ngắt dòng ngay sau dấu gạch nối */
+  document.getElementById("post-title").innerHTML = esc(post.title).replace(/\S+-\d+/g, '<span class="whitespace-nowrap">$&</span>');
   const time = document.getElementById("post-date");
   time.textContent = formatDate(post.date);
   time.dateTime = post.date;
@@ -137,7 +138,7 @@ async function initPost() {
   body.innerHTML = html ?? `<p class="text-center italic text-zinc-500">Nội dung bài viết đang được cập nhật.</p>`;
 
   // Hình Rubik: chỉ tải bộ vẽ SVG khi bài viết có dùng
-  if (body.querySelector("[data-cube]")) (await import("./rubik.js")).mountCubes(body);
+  if (body.querySelector("[data-cube]")) (await import(body.querySelector('[data-size="sq1"]') ? "./square1.js" : "./rubik.js")).mountCubes(body);
 
   initProgressBar();
   observeReveal();

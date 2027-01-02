@@ -102,6 +102,13 @@ export const posts = [
     category: "doi-song",
     excerpt: "Vỏ bánh phở nướng than giòn rụm, nhân tôm thịt đỏ cam màu gấc: nguyên liệu cho 4 người, cách làm từng bước và cách ăn đúng điệu.",
   },
+  {
+    slug: "giai-rubik-square-1",
+    title: "Cách giải Rubik Square-1 cho người mới bắt đầu",
+    date: "2026-01-15",
+    category: "boardgame",
+    excerpt: "Khối rubik duy nhất trong thi đấu biết đổi hình dạng: cách đọc ký hiệu, dồn mảnh, đưa về hình vuông rồi giải xong với 9 công thức, có hình xoay và sơ đồ từng bước.",
+  },
 ];
 
 /** Thể loại dự án (dùng cho nhãn "Thể loại: ..."). */
