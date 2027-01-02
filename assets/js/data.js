@@ -65,7 +65,7 @@ export const posts = [
     title: "Cách giải Rubik Pyraminx cho người mới bắt đầu",
     date: "2026-04-02",
     category: "boardgame",
-    excerpt: "Giải Rubik tam giác theo 3 bước, chỉ với 2 công thức ngắn: có hình xoay từng động tác, sơ đồ biến đổi, mẹo đếm chấm và cách giải trong 5 đến 10 giây.",
+    excerpt: "Giải Rubik tam giác theo 3 bước, chỉ với 3 công thức ngắn: có hình xoay từng động tác, sơ đồ biến đổi, mẹo đếm chấm và cách giải trong 5 đến 10 giây.",
   },
   {
     slug: "giai-rubik-6x6-7x7",

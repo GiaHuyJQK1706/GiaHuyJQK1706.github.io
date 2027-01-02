@@ -1,6 +1,6 @@
 <!-- Nội dung bài viết: chỉ viết phần thân. h2 = BIG SECTION, h3 = Section. Hình Pyraminx do /assets/js/pyraminx.js vẽ bằng SVG từ các thuộc tính data-*, data-size="pyra" ở thẻ bọc = khối Pyraminx -->
 <div data-size="pyra">
-<p class="lead">Trông như kim tự tháp bí ẩn, nhưng đây là một trong những khối Rubik dễ giải nhất. Cả bài chỉ cần 2 công thức ngắn, một cái 4 động tác và một cái 6 động tác.</p>
+<p class="lead">Trông như kim tự tháp bí ẩn, nhưng đây là một trong những khối Rubik dễ giải nhất. Cả bài chỉ cần 3 công thức ngắn, mà nửa đầu của công thức thứ ba lại chính là công thức thứ nhất.</p>
 <h3>Mục lục</h3>
 <ol>
   <li><a href="#lam-quen">Làm quen với Rubik tam giác và các ký hiệu</a></li>
@@ -184,7 +184,7 @@
 <h3>Bài tập 2 phút: bốn động tác vàng</h3>
 <p>Lấy khối đã giải sẵn (nếu có) và làm <code>R U R' U'</code>. Đọc thành nhịp: <strong>lên, trái, xuống, phải</strong>. Lặp lại đúng <strong>3 lần</strong>, khối sẽ trở về như cũ. Nếu về được như cũ, bạn đã đọc ký hiệu đúng.</p>
 <div data-cube="3d" data-mask="all" data-base="R U R' U'" data-label="Bốn động tác vàng R U R' U'"><code>R U R' U'</code></div>
-<p>Ai từng giải khối 2x2 hay 3x3 sẽ thấy quen ngay. Nhịp này nằm gọn trong công thức của bước 3.</p>
+<p>Ai từng giải khối 2x2 hay 3x3 sẽ thấy quen ngay. Nhịp này nằm gọn trong một công thức của bước 3.</p>
 
 <h3>Bản đồ 3 bước</h3>
 <div class="cube-grid is-small is-three">
@@ -204,7 +204,7 @@
     <div data-cube="3d" data-mask="all" data-label="Khối Pyraminx hoàn thành"></div>
   </div>
 </div>
-<blockquote><strong>Cách học cho người hay quên:</strong> mỗi lần chỉ học một bước. Bước 2 và bước 3 đều có hai cách: <strong>Cách 1</strong> chỉ dùng một công thức, hãy học cách này trước. <strong>Cách 2</strong> nhanh hơn nhưng phải nhớ nhiều hơn, để dành khi bạn đã quen tay.</blockquote>
+<blockquote><strong>Cách học cho người hay quên:</strong> mỗi lần chỉ học một bước. Bước 2 và bước 3 đều có hai cách: <strong>Cách 1</strong> dùng ít công thức nhất, hãy học cách này trước. <strong>Cách 2</strong> nhanh hơn nhưng phải nhớ nhiều hơn, để dành khi bạn đã quen tay.</blockquote>
 
 <h2 id="logo">Bước 1: Giải mảnh góc và mảnh trụ</h2>
 <p><strong>Mục tiêu:</strong> ở mỗi mặt, <strong>6 trên 9</strong> tam giác con cùng màu, xếp thành ba cánh hình thoi chụm lại, trông như <strong>logo Mitsubishi</strong>.</p>
@@ -340,70 +340,93 @@
 <p>Chỉ có thể gặp 0, 2 hoặc 6 chấm. Khi có 2 chấm, luôn có <strong>đúng một mặt không có chấm nào</strong>. Mặt trống đó chính là kim chỉ nam của bạn.</p>
 <blockquote><strong>Giữ bình tĩnh:</strong> giữa chừng mỗi công thức, tầng 1 sẽ lộn xộn. Làm trọn công thức thì nó tự về chỗ.</blockquote>
 
-<h3>Cách 1: chỉ dùng một công thức</h3>
-<div data-cube="3d" data-mask="all" data-match data-label="Mặt phải không có chấm nào, hai chấm nằm ở mặt trước bên trái và mặt trái"><code>L R U R' U' L'</code></div>
-<p><strong>Mẹo nhớ:</strong> đây là bốn động tác vàng <code>R U R' U'</code> bị kẹp giữa <code>L</code> và <code>L'</code>. Nghĩ như vào nhà: <strong>mở cửa trái</strong>, làm bốn động tác vàng, <strong>đóng cửa trái</strong>.</p>
-<p>Cũng chỉ có một luật cầm:</p>
-<ul>
-  <li><strong>2 chấm:</strong> quay cả khối (<code>y</code> hoặc <code>y'</code>) để <strong>mặt không có chấm nằm bên phải</strong>, rồi làm công thức.</li>
-  <li><strong>0 chấm:</strong> cầm thế nào cũng được, làm công thức.</li>
-</ul>
-<p>Làm xong một lần thì đếm lại chấm, cầm lại theo luật, rồi làm tiếp. Sơ đồ biến đổi của đủ 5 trường hợp:</p>
-<div class="cube-flow">
-  <span class="cube-state"><span data-cube="top" data-fix="L R U R' U' L' y' L R U R' U' L' y L R U R' U' L' L R U R' U' L'" data-match data-label="Không có chấm, còn bốn lần"></span><small>0 chấm, loại A</small></span>
-  <span class="cube-arrow"><span>Công thức, cầm lại</span></span>
-  <span class="cube-state"><span data-cube="top" data-fix="L R U R' U' L' y L R U R' U' L' L R U R' U' L' y'" data-match data-label="Hai chấm trên cùng một mảnh, còn ba lần"></span><small>2 chấm trên cùng một mảnh</small></span>
-  <span class="cube-arrow"><span>Công thức, cầm lại</span></span>
-  <span class="cube-state"><span data-cube="top" data-fix="L R U R' U' L' L R U R' U' L'" data-match data-label="Hai chấm, còn hai lần"></span><small>2 chấm, mặt trước có chấm bên phải</small></span>
-  <span class="cube-arrow"><span>Công thức</span></span>
-  <span class="cube-state"><span data-cube="top" data-fix="L R U R' U' L'" data-match data-label="Hai chấm, làm thêm một lần là xong"></span><small>2 chấm, mặt trước có chấm bên trái</small></span>
-  <span class="cube-arrow"><span>Công thức</span></span>
-  <span class="cube-state"><span data-cube="top" data-match data-label="Chóp trên đã xong"></span><small>Xong</small></span>
-</div>
-<div class="cube-flow">
-  <span class="cube-state"><span data-cube="top" data-fix="L R U R' U' L' y L R U R' U' L' y'" data-match data-label="Không có chấm, còn hai lần"></span><small>0 chấm, loại B</small></span>
-  <span class="cube-arrow"><span>Công thức, cầm lại</span></span>
-  <span class="cube-state"><span data-cube="top" data-fix="L R U R' U' L'" data-match data-label="Hai chấm, làm thêm một lần là xong"></span><small>2 chấm, mặt trước có chấm bên trái</small></span>
-  <span class="cube-arrow"><span>Công thức</span></span>
-  <span class="cube-state"><span data-cube="top" data-match data-label="Chóp trên đã xong"></span><small>Xong</small></span>
-</div>
-<p>Bạn không cần phân biệt loại A hay loại B, cũng không cần nhớ sơ đồ. Cứ <strong>đếm chấm, cầm cho đúng, làm công thức</strong>, xui nhất là 4 lần sẽ xong. Nghĩa là từ giây phút này, bạn đã biết giải trọn khối Rubik tam giác!</p>
-
-<h3>Cách 2: năm công thức cho năm trường hợp</h3>
-<p>Mỗi trường hợp một công thức, làm đúng một lần là xong. Cũng dùng trò đếm chấm để nhận ra:</p>
+<h3>Cách 1: chỉ dùng hai công thức</h3>
+<p>Một công thức để <strong>chuyển chỗ</strong> các mảnh, một công thức để <strong>lật màu</strong> hai mảnh. Chỉ vậy là giải được mọi trường hợp, nhiều nhất là <strong>2 lượt</strong>.</p>
 <div class="cube-grid">
   <div class="cube-card">
-    <h4>1. Chấm bên trái</h4>
-    <p>Mặt phải trống. Mặt trước có chấm ở <strong>bên trái</strong>.</p>
-    <div class="cube-pair"><span data-cube="top" data-fix="L R U R' U' L'" data-match data-label="Mặt phải trống, mặt trước có chấm bên trái"></span><div data-cube="3d" data-mask="all" data-label="Mặt phải trống, mặt trước có chấm bên trái, nhìn nghiêng"><code>L R U R' U' L'</code></div></div>
+    <h4>Công thức chuyển chỗ</h4>
+    <p>Cầm <strong>mặt không có chấm ở bên phải</strong>.</p>
+    <div class="cube-pair"><span data-cube="top" data-fix="L R U R' U' L'" data-match data-label="Mặt phải không có chấm nào, hai chấm nằm trên hai mảnh khác nhau"></span><div data-cube="3d" data-mask="all" data-label="Mặt phải không có chấm nào, hai chấm nằm trên hai mảnh khác nhau, nhìn nghiêng"><code>L R U R' U' L'</code></div></div>
   </div>
   <div class="cube-card">
-    <h4>2. Chấm bên phải</h4>
-    <p>Mặt phải trống. Mặt trước có chấm ở <strong>bên phải</strong>.</p>
+    <h4>Công thức lật màu</h4>
+    <p>Cầm <strong>mảnh có 2 chấm ở phía sau</strong>, mặt không có chấm ở phía trước.</p>
+    <div class="cube-pair"><span data-cube="top" data-fix="R' L R L' U L' U' L" data-match data-label="Mảnh phía sau đã đúng, hai mảnh ở mặt trước bị lật"></span><div data-cube="3d" data-mask="all" data-label="Mảnh phía sau đã đúng, hai mảnh ở mặt trước bị lật, nhìn nghiêng"><code>R' L R L' U L' U' L</code></div></div>
+  </div>
+</div>
+<p><strong>Mẹo nhớ:</strong></p>
+<ul>
+  <li><strong>Chuyển chỗ:</strong> bốn động tác vàng <code>R U R' U'</code> bị kẹp giữa <code>L</code> và <code>L'</code>. Nghĩ như vào nhà: <strong>mở cửa trái</strong>, làm bốn động tác vàng, <strong>đóng cửa trái</strong>.</li>
+  <li><strong>Lật màu:</strong> nửa đầu <code>R' L R L'</code> chính là công thức của bước 2, bạn đã thuộc rồi. Chỉ cần nhớ thêm nửa sau <code>U L' U' L</code>.</li>
+</ul>
+<p>Xoay <code>U</code> cho khớp logo, đếm chấm, rồi chọn công thức theo bảng:</p>
+<table>
+  <thead><tr><th>Bạn thấy gì?</th><th>Cầm thế nào?</th><th>Làm gì?</th></tr></thead>
+  <tbody>
+    <tr><td><strong>2 chấm trên cùng một mảnh</strong></td><td>Mảnh đó ở phía sau</td><td>Lật màu</td></tr>
+    <tr><td><strong>2 chấm trên hai mảnh khác nhau</strong></td><td>Mặt không có chấm ở bên phải</td><td>Chuyển chỗ</td></tr>
+    <tr><td><strong>0 chấm</strong></td><td>Cầm thế nào cũng được</td><td>Chuyển chỗ</td></tr>
+  </tbody>
+</table>
+<p>Chưa xong thì đếm lại chấm và tra bảng thêm một lần nữa. Sơ đồ biến đổi của đủ 5 trường hợp:</p>
+<p><strong>Xong sau 1 lượt:</strong></p>
+<div class="cube-flow">
+  <span class="cube-state"><span data-cube="top" data-fix="L R U R' U' L'" data-match data-label="Hai chấm trên hai mảnh, mặt trước có chấm bên trái"></span><small>2 chấm trên hai mảnh, mặt trước có chấm bên trái</small></span>
+  <span class="cube-arrow"><span>Chuyển chỗ</span></span>
+  <span class="cube-state"><span data-cube="top" data-match data-label="Chóp trên đã xong"></span><small>Xong</small></span>
+</div>
+<div class="cube-flow">
+  <span class="cube-state"><span data-cube="top" data-fix="R' L R L' U L' U' L" data-match data-label="Mảnh phía sau đã đúng, hai mảnh phía trước bị lật"></span><small>2 chấm trên cùng một mảnh</small></span>
+  <span class="cube-arrow"><span>Lật màu</span></span>
+  <span class="cube-state"><span data-cube="top" data-match data-label="Chóp trên đã xong"></span><small>Xong</small></span>
+</div>
+<p><strong>Xong sau 2 lượt:</strong></p>
+<div class="cube-flow">
+  <span class="cube-state"><span data-cube="top" data-fix="L R U R' U' L' L R U R' U' L'" data-match data-label="Hai chấm trên hai mảnh, mặt trước có chấm bên phải"></span><small>2 chấm trên hai mảnh, mặt trước có chấm bên phải</small></span>
+  <span class="cube-arrow"><span>Chuyển chỗ</span></span>
+  <span class="cube-state"><span data-cube="top" data-fix="L R U R' U' L'" data-match data-label="Hai chấm trên hai mảnh, mặt trước có chấm bên trái"></span><small>Mặt trước có chấm bên trái</small></span>
+  <span class="cube-arrow"><span>Chuyển chỗ</span></span>
+  <span class="cube-state"><span data-cube="top" data-match data-label="Chóp trên đã xong"></span><small>Xong</small></span>
+</div>
+<div class="cube-flow">
+  <span class="cube-state"><span data-cube="top" data-fix="L R U R' U' L' R' L R L' U L' U' L" data-match data-label="Không có chấm, loại A"></span><small>0 chấm, loại A</small></span>
+  <span class="cube-arrow"><span>Chuyển chỗ</span></span>
+  <span class="cube-state"><span data-cube="top" data-fix="R' L R L' U L' U' L" data-match data-label="Mảnh phía sau đã đúng, hai mảnh phía trước bị lật"></span><small>2 chấm trên cùng một mảnh</small></span>
+  <span class="cube-arrow"><span>Lật màu</span></span>
+  <span class="cube-state"><span data-cube="top" data-match data-label="Chóp trên đã xong"></span><small>Xong</small></span>
+</div>
+<div class="cube-flow">
+  <span class="cube-state"><span data-cube="top" data-fix="L R U R' U' L' y L R U R' U' L' y'" data-match data-label="Không có chấm, loại B"></span><small>0 chấm, loại B</small></span>
+  <span class="cube-arrow"><span>Chuyển chỗ, rồi <code>y</code></span></span>
+  <span class="cube-state"><span data-cube="top" data-fix="L R U R' U' L'" data-match data-label="Hai chấm trên hai mảnh, mặt trước có chấm bên trái"></span><small>Mặt trước có chấm bên trái</small></span>
+  <span class="cube-arrow"><span>Chuyển chỗ</span></span>
+  <span class="cube-state"><span data-cube="top" data-match data-label="Chóp trên đã xong"></span><small>Xong</small></span>
+</div>
+<p>Bạn không cần phân biệt loại A hay loại B. Cứ <strong>đếm chấm, cầm cho đúng, làm công thức</strong>. Nghĩa là từ giây phút này, bạn đã biết giải trọn khối Rubik tam giác!</p>
+
+<h3>Cách 2: thêm ba công thức cho ba trường hợp còn lại</h3>
+<p>Trong sơ đồ trên, hai trường hợp đầu chỉ cần 1 lượt. Ba trường hợp còn lại tốn 2 lượt, nên ta học cho mỗi trường hợp một công thức riêng. Từ đó, gặp hình nào cũng xong <strong>ngay trong 1 lượt</strong>.</p>
+<div class="cube-grid is-three">
+  <div class="cube-card">
+    <h4>1. Chấm bên phải</h4>
+    <p>2 chấm trên hai mảnh. Mặt phải trống, mặt trước có chấm ở <strong>bên phải</strong>.</p>
     <div class="cube-pair"><span data-cube="top" data-fix="L U R U' R' L'" data-match data-label="Mặt phải trống, mặt trước có chấm bên phải"></span><div data-cube="3d" data-mask="all" data-label="Mặt phải trống, mặt trước có chấm bên phải, nhìn nghiêng"><code>L U R U' R' L'</code></div></div>
   </div>
   <div class="cube-card">
-    <h4>3. Một mảnh đã đúng</h4>
-    <p>Hai chấm trên cùng một mảnh. Cầm mảnh đó ở <strong>phía sau</strong>, mặt trước trống.</p>
-    <div class="cube-pair"><span data-cube="top" data-fix="R' L R L' U L' U' L" data-match data-label="Mảnh phía sau đã đúng, hai mảnh phía trước bị lật"></span><div data-cube="3d" data-mask="all" data-label="Mảnh phía sau đã đúng, hai mảnh phía trước bị lật, nhìn nghiêng"><code>R' L R L' U L' U' L</code></div></div>
-  </div>
-  <div class="cube-card">
-    <h4>4. Không chấm, màu từ phải</h4>
+    <h4>2. Không chấm, màu từ phải</h4>
     <p>Hai ô cạnh ở mặt trước cùng màu với logo <strong>mặt phải</strong>.</p>
     <div class="cube-pair"><span data-cube="top" data-fix="R U R' U R U R'" data-match data-label="Không có chấm, hai ô cạnh mặt trước mang màu của mặt phải"></span><div data-cube="3d" data-mask="all" data-label="Không có chấm, hai ô cạnh mặt trước mang màu của mặt phải, nhìn nghiêng"><code>R U R' U R U R'</code></div></div>
   </div>
   <div class="cube-card">
-    <h4>5. Không chấm, màu từ trái</h4>
+    <h4>3. Không chấm, màu từ trái</h4>
     <p>Hai ô cạnh ở mặt trước cùng màu với logo <strong>mặt trái</strong>.</p>
     <div class="cube-pair"><span data-cube="top" data-fix="R U' R' U' R U' R'" data-match data-label="Không có chấm, hai ô cạnh mặt trước mang màu của mặt trái"></span><div data-cube="3d" data-mask="all" data-label="Không có chấm, hai ô cạnh mặt trước mang màu của mặt trái, nhìn nghiêng"><code>R U' R' U' R U' R'</code></div></div>
   </div>
 </div>
-<p>Nghe "năm" thì nhiều, nhưng nhìn kỹ thì nhẹ lắm:</p>
+<p>Ba công thức này cũng dễ nhớ:</p>
 <ul>
-  <li><strong>Công thức 1</strong> bạn đã thuộc từ Cách 1.</li>
-  <li><strong>Công thức 2</strong> là công thức 1 đọc ngược từ cuối về đầu, đảo chiều từng động tác. Phần ruột đổi từ <code>R U R' U'</code> thành <code>U R U' R'</code>.</li>
-  <li><strong>Công thức 3</strong> mở đầu bằng đúng công thức 4 động tác của bước 2, rồi thêm <code>U L' U' L</code>.</li>
-  <li><strong>Công thức 4</strong>: bên phải lên xuống xen kẽ, giữa mỗi lần gạt <code>U</code> sang trái. <strong>Công thức 5</strong> y hệt, chỉ gạt <code>U'</code> sang phải.</li>
+  <li><strong>Công thức 1</strong> là công thức chuyển chỗ đọc ngược từ cuối về đầu, đảo chiều từng động tác. Phần ruột đổi từ <code>R U R' U'</code> thành <code>U R U' R'</code>.</li>
+  <li><strong>Công thức 2</strong>: bên phải lên xuống xen kẽ, giữa mỗi lần gạt <code>U</code> sang trái. <strong>Công thức 3</strong> y hệt, chỉ gạt <code>U'</code> sang phải.</li>
 </ul>
 
 <h2 id="luot-giai-mau">Xem trọn một lượt giải</h2>
@@ -421,17 +444,17 @@
   </div>
   <div class="cube-card">
     <h4>Bước 3: chóp trên</h4>
-    <p>0 chấm nên cầm sao cũng được. Làm 1 lần, <code>y</code> cho mặt trống sang phải, làm lần nữa.</p>
+    <p>0 chấm nên cầm sao cũng được. Chuyển chỗ, <code>y</code> cho mặt trống sang phải, rồi chuyển chỗ lần nữa.</p>
     <div data-cube="3d" data-mask="all" data-base="R U' R' B' L' B' U L l b' l' b B' R' L R L' R' L R L' y R' L R L' L R U R' U' L' y L R U R' U' L'" data-label="Giải chóp trên và hoàn thành"><code>L R U R' U' L' y L R U R' U' L'</code></div>
   </div>
 </div>
-<p>Cả lượt giải có 27 động tác mà chỉ dùng đúng 2 công thức.</p>
+<p>Cả lượt giải có 27 động tác mà chỉ dùng đúng 2 công thức. Lần này may mắn không phải lật màu.</p>
 
 <h2 id="giai-nhanh">Mẹo giải trong 5 đến 10 giây</h2>
-<p>Phần này dành cho người đã giải trôi chảy. Có hai chặng: thuộc hết công thức của Cách 2, rồi học cách gộp hai bước làm một.</p>
+<p>Phần này dành cho người đã giải trôi chảy. Có hai chặng: thuộc hết công thức nhanh của bước 2 và bước 3, rồi học cách gộp hai bước làm một.</p>
 
 <h3>Chặng 1: tám công thức gối đầu giường</h3>
-<p>Đây là toàn bộ Cách 2 của bước 2 và bước 3. Tập đến khi nhìn hình là tay tự chạy, không cần đọc trong đầu.</p>
+<p>Đây là 3 công thức ở Cách 2 của bước 2, cùng cả 5 công thức của bước 3. Tập đến khi nhìn hình là tay tự chạy, không cần đọc trong đầu.</p>
 <table class="cmd-table">
   <thead><tr><th>Tình huống</th><th>Công thức</th></tr></thead>
   <tbody>
@@ -541,7 +564,8 @@
   <tbody>
     <tr><td><strong>1. Góc và trụ</strong></td><td>Không có công thức.<br>Vặn đỉnh nhọn khớp mảnh trụ. Mảnh trụ không có vàng ở trên, ba ô vàng úp xuống đáy, xoay <code>U</code> cho khớp logo.</td></tr>
     <tr><td><strong>2. Tầng 1</strong></td><td><code>R' L R L'</code><br>Xoay <code>U</code> cho ô vàng hướng về bạn. Mảnh ở bên phải làm 1 lần, bên trái làm 2 lần. Xong thì quay <code>y</code>.</td></tr>
-    <tr><td><strong>3. Chóp trên</strong></td><td><code>L R U R' U' L'</code><br>Xoay <code>U</code> cho khớp logo rồi đếm chấm. Mặt không có chấm ở bên phải. Lặp tối đa 4 lần.</td></tr>
+    <tr><td><strong>3. Chóp trên:</strong> chuyển chỗ</td><td><code>L R U R' U' L'</code><br>Xoay <code>U</code> cho khớp logo rồi đếm chấm. 2 chấm trên hai mảnh: cầm mặt không có chấm ở bên phải. 0 chấm: cầm sao cũng được.</td></tr>
+    <tr><td><strong>3. Chóp trên:</strong> lật màu</td><td><code>R' L R L' U L' U' L</code><br>2 chấm trên cùng một mảnh: cầm mảnh đó ở phía sau.</td></tr>
   </tbody>
 </table>
 
@@ -553,5 +577,5 @@
   <li><strong>Mảnh trụ không tài nào hiện logo:</strong> kiểm tra lại mảnh không có màu vàng đã nằm trên cùng chưa.</li>
   <li><strong>Chỉ còn đúng một mảnh cạnh bị lật, hoặc đúng hai mảnh đổi chỗ cho nhau:</strong> không thể xảy ra với khối nguyên vẹn. Khối từng bị rơi hoặc tháo ra rồi lắp sai, bạn cần tháo mảnh cạnh ra và lắp lại.</li>
 </ul>
-<p><strong>Kế hoạch 3 ngày cho người hay quên:</strong> ngày 1 tập ký hiệu và làm logo, ngày 2 học <code>R' L R L'</code> và xếp tầng 1, ngày 3 học <code>L R U R' U' L'</code> rồi giải trọn khối 5 lần. Mỗi ngày 15 phút là đủ. Muốn thử sức với khối lập phương, hãy sang bài <a href="/blog/giai-rubik-2x2.html">cách giải Rubik 2x2</a>: bốn động tác vàng bạn vừa tập sẽ dùng lại được ngay.</p>
+<p><strong>Kế hoạch 3 ngày cho người hay quên:</strong> ngày 1 tập ký hiệu và làm logo, ngày 2 học <code>R' L R L'</code> và xếp tầng 1, ngày 3 học hai công thức chuyển chỗ và lật màu rồi giải trọn khối 5 lần. Mỗi ngày 15 phút là đủ. Muốn thử sức với khối lập phương, hãy sang bài <a href="/blog/giai-rubik-2x2.html">cách giải Rubik 2x2</a>: bốn động tác vàng bạn vừa tập sẽ dùng lại được ngay.</p>
 </div>
