@@ -20,7 +20,7 @@
              data-view="d"  lật ngược khối để thấy đáy;  data-twist  hé sẵn bước đầu kèm mũi tên;  data-cut  kẻ vạch trên đường cắt
              data-label  mô tả hình cho trình đọc màn hình
    ========================================================================== */
-import { BORDER, COLORS, GREY, LINE, PLASTIC, player, poly, project, pt, rotate, svg, views } from "./rubik.js";
+import { arrow, COLORS, GREY, PLASTIC, player, poly, project, pt, rotate, sticker, svg, views } from "./rubik.js";
 
 /* ---------- Mô hình ----------
    Mỗi tầng chia 12 nấc, nấc k phủ góc từ -15 + 30k độ, đo từ chính giữa mặt trước vòng sang phải.
@@ -80,25 +80,6 @@ const cores = (flipped) => [
     : { core: true, layer: 0, slot: 0, mid: 75, rim: [[-15, NEAR], [45, FAR], [135, FAR], [165, NEAR]], sides: ["F", "R", "B"] },
 ];
 
-/** Thu nhỏ một đa giác lồi (tọa độ màn hình) để chừa khe đen; trả về nét vẽ đã bo góc. */
-function sticker(pts, fill) {
-  let area = 0, around = 0;
-  const n = pts.length, next = (i) => pts[(i + 1) % n];
-  pts.forEach((p, i) => { const q = next(i); area += (p[0] * q[1] - q[0] * p[1]) / 2; around += Math.hypot(q[0] - p[0], q[1] - p[1]); });
-  const full = (LINE + BORDER) / 2, gap = Math.min(full, (1.1 * Math.abs(area)) / around), turn = Math.sign(area);
-  if (gap < 0.012) return "";
-  /* mỗi cạnh lùi vào trong `gap`, đỉnh mới là giao điểm của hai cạnh kề */
-  const lines = pts.map((p, i) => { const q = next(i), len = Math.hypot(q[0] - p[0], q[1] - p[1]), a = (-(q[1] - p[1]) / len) * turn, b = ((q[0] - p[0]) / len) * turn; return [a, b, a * p[0] + b * p[1] + gap]; });
-  const inner = lines.map(([a, b, c], i) => { const [d, e, f] = lines[(i + 1) % n], det = a * e - b * d; return [(c * e - b * f) / det, (a * f - c * d) / det]; });
-  return `<path d="${poly(inner)}" fill="${fill}" stroke="${fill}" stroke-width="${+((BORDER * gap) / full).toFixed(3)}"/>`;
-}
-
-/* ---------- Mũi tên: nét đen viền trắng chạy qua các điểm trên màn hình ---------- */
-function arrow(pts, width = 0.17) {
-  const [x2, y2] = pts.at(-1), [x1, y1] = pts.at(-2), len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len, k = width / 0.17;
-  const line = `M${pts.map(pt).join("L")}`, tip = poly([[x2 - uy * 0.36 * k, y2 + ux * 0.36 * k], [x2 + ux * 0.6 * k, y2 + uy * 0.6 * k], [x2 + uy * 0.36 * k, y2 - ux * 0.36 * k]]);
-  return `<path d="${line}" fill="none" stroke="#fff" stroke-width="${0.36 * k}"/><path d="${tip}" fill="#fff" stroke="#fff" stroke-width="${0.2 * k}"/><path d="${line}" fill="none" stroke="${PLASTIC}" stroke-width="${width}"/><path d="${tip}" fill="${PLASTIC}"/>`;
-}
 const range = (from, to, n = 12) => Array.from({ length: n + 1 }, (_, i) => from + ((to - from) * i) / n);
 
 /* Lật nửa phải quanh trục ngang vuông góc với mặt cắt: phía trước đi lên trên */

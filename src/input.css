@@ -305,6 +305,9 @@
   .cube-flow .cube-state > [data-cube="2d"].is-half { @apply xl:w-28; }
   .cube-flow.is-wrap { @apply xl:flex-wrap xl:gap-x-6 xl:gap-y-5; }
   .cube-3d + .cube-map { @apply -mt-2; }
+  /* Pyraminx (pyraminx.js): "top" = chóp trên nhìn từ đỉnh xuống, hình tam giác nên cần khung lớn hơn */
+  [data-size="pyra"] [data-cube="top"] { @apply h-28 w-32; }
+  [data-size="pyra"] .cube-flow [data-cube="top"] { @apply xl:h-20 xl:w-22; }
   .cube-row { @apply flex justify-center gap-1; }
   .cube-row [data-cube] { @apply size-20 xl:size-14; }
   .cube-arrow { @apply flex flex-col items-center text-center text-sm font-medium leading-snug text-brand-700 xl:max-w-24 dark:text-brand-300; }

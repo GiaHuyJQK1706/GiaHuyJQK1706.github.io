@@ -138,7 +138,10 @@ async function initPost() {
   body.innerHTML = html ?? `<p class="text-center italic text-zinc-500">Nội dung bài viết đang được cập nhật.</p>`;
 
   // Hình Rubik: chỉ tải bộ vẽ SVG khi bài viết có dùng
-  if (body.querySelector("[data-cube]")) (await import(body.querySelector('[data-size="sq1"]') ? "./square1.js" : "./rubik.js")).mountCubes(body);
+  if (body.querySelector("[data-cube]")) {
+    const drawer = { sq1: "./square1.js", pyra: "./pyraminx.js" }[body.querySelector("[data-size]")?.dataset.size] ?? "./rubik.js";
+    (await import(drawer)).mountCubes(body);
+  }
 
   initProgressBar();
   observeReveal();
